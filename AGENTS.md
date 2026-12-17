@@ -1,0 +1,84 @@
+# AGENTS.md — Braham & Sons website
+
+Rules for every agent (Claude Code, agy/Gemini, others) working in this repo. Read this first.
+
+## Project
+
+Redesign + migration of https://brahamandsons.com (single-page PHP site on Hostinger, Bootstrap + jQuery) to a
+Next.js app with a headless CMS. Business: commercial architecture and luxury interiors, Greater Noida / Delhi NCR.
+
+Goals, in priority order:
+1. **Client self-service portfolio** — the client uploads and manages projects and photos without a developer.
+2. **Performance** — the current homepage ships ~10.5 MB on mobile (LCP 14.7 s). Target: < 1 MB initial load, LCP < 2.5 s on mobile 4G.
+3. **SEO** — real per-project pages, metadata, structured data, sitemap, robots. The current site has none of these.
+4. **Redesign** — follow `DESIGN.md`. No UI code before the design for that screen is agreed.
+
+Audit of the current site: `docs/audit/current-site-audit.md` (Lighthouse reports alongside it).
+Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
+
+## Layout
+
+```
+/                         repo root (git root)
+├── AGENTS.md             this file (CLAUDE.md imports it)
+├── DESIGN.md             design system: palette, type, layout, components, motion
+├── docs/audit/           current-site audit + Lighthouse HTML reports
+└── brahmansons-website/  the Next.js app — run all npm commands here
+    └── src/app, src/components/ui (shadcn + Aceternity), src/lib
+```
+
+## Stack
+
+- Next.js 16 (App Router, `cacheComponents`, Turbopack), React 19, TypeScript strict
+- Tailwind CSS 4, shadcn (base-ui), Aceternity registry (`@aceternity`), `motion`, `lucide-react`
+- Jest 30 + Testing Library (jsdom)
+- CMS: **pending decision** (proposed: Sanity — hosted Studio at `/studio`, built-in image CDN with AVIF/WebP, LQIP and hotspot cropping). Do not add CMS code until confirmed.
+
+## Commands (run in `brahmansons-website/`)
+
+| Task | Command |
+|---|---|
+| Install | `npm ci` |
+| Dev server | `npm run dev` (http://localhost:3000) |
+| Build (production gate) | `npm run build` |
+| Lint | `npm run lint` |
+| Tests | `npm test` · watch: `npm run test:watch` |
+| Add shadcn component | `npx shadcn@latest add <name>` |
+| Add Aceternity component | `npx shadcn@latest add @aceternity/<name>` |
+| Lighthouse (local) | `npx lighthouse <url> --chrome-flags="--headless=new" --output=html --output-path=./lh` (needs `CHROME_PATH`; install one with `npx @puppeteer/browsers install chrome-headless-shell@stable`) |
+| Re-index code graph | `graphify update .` from repo root (see Indexing) |
+
+**Done = `npm run lint && npm test && npm run build` all pass.** Run them yourself; never trust a self-reported pass.
+
+## Working rules
+
+1. **Design before code.** Each screen gets a wireframe/spec in `DESIGN.md` (or `docs/design/`) and sign-off before components are written.
+2. **Images are the product and the main cost.** Always `next/image` (or the CMS image URL builder) with explicit `sizes`, AVIF/WebP, blur placeholder, lazy below the fold, `preload` (Next 16 replacement for the deprecated `priority`) only on the single LCP image. Never commit raw photos > 500 KB to the repo; originals live in the CMS asset store.
+3. **No hero video autoplay on mobile.** If a video is used it is ≤ 1.5 MB, poster-first, and loaded after LCP.
+4. **No runtime CDNs** for CSS/JS/fonts (the old site loads jQuery, Bootstrap, Font Awesome, AOS, Fancybox, SweetAlert from 5 CDNs). Fonts via `next/font`, icons via `lucide-react`.
+5. **Server Components by default.** `"use client"` only for real interactivity (filters, lightbox, form). Keep client JS small.
+6. **SEO on every route:** `generateMetadata`, canonical URL, Open Graph image, JSON-LD (`LocalBusiness`/`HomeAndConstructionBusiness` sitewide, per-project `CreativeWork`), `app/sitemap.ts`, `app/robots.ts`. Keep old URLs working with redirects where they existed.
+7. **Accessibility floor:** every image has meaningful `alt` (CMS field is required), labelled form controls, visible focus, ≥ 4.5:1 text contrast, `prefers-reduced-motion` respected, heading order h1→h2→h3.
+8. **Simplest thing that works.** No speculative abstractions, config for fixed values, or extra dependencies without a stated reason.
+9. **Tests** for logic (data mapping, utilities, form validation) and key component behaviour. Co-locate as `*.test.ts(x)`.
+10. **Secrets** only in `.env.local` (git-ignored). Document required vars in `.env.example`.
+
+## Agents and skills
+
+- **Claude conducts, agy executes.** Claude owns requirements, design decisions, architecture and verification. Delegate bulk/mechanical work (scaffolding many files, exhaustive tests, migrations, web research) to agy:
+  `agy-delegate --dir <repo-root> [--read-only] [--mode accept-edits] "<task>"`. Small or judgement-heavy edits: do them directly.
+- After any agy write: check `git status` / `git diff` and run the Done gate.
+- Skills to use: `frontend-design` (all UI work), `graphify` (indexing/architecture questions), `antigravity:*` (delegation, research, review), `code-review` / `simplify` / `security-review` before merging, `dataviz` for any charts, `run` to launch and check the app.
+
+## Indexing
+
+Keep the knowledge graph current so agents query it instead of re-reading files:
+- First build: `/graphify .` from repo root. After changes: `graphify update .`.
+- Answer architecture questions from `graphify-out/` first. `graphify-out/` is git-ignored.
+
+## Git
+
+- Author: `ashupal86 <mr.ashu1810@gmail.com>` (set in repo-local git config).
+- Conventional commits, concise, imperative, ≤ 72-char subject: `feat: add project gallery`, `fix: …`, `docs: …`, `chore: …`, `test: …`, `perf: …`.
+- Small focused commits. Never commit secrets, `.env*` (except `.env.example`), build output or raw photo dumps.
+- Commit only when asked or when a task is complete and the Done gate passes.
