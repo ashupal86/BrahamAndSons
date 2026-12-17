@@ -31,3 +31,18 @@ Each direction was reviewed against DESIGN.md v2 and the brief's non-negotiables
 
 ## Round 2 plan
 Apply the notes above with `edit_screens` (each edit creates a new screen, so round 1 stays for comparison).
+
+## Round 2 (Stitch edits, 2026-12-18)
+
+- **B:** fixed. The morning and afternoon frames now show the same room with only the light changing, which is the core of the story. The headline sits on makrana below the photo, with no box. Mobile B is ready for the client.
+- **A:** Stitch produced the right assets, a crisp vector floor plan and an isometric extrusion (`round2/A/A-01`, `A-02`), but returned them as image assets rather than screens. The desktop hero edit was ignored.
+- **C:** a strong tower massing model, complete and half-assembled (`round2/C/C-01`, `C-02`). The desktop edit was ignored (artifact strip still there), and story 3 still contains a menu drawer.
+
+## Round 3 (fresh generation, 2026-12-18)
+
+- **A and C desktop heroes regenerated from scratch:** the layout is now right. A is a 5/7 split with the plan turning into the photo, and the stats row sits on hairlines. C has a huge bone headline, the model on the right, and the stats as floor labels on hairlines.
+- **Image generation failed inside both screens** (broken image placeholders). For client review, composite the round-2 assets into these layouts, or show them in the coded prototype.
+- **Stitch's limits are reached for this work:**
+  - Edits to long desktop pages are unreliable.
+  - It cannot show scroll motion.
+  - The next useful iteration is a coded prototype of the chosen direction's hero and scroll story.
