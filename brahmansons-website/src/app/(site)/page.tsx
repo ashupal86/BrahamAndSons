@@ -1,69 +1,23 @@
-import Image from "next/image";
+import Link from "next/link";
+import { EnquiryForm } from "@/components/enquiry-form";
+import { NewsletterForm } from "@/components/newsletter-form";
+import { ContentImage } from "@/components/content-image";
+import { getFeaturedProjects, getServices, getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+const number = new Intl.NumberFormat("en-IN");
+export default async function HomePage() {
+  const [settings, projects, services, testimonials] = await Promise.all([getSiteSettings(), getFeaturedProjects(), getServices(), getTestimonials()]);
+  return <main id="main">
+    <section aria-labelledby="welcome-title"><h1 id="welcome-title">{settings?.tagline || "Architecture and interiors for the way you work and live."}</h1><p>Commercial architecture and luxury interiors across Greater Noida and Delhi NCR.</p><p><Link href="/work">Explore our work</Link> · <Link href="/contact">Discuss a project</Link></p></section>
+    {settings?.stats?.length ? <section aria-labelledby="experience-title"><h2 id="experience-title">Experience in numbers</h2><dl>{settings.stats.map((stat, index) => <div key={`${stat.label}-${index}`}><dt>{stat.label}</dt><dd>{number.format(stat.value)} {stat.unit}</dd></div>)}</dl></section> : null}
+    <section aria-labelledby="featured-title"><h2 id="featured-title">Selected projects</h2>{projects.length ? <ul>{projects.map((project, index) => <li key={project._id}><article><h3><Link href={`/work/project/${project.slug}`}>{project.title}</Link></h3>{project.cover && <Link href={`/work/project/${project.slug}`}><ContentImage image={project.cover} preload={index === 0} sizes="(max-width: 768px) 100vw, 50vw" /></Link>}<p>{project.summary}</p><p>{project.city} · {project.year}</p></article></li>)}</ul> : <p>Our project portfolio will be added soon.</p>}<p><Link href="/work">View all projects</Link></p></section>
+    <section aria-labelledby="services-title"><h2 id="services-title">Services</h2>{services.length ? <ul>{services.map(service => <li key={service._id}><article><h3>{service.title}</h3><p>{service.summary}</p></article></li>)}</ul> : <p>Our service information will be added soon.</p>}<Link href="/services">All services</Link></section>
+    <section aria-labelledby="testimonials-title"><h2 id="testimonials-title">Client testimonials</h2>{testimonials.length ? <ul>{testimonials.map(testimonial => <li key={testimonial._id}><figure><blockquote><p>{testimonial.quote}</p></blockquote><figcaption>{testimonial.name}{testimonial.role ? `, ${testimonial.role}` : ""}{testimonial.company ? `, ${testimonial.company}` : ""}</figcaption></figure></li>)}</ul> : <p>Client stories will be shared here.</p>}</section>
+    <section aria-labelledby="contact-title"><h2 id="contact-title">Tell us about your project</h2><Suspense fallback={<p>Loading enquiry form…</p>}><EnquiryForm /></Suspense></section>
+    <section aria-labelledby="newsletter-title"><h2 id="newsletter-title">Occasional project and design updates</h2><NewsletterForm /></section>
+    <section aria-labelledby="about-title"><h2 id="about-title">Where we work</h2><p>{settings?.areasServed?.join(", ") || "Greater Noida and Delhi NCR"}</p></section>
+  </main>;
 }
