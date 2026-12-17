@@ -1,6 +1,6 @@
 # DESIGN.md — Braham & Sons design system
 
-Status: **v1, set by the developer.** The client approves via the Stitch prototype (`docs/design/stitch-brief.md`). No UI code until the relevant screen is approved.
+Status: **v2: three directions (A/B/C) for iteration.** The developer (ashupal86) picks the direction and the client approves the Stitch prototype (`docs/design/stitch-brief.md`). Shared foundations apply to every direction. No UI code until a direction and screen are approved.
 
 ## Brief
 
@@ -9,50 +9,104 @@ Status: **v1, set by the developer.** The client approves via the Stitch prototy
 - **Primary job of the site:** prove the work (photos + facts) and get a consultation request. Everything else is secondary.
 - **Second job:** let the client publish a new project from their phone in minutes.
 
-## Concept — "Drawing set"
+## Shared concept
 
-Architects hand clients a drawing set: plans, a title block with the facts, then the built result. The site borrows that
-vocabulary instead of generic "luxury" gold-on-black:
+Every direction keeps three ideas:
+- **Title block:** each project has a block with location, typology, area (sq ft), year and scope, set like the corner block of a drawing sheet. It carries real information and is the signature structural element in all directions.
+- **One scroll story, on the home page only:** a pinned, scroll-scrubbed sequence that tells how a space is made (it differs per direction, see below). The rest of the site is quiet: large photographs, disciplined type, motion only in response to the user.
+- **Performance is part of the design:** the story's first frame is the LCP image, and is server-rendered. The animation and any 3D load after it.
 
-- Every project carries a **title block** — location, typology, area (sq ft), year, scope — set like the corner block of a drawing sheet. It is real information, not decoration.
-- The one memorable moment: on the home page the hero photograph **resolves from a thin line drawing** of the same space (an SVG plan/elevation traced in the CMS, or a generic plan fallback). The drawing is a few KB and doubles as the loading placeholder, so the motion *is* the performance strategy. It runs once, ~1.2 s, and is skipped under `prefers-reduced-motion`.
-- Everything else is quiet: photos large, type disciplined, no scroll-triggered fade-ins on every section, no hover zoom on every card.
+## Directions
 
-## Colour — "Kota & brass"
+Research behind these: `docs/audit/design-research-v2.md`. Each direction has its own palette, hero display face and scroll story. Layout, components, CMS model and performance rules are shared.
 
-Taken from Indian building materials: Kota stone floors, lime-washed walls, brass hardware. Evolves the current gold/black brand into something calmer that lets photography carry the colour.
+### A — Drawing set (Kota & brass)
+For a firm that wants to be read as precise and technical, across commercial and residential work.
 
 | Token | Hex | Use |
 |---|---|---|
 | `ink` | `#1E2524` | Body text, primary buttons |
 | `kota` | `#33403E` | Dark sections, footer, title-block rules |
 | `jaali` | `#F7F7F4` | Page background |
-| `lime` | `#E4E5E0` | Alternate section background, image placeholders |
-| `brass` | `#B08A3E` | Hairline rules, active filter underline, focus ring, large display accents only |
-| `brass-text` | `#7A5B1F` | Brass when used as text/links on light backgrounds |
-| `muted` | `#5B6664` | Secondary text, captions, title-block labels |
-| `error` | `#A3322A` | Form errors only |
+| `lime` | `#E4E5E0` | Alternate sections, image placeholders |
+| `brass` | `#B08A3E` | Rules, focus ring, display accents ≥ 24 px only (3.0:1) |
+| `brass-text` | `#7A5B1F` | Brass as text or links on light backgrounds (5.9:1) |
+| `muted` | `#5B6664` | Secondary text, captions |
 
-Contrast (WCAG): ink/jaali 14.5 · kota/jaali 10.1 · muted/jaali 5.5 · brass-text/jaali 5.9 · jaali/kota 10.1.
-**Rule:** `brass` (#B08A3E) is 3.0:1 on light and 3.4:1 on kota — never body text; only rules, focus rings, icons ≥ 24 px, or text ≥ 24 px bold.
-No gradients. No tinted shadows. Photos provide all the warmth.
+- **Hero display face:** Clash Display (Fontshare, ITF FFL), weight 500 only, hero line and project titles only.
+- **Scroll story, "plan to room":**
+  1. The hero opens on a thin floor plan of a real project (SVG, GSAP DrawSVG drawing the lines).
+  2. On scroll, the walls extrude in isometric (SVG transforms, no WebGL).
+  3. The finished photograph then resolves over the drawing.
+  4. The story unpins into a horizontal, pinned gallery of selected work, each item with its title block.
+- **3D:** none. All vector, around 30 KB.
 
-## Typography
+### B — Stone & light (Makrana & teak)
+A quiet gallery for luxury residential and hospitality work. The photos do all the talking.
 
-One variable family, self-hosted with `next/font/google`: **Archivo** (weights 400–700, width axis 62–125).
-The width axis gives two voices from one file: expanded for display (reads like architectural lettering), normal for text.
-
-| Role | Setting | Size (mobile → desktop) |
+| Token | Hex | Use |
 |---|---|---|
-| Display (hero, project titles) | Archivo wdth 125, wght 600, tracking −0.02em, line-height 1.0 | 40 → 88 px |
-| H2 | wdth 112, wght 600, lh 1.1 | 28 → 44 px |
-| H3 | wdth 100, wght 600, lh 1.2 | 20 → 24 px |
-| Body | wdth 100, wght 400, lh 1.6 | 17 → 18 px, max 68ch |
-| Title-block label | wdth 100, wght 500, 13 px, sentence case, `muted` | — |
-| Title-block value | wdth 100, wght 400, 15 px, tabular figures | — |
+| `charcoal` | `#28282A` | Text, primary buttons (13.5:1) |
+| `makrana` | `#F5F5F0` | Page background (cool marble white, not cream) |
+| `limewash` | `#E9E7E1` | Alternate sections, placeholders |
+| `shadow` | `#5A5753` | Secondary text (6.6:1) |
+| `oak` | `#6E5639` | Links, small accents as text (6.3:1) |
+| `teak` | `#C07A52` | Large accents ≥ 24 px, rules only (3.1:1) |
 
-Scale ratio ≈ 1.333 (perfect fourth). Sentence case everywhere — no all-caps labels, no single-word colour accents in headlines, no script font.
-Numbers (sq ft, years, ₹ budgets) use `font-variant-numeric: tabular-nums` and Indian grouping (`1,34,000 sq ft`) via `Intl.NumberFormat('en-IN')`.
+- **Hero display face:** Gambetta (Fontshare serif, ITF FFL), weight 400, used only for the hero line and project titles. The cool makrana ground and the absence of terracotta keep it away from the generic cream-and-serif look.
+- **Scroll story, "a day in one room":**
+  1. One flagship interior is pinned full-bleed.
+  2. Scrolling scrubs the light from morning to night: 4 to 5 graded photographs of the same frame cross-fade on a `<canvas>`, AVIF, chunk-loaded.
+  3. Short captions name the materials (Makrana floor, teak joinery, lime plaster) as the light changes.
+- **3D (optional, desktop only):** a gaussian-splat walk-through of the flagship room (Spark, `.spz` under 15 MB, desktop, after the user taps "Walk through"). Never loads on mobile.
+
+### C — Built (steel, timber & corten)
+For commercial clients (developers, corporate fit-outs, restaurants). Shows scale and delivery.
+
+| Token | Hex | Use |
+|---|---|---|
+| `structural` | `#121E26` | Page background for the story and dark sections |
+| `pine` | `#283635` | Secondary dark surface |
+| `bone` | `#F1EEE9` | Text on dark (14.6:1), light-section background |
+| `concrete` | `#A9A49C` | Secondary text on dark (6.8:1) |
+| `corten` | `#B8643F` | Large accents on structural ≥ 24 px (4.0:1) |
+| `corten-text` | `#8E4A2E` | Corten as text on bone (5.7:1) |
+
+- **Hero display face:** Cabinet Grotesk (Fontshare, ITF FFL), weight 800, tight tracking, used only for the hero line and the stats.
+- **Scroll story, "floor by floor":**
+  1. A massing model of a commercial building assembles storey by storey as the user scrolls (R3F, flat-shaded with baked light, glTF + Meshopt + KTX2, under 1.5 MB).
+  2. Each storey that lands reveals one real fact: projects delivered, sq ft designed, cities, years.
+- **Mobile and reduced motion:** the same story as 6 pre-rendered AVIF frames scrubbed on a canvas (under 600 KB in total).
+
+## Typography (shared system)
+
+| Role | Face | Notes |
+|---|---|---|
+| Hero display (per direction) | Clash Display / Gambetta / Cabinet Grotesk | Self-hosted with `next/font/local`, one weight, Latin subset, `display: swap`. Only on the hero line and project titles. |
+| Everything else | **System UI stack**: `-apple-system, BlinkMacSystemFont, "Switzer", system-ui, sans-serif` | Renders San Francisco (SF Pro) on macOS and iOS. Switzer (Fontshare) is self-hosted with `preload: false`, so only non-Apple devices download it. |
+
+- **Why SF is not self-hosted:** Apple's SF licence allows it only for UI mock-ups, not as a web font. The `-apple-system` stack is the licensed way to use it.
+- **Fonts allowed:** Fontshare (ITF FFL) and SIL OFL fonts only, and no Pangram Pangram fonts without a paid web licence. Every font is self-hosted with no runtime CDN.
+- **Type scale:**
+  - Display: 40 → 96 px, line-height 1.0, tracking −0.02em.
+  - H2: 28 → 44 px, line-height 1.1.
+  - H3: 20 → 24 px.
+  - Body: 17 → 18 px, line-height 1.6, max 68ch.
+  - Title-block label: 13 px, weight 500, sentence case, muted. Title-block value: 15 px, tabular figures.
+- **Typographic rules:**
+  - Sentence case everywhere.
+  - No all-caps eyebrows, and no single accented word in a headline.
+  - Indian number grouping via `Intl.NumberFormat('en-IN')`, e.g. `1,34,000 sq ft`.
+
+### In the Stitch prototype
+Stitch only offers its own font list, so the prototype uses stand-ins. The real faces are used in code.
+
+| Real face | Stitch stand-in |
+|---|---|
+| SF / system stack | `INTER` |
+| Clash Display (A) | `SYNE` |
+| Gambetta (B) | `LIBRE_CASLON_TEXT` |
+| Cabinet Grotesk (C) | `BRICOLAGE_GROTESQUE` |
 
 ## Layout
 
@@ -65,13 +119,13 @@ Numbers (sq ft, years, ₹ budgets) use `font-variant-numeric: tabular-nums` and
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│ Braham & Sons            Work  Services  Studio  Contact   │  sticky, 64px, jaali, hairline bottom
+│ Braham & Sons            Work  Services  Studio  Contact   │  sticky, 64px, page bg, hairline bottom
 ├────────────────────────────────────────────────────────────┤
 │                                                            │
-│   [ full-bleed hero photo — resolves from line drawing ]   │  100svh−64, one image, preload
+│   [ scroll story — first frame is the LCP image ]         │  pinned; story differs per direction
 │                                                            │
 │  Commercial spaces and interiors,                          │  display, bottom-left over a
-│  designed and built across India.                          │  kota scrim (no gradient wash)
+│  designed and built across India.                          │  dark scrim (no gradient wash)
 │  [Request a consultation]  [See the work]                  │
 ├────────────────────────────────────────────────────────────┤
 │ 120+ projects   1,34,000 sq ft   15 cities   since 20XX    │  one row, server-rendered numbers from CMS
@@ -93,7 +147,7 @@ Numbers (sq ft, years, ₹ budgets) use `font-variant-numeric: tabular-nums` and
 │ Clients (logos, greyscale SVG, only with permission)       │
 │ Testimonials (2–3, real names + project link)              │
 ├────────────────────────────────────────────────────────────┤
-│ Tell us about your space  → short form (name, phone,       │  kota background
+│ Tell us about your space  → short form (name, phone,       │  dark section
 │ project type, city, budget, message) + WhatsApp button     │
 ├────────────────────────────────────────────────────────────┤
 │ Footer: address, phone, email, map link, socials, services │
@@ -104,7 +158,7 @@ Numbers (sq ft, years, ₹ budgets) use `font-variant-numeric: tabular-nums` and
 
 ```
 Work
-[All] [Homes] [Offices] [Cafés & restaurants] [Commercial]     ← real links (crawlable URLs), brass underline on active
+[All] [Homes] [Offices] [Cafés & restaurants] [Commercial]     ← real links (crawlable URLs), accent underline on active
 ┌────────────────┐ ┌────────────────┐ ┌────────────────┐
 │ cover photo     │ │                │ │                │      3 cols desktop / 2 tablet / 1 mobile
 └────────────────┘ └────────────────┘ └────────────────┘      natural aspect, aligned to top
@@ -140,20 +194,44 @@ Next project →  (large, with cover)
 
 | Component | Notes |
 |---|---|
-| Button | Primary: ink bg / jaali text. Secondary: 1px ink outline. 48 px min height. Label says what happens ("Request a consultation", "Send enquiry"). No trailing arrows. |
-| TitleBlock | `<dl>` with label/value rows, kota hairline frame. Used on project cards (compact, one line) and project pages (full). |
+| Button | Primary: text-colour bg / page-bg text. Secondary: 1px outline. 48 px min height. Label says what happens ("Request a consultation", "Send enquiry"). No trailing arrows. |
+| TitleBlock | `<dl>` with label/value rows, hairline frame in the direction's dark tone. Used on project cards (compact, one line) and project pages (full). |
 | ProjectImage | Wraps `next/image`/CMS URL builder: `sizes`, AVIF/WebP, LQIP blur, required `alt`, natural ratio. |
 | FilterNav | `<nav>` of links; `aria-current="page"` on active. |
 | Lightbox | Native `<dialog>`, arrow keys + swipe, focus trapped, Esc closes. Loads full-size image only when opened. |
 | EnquiryForm | Labelled inputs, inline errors in `error` colour with text, server action, honeypot + rate limit. Success: "Enquiry sent. We'll call you within one working day." |
 | WhatsAppButton | Fixed bottom-right on mobile, accessible name "Chat on WhatsApp", 56 px target. |
 
-## Motion
+## Rendering and motion architecture (shared)
 
-- One orchestrated moment: hero line-drawing → photo (stroke draw 800 ms, photo fade 400 ms). Nothing else animates on load.
-- Response motion only: lightbox open/close (200 ms), menu open, form submit state.
-- `prefers-reduced-motion: reduce` → no drawing animation, photo shown directly.
-- No scroll-jacking, no parallax, no counters that count up from 0.
+**Server first.** Pages are React Server Components that fetch from Sanity, cached with `cacheComponents` / `"use cache"` and tag-revalidated by a Sanity webhook.
+The HTML contains all text, title blocks, stats and the story's first frame as an `<Image preload>`. Crawlers and slow phones get the full story as static content.
+
+**Client islands, smallest first.**
+
+| Island | Library | Loads |
+|---|---|---|
+| UI response motion: menu, filters, lightbox, form states | Motion (`motion/react` with `LazyMotion` + `domAnimation`) | With the page (small) |
+| Scroll story: pinning, scrubbing, SplitText for the hero line | GSAP 3.15 + ScrollTrigger (+ DrawSVG for A), via `useGSAP()` from `@gsap/react` | `next/dynamic` after LCP, when the story is near the viewport |
+| Smooth scroll | Lenis, only for `pointer: fine` and no reduced motion, synced to ScrollTrigger | Desktop only |
+| 3D (C, optional B) | R3F 9 + drei (`frameloop="demand"`, `dpr={[1, 2]}`), or Spark for splats | `next/dynamic({ ssr: false })`, only if WebGL2 is available, `!navigator.connection?.saveData` and the device has ≥ 4 cores; otherwise frame-sequence fallback |
+
+**Rules:**
+- GSAP owns scroll-linked timelines and Motion owns UI state transitions. Never both on the same element.
+- `prefers-reduced-motion: reduce` means no pinning, no scrubbing and no 3D: the story renders as a static, stacked sequence of its frames and captions.
+- Nothing animates on load except the hero line (one SplitText reveal, ≤ 800 ms). No fade-in on every section, no hover zoom on every card, no count-up numbers.
+- Budgets (mobile):
+  - First load JS ≤ 150 KB gzip before story and 3D chunks.
+  - Story chunk ≤ 60 KB.
+  - 3D assets ≤ 1.5 MB (C) and only on capable devices.
+  - Total home load before interaction < 1 MB.
+  - LCP < 2.5 s, CLS < 0.05, INP < 200 ms.
+- 3D asset pipeline (architect to web):
+  1. Export from SketchUp or Revit and clean it up in Blender.
+  2. Bake the lighting.
+  3. Export as `.glb`.
+  4. Compress with `gltf-transform` (Meshopt + KTX2).
+  5. Upload to Sanity as a file, with a poster image as the required fallback.
 
 ## Imagery rules (performance budget)
 
@@ -172,15 +250,13 @@ Publishing a project rebuilds only that page (on-demand revalidation via webhook
 
 ## Self-review against generic defaults
 
-Changes made from my first pass and why:
-- Dropped black + gold "luxury" (the current site and every competitor) → Kota/lime/brass, drawn from the materials the firm actually builds with.
-- Dropped Poppins + script font → one variable family using the width axis, so display type feels like drafting lettering without a second download.
-- Replaced card grids with drop shadows → unframed photographs with title blocks; the title block is the signature structural element and carries real data.
-- Removed count-up stats and fade-in-on-scroll everywhere → static server-rendered numbers; one hero motion that is also the image placeholder.
-- Numbering used only for the five-step process, which is an actual sequence.
+- Black + gold "luxury" (the current site and most competitors) is dropped in every direction. The palettes come from materials the firm builds with: Kota, Makrana, teak, corten.
+- B uses a serif on a light ground, so it deliberately avoids warm cream and terracotta (the generic AI look): cool Makrana white and teak instead.
+- C is dark, but its accent is a muted corten rather than an acid colour, and the dark ground exists for the 3D story, not for mood.
+- Each direction has exactly one memorable moment (its scroll story). Everything else stays quiet.
+- Numbering is used only for "How a project runs", which is a real sequence.
 
 ## Open questions for the client
-1. Approve palette and type direction (or keep closer to the existing gold/black?).
-2. Permission to show DLF, Tata, Bikanerwala names/logos/testimonials.
-3. Phone number, full address, year founded, and real stats to publish.
-4. 8–12 strongest projects with original photos for launch.
+1. Permission to show DLF, Tata, Bikanerwala names, logos and testimonials.
+2. Phone number, full address, year founded, and real stats to publish.
+3. 8 to 12 strongest projects with original photos for launch. For B: one room photographed at 4 to 5 times of day from a fixed tripod. For C: a SketchUp or Revit model of one commercial building.

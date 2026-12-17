@@ -68,6 +68,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
 - **Claude conducts, agy executes.** Claude owns requirements, design decisions, architecture and verification. Delegate bulk/mechanical work (scaffolding many files, exhaustive tests, migrations, web research) to agy:
   `agy-delegate --dir <repo-root> [--read-only] [--mode accept-edits] "<task>"`. Small or judgement-heavy edits: do them directly.
 - After any agy write: check `git status` / `git diff` and run the Done gate.
+- agy headless permissions live in `~/.gemini/antigravity-cli/settings.json` → `permissions.allow`. MCP rules must be `mcp(<server>/<tool>)` (bare `mcp(stitch)` does not match); Stitch tools are allow-listed individually, `delete_project` deliberately excluded. `--read-only` ignores MCP allow rules, so Stitch runs go without it and agy is told to run no shell commands.
 - Skills to use: `frontend-design` (all UI work), `graphify` (indexing/architecture questions), `antigravity:*` (delegation, research, review), agy's `stitch::*` skills (prototype screens in Google Stitch from `DESIGN.md`), `code-review` / `simplify` / `security-review` before merging, `dataviz` for any charts, `run` to launch and check the app.
 
 ## Indexing
