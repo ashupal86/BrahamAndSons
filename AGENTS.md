@@ -69,6 +69,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
   `agy-delegate --dir <repo-root> [--read-only] [--mode accept-edits] "<task>"`. Small or judgement-heavy edits: do them directly.
 - After any agy write: check `git status` / `git diff` and run the Done gate.
 - agy headless permissions live in `~/.gemini/antigravity-cli/settings.json` → `permissions.allow`. MCP rules must be `mcp(<server>/<tool>)` (bare `mcp(stitch)` does not match); Stitch tools are allow-listed individually, `delete_project` deliberately excluded. `--read-only` ignores MCP allow rules, so Stitch runs go without it and agy is told to run no shell commands.
+- Stitch via MCP: `list_screens` can return `{}` for a project that has screens. Fetch them with `get_screen` (`name: projects/<p>/screens/<s>`) using the IDs from the generating run. Screenshot download URLs return JSON (`dataString` = base64 PNG) and need the API key header. Commit only compressed previews (≤ 720 px wide WebP) under `docs/design/prototype/roundN/`; originals stay in Stitch.
 - Skills to use: `frontend-design` (all UI work), `graphify` (indexing/architecture questions), `antigravity:*` (delegation, research, review), agy's `stitch::*` skills (prototype screens in Google Stitch from `DESIGN.md`), `code-review` / `simplify` / `security-review` before merging, `dataviz` for any charts, `run` to launch and check the app.
 
 ## Indexing
