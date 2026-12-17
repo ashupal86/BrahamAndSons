@@ -1,6 +1,6 @@
 # DESIGN.md — Braham & Sons design system
 
-Status: **proposal v1 — awaiting client sign-off.** No UI code until the relevant screen below is approved.
+Status: **v1, set by the developer.** The client approves via the Stitch prototype (`docs/design/stitch-brief.md`). No UI code until the relevant screen is approved.
 
 ## Brief
 

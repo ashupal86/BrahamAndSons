@@ -32,7 +32,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
 - Next.js 16 (App Router, `cacheComponents`, Turbopack), React 19, TypeScript strict
 - Tailwind CSS 4, shadcn (base-ui), Aceternity registry (`@aceternity`), `motion`, `lucide-react`
 - Jest 30 + Testing Library (jsdom)
-- CMS: **pending decision** (proposed: Sanity — hosted Studio at `/studio`, built-in image CDN with AVIF/WebP, LQIP and hotspot cropping). Do not add CMS code until confirmed.
+- CMS: **Sanity** (decided 2026-12-18). Studio embedded at `/studio`; images via Sanity's CDN (`@sanity/image-url`, AVIF/WebP, LQIP, hotspot crop).
 
 ## Commands (run in `brahmansons-website/`)
 
@@ -52,7 +52,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
 
 ## Working rules
 
-1. **Design before code.** Each screen gets a wireframe/spec in `DESIGN.md` (or `docs/design/`) and sign-off before components are written.
+1. **Design before code.** The developer (ashupal86) owns design decisions; the client only approves. Flow: `DESIGN.md` → Stitch prototype (agy + `stitch::*` skills, export to Figma) → client approval → components. Brief for Stitch: `docs/design/stitch-brief.md`. No components before the screen is approved.
 2. **Images are the product and the main cost.** Always `next/image` (or the CMS image URL builder) with explicit `sizes`, AVIF/WebP, blur placeholder, lazy below the fold, `preload` (Next 16 replacement for the deprecated `priority`) only on the single LCP image. Never commit raw photos > 500 KB to the repo; originals live in the CMS asset store.
 3. **No hero video autoplay on mobile.** If a video is used it is ≤ 1.5 MB, poster-first, and loaded after LCP.
 4. **No runtime CDNs** for CSS/JS/fonts (the old site loads jQuery, Bootstrap, Font Awesome, AOS, Fancybox, SweetAlert from 5 CDNs). Fonts via `next/font`, icons via `lucide-react`.
@@ -68,7 +68,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
 - **Claude conducts, agy executes.** Claude owns requirements, design decisions, architecture and verification. Delegate bulk/mechanical work (scaffolding many files, exhaustive tests, migrations, web research) to agy:
   `agy-delegate --dir <repo-root> [--read-only] [--mode accept-edits] "<task>"`. Small or judgement-heavy edits: do them directly.
 - After any agy write: check `git status` / `git diff` and run the Done gate.
-- Skills to use: `frontend-design` (all UI work), `graphify` (indexing/architecture questions), `antigravity:*` (delegation, research, review), `code-review` / `simplify` / `security-review` before merging, `dataviz` for any charts, `run` to launch and check the app.
+- Skills to use: `frontend-design` (all UI work), `graphify` (indexing/architecture questions), `antigravity:*` (delegation, research, review), agy's `stitch::*` skills (prototype screens in Google Stitch from `DESIGN.md`), `code-review` / `simplify` / `security-review` before merging, `dataviz` for any charts, `run` to launch and check the app.
 
 ## Indexing
 
