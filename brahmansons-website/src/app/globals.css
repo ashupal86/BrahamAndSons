@@ -164,3 +164,21 @@
   .prose-b ul { list-style: disc; padding-left: 1.25em; }
   .prose-b time, .prose-b .meta { color: var(--muted-foreground); font-size: 15px; }
 }
+
+/* Client logo strip: one continuous loop of two identical halves; pauses on hover/focus. */
+@keyframes marquee-scroll {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee-scroll 40s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
