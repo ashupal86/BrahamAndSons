@@ -1,6 +1,6 @@
 # DESIGN.md — Braham & Sons design system
 
-Status: **v2: three directions (A/B/C) for iteration.** The developer (ashupal86) picks the direction and the client approves the Stitch prototype (`docs/design/stitch-brief.md`). Shared foundations apply to every direction. No UI code until a direction and screen are approved.
+Status: **Direction B (Stone & light) chosen 2026-12-18 and implemented on branch `feat/ui-b`.** A and C are kept below for reference.
 
 ## Brief
 

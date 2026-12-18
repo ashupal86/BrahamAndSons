@@ -30,9 +30,9 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
 ## Stack
 
 - Next.js 16 (App Router, `cacheComponents`, Turbopack), React 19, TypeScript strict
-- Tailwind CSS 4, shadcn (base-ui), Aceternity registry (`@aceternity`), `motion`, `lucide-react`
+- Tailwind CSS 4, shadcn (base-ui), Aceternity registry (`@aceternity`), `motion`, `lucide-react`, GSAP + ScrollTrigger (scroll story), MUI only for the project gallery (`ImageList`, never on the home page)
 - Jest 30 + Testing Library (jsdom)
-- CMS: **Sanity** (decided 2026-12-18). Studio embedded at `/studio`; images via Sanity's CDN (`@sanity/image-url`, AVIF/WebP, LQIP, hotspot crop).
+- CMS: **Sanity** (decided 2026-12-18). Without Sanity env vars, content comes from `src/content/seed.json` (the original site's real content) via `src/lib/sanity/fetch.ts`; `npm run sanity:seed` imports that file into Sanity. Local media lives in `public/media/` (`/images/*` is a legacy redirect). Studio embedded at `/studio`; images via Sanity's CDN (`@sanity/image-url`, AVIF/WebP, LQIP, hotspot crop).
 
 ## Commands (run in `brahmansons-website/`)
 
