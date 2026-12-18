@@ -5,12 +5,11 @@ import { verifyStartedAt } from "@/lib/security/signed-time";
 import { startNewsletter } from "@/lib/newsletter/send-confirmation";
 import { getSiteSettings } from "@/lib/sanity/fetch";
 import { enquirySchema } from "@/lib/enquiry/schema";
-import { fallbackContact } from "@/lib/fallback-contact";
 export type EnquiryState = { ok: boolean; message?: string; errors?: Record<string, string>; startedAt?: string };
 const attempts = new Map<string, number[]>();
 async function failureMessage() {
   const settings = await getSiteSettings();
-  return `We couldn't send your enquiry. Call or WhatsApp us on ${settings?.phone || fallbackContact.phone}.`;
+  return `We couldn't send your enquiry. Call or WhatsApp us on ${settings.phone}.`;
 }
 export async function submitEnquiry(_previous: EnquiryState, formData: FormData): Promise<EnquiryState> {
   const startedAt = String(formData.get("startedAt") ?? "");

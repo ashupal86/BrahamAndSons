@@ -1,15 +1,42 @@
 import type { Metadata } from "next";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { SiteShell } from "@/components/site-shell";
 import { getSiteSettings } from "@/lib/sanity/fetch";
-import { urlFor } from "@/lib/sanity/image";
+import { absoluteImageUrl } from "@/lib/sanity/image";
+import { gambetta, switzer } from "../fonts";
+import "../globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://brahamandsons.com";
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const title = settings?.defaultSeo?.title || settings?.name || "Braham & Sons";
-  const description = settings?.defaultSeo?.description || settings?.tagline || "Commercial architecture and luxury interiors in Greater Noida and Delhi NCR.";
-  return { metadataBase: new URL(siteUrl), title: { default: title, template: "%s | Braham & Sons" }, description, openGraph: { title, description, url: "/", type: "website", ...(settings?.defaultSeo?.ogImage ? { images: [{ url: urlFor(settings.defaultSeo.ogImage.asset).width(1200).url(), alt: settings.defaultSeo.ogImage.alt }] } : {}) } };
+  const title = settings.defaultSeo?.title || settings.name;
+  const description = settings.defaultSeo?.description || settings.tagline || "";
+  const og = settings.defaultSeo?.ogImage;
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: title, template: "%s | Braham & Sons" },
+    description,
+    openGraph: {
+      title,
+      description,
+      url: "/",
+      type: "website",
+      locale: "en_IN",
+      siteName: settings.name,
+      ...(og ? { images: [{ url: absoluteImageUrl(og.url), alt: og.alt }] } : {}),
+    },
+  };
 }
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-IN"><body><SiteShell>{children}</SiteShell></body></html>;
+  return (
+    <html lang="en-IN" className={`${gambetta.variable} ${switzer.variable}`}>
+      <body>
+        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
+          <SiteShell>{children}</SiteShell>
+        </AppRouterCacheProvider>
+      </body>
+    </html>
+  );
 }

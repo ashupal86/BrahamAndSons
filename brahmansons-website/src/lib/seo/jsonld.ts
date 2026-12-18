@@ -1,5 +1,5 @@
 import type { Post, Project, SiteSettings } from "@/lib/sanity/types";
-import { urlFor } from "@/lib/sanity/image";
+import { absoluteImageUrl } from "@/lib/sanity/image";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://brahamandsons.com";
 export function businessJsonLd(settings: SiteSettings | null) {
@@ -9,11 +9,11 @@ export function businessJsonLd(settings: SiteSettings | null) {
 }
 export function projectJsonLd(project: Project) {
   const url = `${baseUrl}/work/project/${project.slug}`;
-  return { "@context": "https://schema.org", "@graph": [{ "@type": "CreativeWork", name: project.title, description: project.summary, url, dateCreated: String(project.year), locationCreated: { "@type": "Place", name: project.city }, ...(project.cover ? { image: urlFor(project.cover.asset).width(1200).url() } : {}) }, breadcrumbJsonLd([{ name: "Home", url: baseUrl }, { name: "Work", url: `${baseUrl}/work` }, { name: project.title, url }]) ] };
+  return { "@context": "https://schema.org", "@graph": [{ "@type": "CreativeWork", name: project.title, description: project.summary, url, ...(project.year ? { dateCreated: String(project.year) } : {}), locationCreated: { "@type": "Place", name: project.city }, ...(project.cover ? { image: absoluteImageUrl(project.cover.url) } : {}) }, breadcrumbJsonLd([{ name: "Home", url: baseUrl }, { name: "Work", url: `${baseUrl}/work` }, { name: project.title, url }]) ] };
 }
 export function postJsonLd(post: Post) {
   const url = `${baseUrl}/journal/${post.slug}`;
-  return { "@context": "https://schema.org", "@graph": [{ "@type": "Article", headline: post.title, description: post.excerpt, datePublished: post.publishedAt, url, ...(post.cover ? { image: urlFor(post.cover.asset).width(1200).url() } : {}) }, breadcrumbJsonLd([{ name: "Home", url: baseUrl }, { name: "Journal", url: `${baseUrl}/journal` }, { name: post.title, url }]) ] };
+  return { "@context": "https://schema.org", "@graph": [{ "@type": "Article", headline: post.title, description: post.excerpt, datePublished: post.publishedAt, url, ...(post.cover ? { image: absoluteImageUrl(post.cover.url) } : {}) }, breadcrumbJsonLd([{ name: "Home", url: baseUrl }, { name: "Journal", url: `${baseUrl}/journal` }, { name: post.title, url }]) ] };
 }
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, item: item.url })) };

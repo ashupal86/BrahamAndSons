@@ -2,7 +2,7 @@ const mockSend = jest.fn();
 let mockIp = 0;
 jest.mock("resend", () => ({ Resend: jest.fn().mockImplementation(() => ({ emails: { send: mockSend } })) }));
 jest.mock("next/headers", () => ({ headers: jest.fn(async () => new Headers({ "x-forwarded-for": `192.0.2.${++mockIp}` })) }));
-jest.mock("@/lib/sanity/fetch", () => ({ getSiteSettings: jest.fn(async () => null) }));
+jest.mock("@/lib/sanity/fetch", () => ({ getSiteSettings: jest.fn(async () => jest.requireActual("@/content/seed.json").siteSettings) }));
 jest.mock("@/lib/newsletter/send-confirmation", () => ({ startNewsletter: jest.fn(async () => undefined) }));
 
 import { submitEnquiry } from "./enquiry";
@@ -41,5 +41,6 @@ describe("enquiry schema and action", () => {
     const result = await submitEnquiry({ ok: false }, makeForm());
     expect(result).toMatchObject({ ok: false, message: expect.stringContaining("couldn't send") });
     expect(result.message).not.toContain("provider secret");
+    expect(result.message).toContain("+91 89203 72862");
   });
 });
