@@ -9,6 +9,7 @@ import { ScrollStory } from "@/components/site/scroll-story";
 import { ProjectCard } from "@/components/site/project-card";
 import { CtaBand } from "@/components/site/cta-band";
 import { ProcessSteps } from "@/components/site/process-steps";
+import { Testimonials } from "@/components/site/testimonials";
 import { getProjectsByTypology, getServices, getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
 import { getHomeProjectSections } from "@/lib/home-content";
 import { routeMetadata } from "@/lib/seo/metadata";
@@ -44,7 +45,7 @@ export default async function HomePage() {
         <div><h2 id="founder-title" className="text-3xl md:text-4xl">{settings.founder?.name ?? "Braham & Sons"}</h2><p className="mt-1 text-sm text-shadow">{settings.founder?.role ?? "Design and build, Delhi NCR"}</p><p className="mt-5 max-w-2xl leading-relaxed">{settings.founder?.bio}</p></div>
       </section>
 
-      <section className="container-page border-b border-border py-12 md:py-16" aria-labelledby="voices-title"><SectionHeading id="voices-title" title="Client perspectives"/><div className="mt-7 grid gap-6 md:grid-cols-3">{testimonials.slice(0, 3).map((item) => <figure key={item._id} className="border-t border-shadow pt-4"><blockquote className="font-display text-xl leading-relaxed">“{item.quote}”</blockquote><figcaption className="mt-4 text-[15px] text-shadow">— {item.name}{item.company && `, ${item.company}`}</figcaption></figure>)}</div></section>
+      <Testimonials testimonials={testimonials} />
 
       <section id="enquiry" className="bg-limewash py-12 md:py-16"><div className="container-page grid gap-8 md:grid-cols-[1.5fr_1fr]"><div><SectionHeading id="home-enquiry-title" title="Tell us about your space"/><div className="mt-6"><Suspense fallback={<div className="h-[520px]" aria-hidden />}><EnquiryForm /></Suspense></div></div><address className="space-y-5 border-t border-border pt-6 not-italic md:mt-2 md:border-t-0 md:border-l md:pl-8"><p><span className="block text-xs text-shadow">Phone</span><a href={`tel:${settings.phone.replace(/\s/g, "")}`}>{settings.phone}</a></p><p><span className="block text-xs text-shadow">WhatsApp</span><a className="text-teak underline" href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello, I'd like to discuss a project.")}`}>Chat on WhatsApp</a></p><p><span className="block text-xs text-shadow">Email</span><a href={`mailto:${settings.email}`}>{settings.email}</a></p><p><span className="block text-xs text-shadow">Studio</span>{settings.address.locality}, {settings.address.city}</p></address></div></section>
       </main>

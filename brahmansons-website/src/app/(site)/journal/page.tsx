@@ -1,24 +1,31 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ContentImage } from "@/components/content-image";
-import { NewsletterForm } from "@/components/newsletter-form";
+import { CtaBand } from "@/components/site/cta-band";
 import { PageHeader } from "@/components/site/page-header";
-import { getPosts } from "@/lib/sanity/fetch";
+import { ProjectCard } from "@/components/site/project-card";
+import { getFeaturedProjects, getPosts, getSiteSettings } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
+import { journalRobots } from "@/lib/seo/journal-metadata";
 
 const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "long" });
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({ title: "Journal", description: "Project stories and design notes from Braham & Sons.", path: "/journal" });
+  const [metadata, posts] = await Promise.all([
+    routeMetadata({ title: "Journal", description: "Project stories and design notes from Braham & Sons.", path: "/journal" }),
+    getPosts(),
+  ]);
+  const robots = journalRobots(posts.length);
+  return robots ? { ...metadata, robots } : metadata;
 }
 
 export default async function JournalPage() {
   const posts = await getPosts();
-  return (
-    <main id="main">
-      <PageHeader title="Journal" intro="Project stories, materials and the decisions behind our spaces." />
-      <div className="container-page">
-        {posts.length ? (
+  if (posts.length) {
+    return (
+      <main id="main">
+        <PageHeader title="Journal" intro="Project stories, materials and the decisions behind our spaces." />
+        <div className="container-page">
           <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
             {posts.map((post) => (
               <li key={post._id}>
@@ -32,24 +39,32 @@ export default async function JournalPage() {
                     <h2 className="mt-4 text-2xl group-hover:text-teak">{post.title}</h2>
                   </Link>
                   <p className="mt-2 text-shadow">{post.excerpt}</p>
-                  <time dateTime={post.publishedAt} className="mt-2 block text-sm text-shadow">
-                    {date.format(new Date(post.publishedAt))}
-                  </time>
+                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-obsidian/20 pt-2 text-sm text-shadow">
+                    <time dateTime={post.publishedAt}>{date.format(new Date(post.publishedAt))}</time>
+                    {post.readingTime && <span>{post.readingTime}</span>}
+                  </div>
                 </article>
               </li>
             ))}
           </ul>
-        ) : (
-          <div className="grid gap-10 border-t border-obsidian pt-10 md:grid-cols-12">
-            <p className="font-display text-3xl leading-snug md:col-span-6">
-              The first stories are being written. Subscribe and we&apos;ll send them to you.
-            </p>
-            <div className="md:col-span-5 md:col-start-8">
-              <NewsletterForm />
-            </div>
-          </div>
-        )}
-      </div>
+        </div>
+      </main>
+    );
+  }
+
+  const [projects, settings] = await Promise.all([getFeaturedProjects(), getSiteSettings()]);
+  return (
+    <main id="main">
+      <PageHeader title="Journal" intro="Project stories, materials and the decisions behind our spaces." />
+      <section aria-labelledby="stories-coming-title" className="container-page">
+        <h2 id="stories-coming-title" className="text-3xl md:text-4xl">Stories are on the way</h2>
+        <p className="mt-3 text-shadow">Meanwhile, see how our projects came together.</p>
+        <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-3">
+          {projects.slice(0, 3).map((project) => <ProjectCard key={project._id} project={project} />)}
+        </div>
+        <Link href="/work" className="mt-8 inline-block text-teak underline underline-offset-4">See all projects</Link>
+      </section>
+      <div className="mt-16"><CtaBand title="Have a site and a deadline?" settings={settings} /></div>
     </main>
   );
 }

@@ -65,6 +65,7 @@ export type Post = {
   title: string;
   slug: string;
   excerpt: string;
+  readingTime?: string;
   cover?: Picture;
   body?: unknown[];
   publishedAt: string;
