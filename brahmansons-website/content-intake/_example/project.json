@@ -1,0 +1,17 @@
+{
+  "title": "North Delhi Studio",
+  "typology": "office",
+  "city": "Delhi",
+  "summary": "A daylight-filled studio with warm timber details.",
+  "brief": "A collaborative office for a growing design team.",
+  "area": "5,000 sq ft",
+  "year": 2025,
+  "featured": false,
+  "cover": "studio-cover.jpg",
+  "photos": [
+    {
+      "file": "studio-cover.jpg",
+      "alt": "Daylit studio reception with a timber desk and indoor planting"
+    }
+  ]
+}

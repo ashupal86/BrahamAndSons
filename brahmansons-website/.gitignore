@@ -22,6 +22,11 @@
 
 # misc
 .DS_Store
+content-intake/*
+!content-intake/README.md
+!content-intake/_example/
+content-intake/_example/*
+!content-intake/_example/project.json
 *.pem
 
 # debug

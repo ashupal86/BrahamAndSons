@@ -53,7 +53,14 @@ const docs = [
     defaultSeo: { title: s.defaultSeo.title, description: s.defaultSeo.description },
   },
   ...(await Promise.all(
-    seed.projects.map(async ({ _id, slug: sl, cover, ...p }) => ({ ...p, _id, _type: "project", slug: slug(sl), cover: await image(cover) })),
+    seed.projects.map(async ({ _id, slug: sl, cover, gallery, ...p }) => ({
+      ...p,
+      _id,
+      _type: "project",
+      slug: slug(sl),
+      cover: await image(cover),
+      ...(gallery ? { gallery: await Promise.all(gallery.map(async (photo, i) => ({ ...await image(photo), _key: key(i) }))) } : {}),
+    })),
   )),
   ...seed.services.map(({ slug: sl, ...x }) => ({ ...x, _type: "service", slug: slug(sl) })),
   // These quotes are already public on the live site; the client confirmed them by publishing them there.
