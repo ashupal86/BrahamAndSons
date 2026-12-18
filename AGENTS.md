@@ -14,7 +14,7 @@ Goals, in priority order:
 4. **Redesign** — follow `DESIGN.md`. No UI code before the design for that screen is agreed.
 
 Audit of the current site: `docs/audit/current-site-audit.md` (Lighthouse reports alongside it).
-Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
+Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`; v2 reference-site research: `docs/audit/design-research-v2-references.md`.
 
 ## Layout
 
@@ -52,7 +52,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`.
 
 ## Working rules
 
-1. **Design before code.** The developer (ashupal86) owns design decisions; the client only approves. Flow: `DESIGN.md` → Stitch prototype (agy + `stitch::*` skills, export to Figma) → client approval → components. Brief for Stitch: `docs/design/stitch-brief.md`. No components before the screen is approved.
+1. **Design before code.** The developer (ashupal86) owns design decisions; the client only approves. Flow: `DESIGN.md` → Stitch prototype (agy + `stitch::*` skills, export to Figma) → client approval → components. Brief for Stitch: `docs/design/stitch-brief-v2.md`. v1 is frozen at tag/branch `v1`; v2 work happens on branch `v2`. No components before the screen is approved.
 2. **Images are the product and the main cost.** Always `next/image` (or the CMS image URL builder) with explicit `sizes`, AVIF/WebP, blur placeholder, lazy below the fold, `preload` (Next 16 replacement for the deprecated `priority`) only on the single LCP image. Never commit raw photos > 500 KB to the repo; originals live in the CMS asset store.
 3. **No hero video autoplay on mobile.** If a video is used it is ≤ 1.5 MB, poster-first, and loaded after LCP.
 4. **No runtime CDNs** for CSS/JS/fonts (the old site loads jQuery, Bootstrap, Font Awesome, AOS, Fancybox, SweetAlert from 5 CDNs). Fonts via `next/font`, icons via `lucide-react`.

@@ -1,262 +1,160 @@
-# DESIGN.md — Braham & Sons design system
+# DESIGN.md — Braham & Sons design system (v2)
 
-Status: **Direction B (Stone & light) chosen 2026-12-18 and implemented on branch `feat/ui-b`.** A and C are kept below for reference.
+Status: **v2, set by the developer on branch `v2`, 2026-12-18.** v1 (direction B as built, plus Stitch rounds 1–4) is frozen
+at tag/branch `v1`; read it there with `git show v1:DESIGN.md`. The client approves v2 from the Stitch prototype
+(`docs/design/stitch-brief-v2.md`). No UI code for a screen until that screen is approved.
+
+Research behind v2: `docs/audit/design-research-v2-references.md` (owner's references architectsatelier.net and
+rafainterior.in, plus Essentia, Flipspaces, Space Matrix, Talati & Partners, and PDA / MERSI / OH Architecture for motion).
 
 ## Brief
 
-- **Subject:** an architecture + design-and-build firm in Greater Noida doing commercial buildings, offices, cafés/restaurants and luxury homes across Delhi NCR and India.
-- **Audience:** business owners and developers commissioning a commercial fit-out; affluent homeowners in NCR. Most arrive on a phone from Google or WhatsApp.
-- **Primary job of the site:** prove the work (photos + facts) and get a consultation request. Everything else is secondary.
-- **Second job:** let the client publish a new project from their phone in minutes.
+- **Subject:** a design-and-build firm in Greater Noida: commercial buildings, offices, cafés/restaurants and luxury homes across Delhi NCR.
+- **Audience:** business owners and developers commissioning a fit-out; affluent NCR homeowners. Most arrive on a phone from Google or WhatsApp and would rather call than type.
+- **Primary job:** prove the work (photos + facts) and turn the visit into a call, a WhatsApp message or an enquiry.
+- **Second job:** the client publishes a new project from their phone in minutes (Sanity).
 
-## Shared concept
+## What v2 changes from v1
 
-Every direction keeps three ideas:
-- **Title block:** each project has a block with location, typology, area (sq ft), year and scope, set like the corner block of a drawing sheet. It carries real information and is the signature structural element in all directions.
-- **One scroll story, on the home page only:** a pinned, scroll-scrubbed sequence that tells how a space is made (it differs per direction, see below). The rest of the site is quiet: large photographs, disciplined type, motion only in response to the user.
-- **Performance is part of the design:** the story's first frame is the LCP image, and is server-rendered. The animation and any 3D load after it.
-
-## Directions
-
-Research behind these: `docs/audit/design-research-v2.md`. Each direction has its own palette, hero display face and scroll story. Layout, components, CMS model and performance rules are shared.
-
-### A — Drawing set (Kota & brass)
-For a firm that wants to be read as precise and technical, across commercial and residential work.
-
-| Token | Hex | Use |
-|---|---|---|
-| `ink` | `#1E2524` | Body text, primary buttons |
-| `kota` | `#33403E` | Dark sections, footer, title-block rules |
-| `jaali` | `#F7F7F4` | Page background |
-| `lime` | `#E4E5E0` | Alternate sections, image placeholders |
-| `brass` | `#B08A3E` | Rules, focus ring, display accents ≥ 24 px only (3.0:1) |
-| `brass-text` | `#7A5B1F` | Brass as text or links on light backgrounds (5.9:1) |
-| `muted` | `#5B6664` | Secondary text, captions |
-
-- **Hero display face:** Clash Display (Fontshare, ITF FFL), weight 500 only, hero line and project titles only.
-- **Scroll story, "plan to room":**
-  1. The hero opens on a thin floor plan of a real project (SVG, GSAP DrawSVG drawing the lines).
-  2. On scroll, the walls extrude in isometric (SVG transforms, no WebGL).
-  3. The finished photograph then resolves over the drawing.
-  4. The story unpins into a horizontal, pinned gallery of selected work, each item with its title block.
-- **3D:** none. All vector, around 30 KB.
-
-### B — Stone & light (Makrana & teak)
-A quiet gallery for luxury residential and hospitality work. The photos do all the talking.
-
-| Token | Hex | Use |
-|---|---|---|
-| `charcoal` | `#28282A` | Text, primary buttons (13.5:1) |
-| `makrana` | `#F5F5F0` | Page background (cool marble white, not cream) |
-| `limewash` | `#E9E7E1` | Alternate sections, placeholders |
-| `shadow` | `#5A5753` | Secondary text (6.6:1) |
-| `oak` | `#6E5639` | Links, small accents as text (6.3:1) |
-| `teak` | `#C07A52` | Large accents ≥ 24 px, rules only (3.1:1) |
-
-- **Hero display face:** Gambetta (Fontshare serif, ITF FFL), weight 400, used only for the hero line and project titles. The cool makrana ground and the absence of terracotta keep it away from the generic cream-and-serif look.
-- **Scroll story, "a day in one room":**
-  1. One flagship interior is pinned full-bleed.
-  2. Scrolling scrubs the light from morning to night: 4 to 5 graded photographs of the same frame cross-fade on a `<canvas>`, AVIF, chunk-loaded.
-  3. Short captions name the materials (Makrana floor, teak joinery, lime plaster) as the light changes.
-- **3D (optional, desktop only):** a gaussian-splat walk-through of the flagship room (Spark, `.spz` under 15 MB, desktop, after the user taps "Walk through"). Never loads on mobile.
-
-### C — Built (steel, timber & corten)
-For commercial clients (developers, corporate fit-outs, restaurants). Shows scale and delivery.
-
-| Token | Hex | Use |
-|---|---|---|
-| `structural` | `#121E26` | Page background for the story and dark sections |
-| `pine` | `#283635` | Secondary dark surface |
-| `bone` | `#F1EEE9` | Text on dark (14.6:1), light-section background |
-| `concrete` | `#A9A49C` | Secondary text on dark (6.8:1) |
-| `corten` | `#B8643F` | Large accents on structural ≥ 24 px (4.0:1) |
-| `corten-text` | `#8E4A2E` | Corten as text on bone (5.7:1) |
-
-- **Hero display face:** Cabinet Grotesk (Fontshare, ITF FFL), weight 800, tight tracking, used only for the hero line and the stats.
-- **Scroll story, "floor by floor":**
-  1. A massing model of a commercial building assembles storey by storey as the user scrolls (R3F, flat-shaded with baked light, glTF + Meshopt + KTX2, under 1.5 MB).
-  2. Each storey that lands reveals one real fact: projects delivered, sq ft designed, cities, years.
-- **Mobile and reduced motion:** the same story as 6 pre-rendered AVIF frames scrubbed on a canvas (under 600 KB in total).
-
-## Typography (shared system)
-
-| Role | Face | Notes |
-|---|---|---|
-| Hero display (per direction) | Clash Display / Gambetta / Cabinet Grotesk | Self-hosted with `next/font/local`, one weight, Latin subset, `display: swap`. Only on the hero line and project titles. |
-| Everything else | **System UI stack**: `-apple-system, BlinkMacSystemFont, "Switzer", system-ui, sans-serif` | Renders San Francisco (SF Pro) on macOS and iOS. Switzer (Fontshare) is self-hosted with `preload: false`, so only non-Apple devices download it. |
-
-- **Why SF is not self-hosted:** Apple's SF licence allows it only for UI mock-ups, not as a web font. The `-apple-system` stack is the licensed way to use it.
-- **Fonts allowed:** Fontshare (ITF FFL) and SIL OFL fonts only, and no Pangram Pangram fonts without a paid web licence. Every font is self-hosted with no runtime CDN.
-- **Type scale:**
-  - Display: 40 → 96 px, line-height 1.0, tracking −0.02em.
-  - H2: 28 → 44 px, line-height 1.1.
-  - H3: 20 → 24 px.
-  - Body: 17 → 18 px, line-height 1.6, max 68ch.
-  - Title-block label: 13 px, weight 500, sentence case, muted. Title-block value: 15 px, tabular figures.
-- **Typographic rules:**
-  - Sentence case everywhere.
-  - No all-caps eyebrows, and no single accented word in a headline.
-  - Indian number grouping via `Intl.NumberFormat('en-IN')`, e.g. `1,34,000 sq ft`.
-
-### In the Stitch prototype
-Stitch only offers its own font list, so the prototype uses stand-ins. The real faces are used in code.
-
-| Real face | Stitch stand-in |
+| v1 problem (owner feedback) | v2 answer |
 |---|---|
-| SF / system stack | `INTER` |
-| Clash Display (A) | `SYNE` |
-| Gambetta (B) | `LIBRE_CASLON_TEXT` |
-| Cabinet Grotesk (C) | `BRICOLAGE_GROTESQUE` |
+| Weak CTA | One primary action, **"Get a free quote"**, in the header at all times, the hero, a mid-page band, every project page and a sticky mobile bar. Call and WhatsApp are always one tap away. |
+| Home page repeated itself (same photo in hero, grid and story) | Every section has one job and its own photos. A photo appears once per page. |
+| No client proof | Client logo strip, full colour, continuous, pauses on hover; stats in the HTML; named testimonials. |
+| No brand mark | The real logo (skyline mark + BRAHAM&SONS wordmark), files in `brahmansons-website/public/brand/`. |
+| Hero form crowded the photo | **No form in the hero.** Hero = headline + buttons. The form lives at the end of the page and on `/contact`. |
+
+What we deliberately do **not** take from the references: hero sliders/carousels, count-up numbers, odd inflated counters
+("987 clients"), autoplay video, preloaders, custom cursors, Gmail addresses, icon-in-circle service cards.
+
+## Palette — "Makrana & obsidian"
+
+Light page, dark stamp. The logo is white-on-black, so dark appears as solid **bands** (header badge on scroll, CTA band,
+enquiry section, footer), never as the whole page, which would crush the detail in interior photos.
+
+| Token | Hex | Use | Contrast |
+|---|---|---|---|
+| `obsidian` | `#18181A` | Text, primary buttons, dark bands, logo ground | 16.2:1 on makrana |
+| `makrana` | `#F5F5F0` | Page background; text on dark bands | 16.2:1 on obsidian |
+| `limewash` | `#E9E7E1` | Alternate sections, image placeholders | obsidian 14.3:1 |
+| `shadow` | `#5A5753` | Secondary text, title-block labels | 6.6:1 on makrana, 5.8:1 on limewash |
+| `teak` | `#8A4F2E` | Links, active nav underline, small accents as text | 5.9:1 on makrana |
+| `teak-light` | `#D4956E` | Links and accents on dark bands only | 7.0:1 on obsidian |
+| `stone` | `#A8A49E` | Secondary text on dark bands | 7.2:1 on obsidian |
+| `error` | `#A3322A` | Form errors (always with text) | 6.4:1 on makrana |
+
+Rules: teak is an accent, not a fill; at most one teak element per viewport. No gradients, no gold, no cream (#F4F1EA family).
+
+## Typography
+
+| Role | Face | Where |
+|---|---|---|
+| Display | **Gambetta** (Fontshare, ITF FFL), 400, self-hosted | Hero headline, section headings, project titles, stat numbers |
+| Brand wordmark | The logo artwork (geometric wide sans) | Header/footer only — never re-typeset |
+| Text | System stack `-apple-system, BlinkMacSystemFont, "Switzer", system-ui, sans-serif` (SF Pro on Apple devices; Switzer self-hosted, `preload: false`) | Everything else |
+
+- SF Pro is never self-hosted (Apple's licence allows mock-ups only); `-apple-system` is the licensed route.
+- Scale: display 44 → 104 px (lh 1.0, −0.02em); H2 30 → 48 px (lh 1.1); H3 20 → 24; body 17 → 18 (lh 1.6, ≤ 68ch); label 13 px.
+- **Every** section heading uses the display face (v1 mixed serif and sans headings — not allowed).
+- Sentence case; no all-caps eyebrows; no single accented word in a headline; Indian digit grouping (`1,34,000 sq ft`).
+- Stitch stand-ins: Gambetta → `LIBRE_CASLON_TEXT`, system/Switzer → `INTER`.
+
+## CTA system
+
+| Label | Style | Where | Goes to |
+|---|---|---|---|
+| **Get a free quote** | Primary: obsidian fill, makrana text, 52 px, 2 px radius | Header (always), hero, mid-page band, services, project pages, mobile sticky bar | `/contact#enquiry` (or the page's own enquiry section) |
+| **Call +91 89203 72862** | Secondary: 1 px obsidian outline | Hero, CTA bands, contact | `tel:` |
+| **Chat on WhatsApp** | Text link with WhatsApp glyph; floating 56 px button on desktop | Bands, float | `wa.me` with prefilled text |
+| **Book a site visit** | Secondary | Services pages, project pages | Contact form with "Site visit" preselected |
+| **Request a quote for a similar space** | Primary | End of each project page | Contact form with the project's typology preselected |
+| **Send enquiry** | Primary | The form itself | Server action → "Enquiry sent. We'll call you within one working day." |
+
+Header: logo left · Work, Services, Studio, Journal · phone number (desktop) · **Get a free quote**. Sticky; on scroll
+it condenses to 56 px. Mobile: logo mark + wordmark, "Get quote" button, menu; bottom sticky bar **Call | Get a free quote**
+(replaces the floating WhatsApp button on mobile).
 
 ## Layout
 
-- 12-column grid, max width 1320 px, gutters 24 px (mobile 16 px, 4 columns). Left-aligned text throughout; nothing centred except the single-line CTA band.
-- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 72, 112. Section padding 72 mobile / 112 desktop.
-- Radius: **0 on photographs** (they are the work, shown like prints), 2 px on inputs and buttons. Hierarchy comes from size and space, not cards.
-- Images keep their real aspect ratio from the CMS (no forced square crops); hotspot set by the client in the CMS controls crops where a ratio is required.
+- 12-col grid, max 1320 px, gutters 24 (mobile 16, 4 cols). Left-aligned; only CTA bands are centred.
+- Spacing (px): 4 8 12 16 24 32 48 72 112. Section padding 72 mobile / 112 desktop.
+- Radius: 0 on photographs; 2 px on buttons and inputs. Hierarchy from size and space, not cards or shadows.
+- **Title block** (signature element): project facts as label/value rows in a 1 px obsidian frame, like the corner block of a drawing sheet.
 
-### Home
-
-```
-┌────────────────────────────────────────────────────────────┐
-│ Braham & Sons            Work  Services  Studio  Contact   │  sticky, 64px, page bg, hairline bottom
-├────────────────────────────────────────────────────────────┤
-│                                                            │
-│   [ scroll story — first frame is the LCP image ]         │  pinned; story differs per direction
-│                                                            │
-│  Commercial spaces and interiors,                          │  display, bottom-left over a
-│  designed and built across India.                          │  dark scrim (no gradient wash)
-│  [Request a consultation]  [See the work]                  │
-├────────────────────────────────────────────────────────────┤
-│ 120+ projects   1,34,000 sq ft   15 cities   since 20XX    │  one row, server-rendered numbers from CMS
-├────────────────────────────────────────────────────────────┤
-│ Selected work                                   All work   │
-│ ┌──────────────────────────┐ ┌───────────┐                 │  asymmetric 7/5 then 5/7 columns,
-│ │  featured project 1       │ │ project 2 │                 │  each with a mini title block under:
-│ └──────────────────────────┘ └───────────┘                 │  "Corporate office · Noida · 5,000 sq ft"
-│ ┌───────────┐ ┌──────────────────────────┐                 │
-│ │ project 3 │ │  project 4                │                 │
-├────────────────────────────────────────────────────────────┤
-│ What we do  (4 services, two-column list, text only)       │  lime background
-├────────────────────────────────────────────────────────────┤
-│ How a project runs: 1 Brief → 2 Concept → 3 Drawings →     │  numbered: a real sequence
-│ 4 Build → 5 Handover                                        │
-├────────────────────────────────────────────────────────────┤
-│ Founder: photo 5 cols + short statement 7 cols             │
-├────────────────────────────────────────────────────────────┤
-│ Clients (logos, greyscale SVG, only with permission)       │
-│ Testimonials (2–3, real names + project link)              │
-├────────────────────────────────────────────────────────────┤
-│ Tell us about your space  → short form (name, phone,       │  dark section
-│ project type, city, budget, message) + WhatsApp button     │
-├────────────────────────────────────────────────────────────┤
-│ Footer: address, phone, email, map link, socials, services │
-└────────────────────────────────────────────────────────────┘
-```
-
-### Work (portfolio index) — `/work`, `/work/[typology]`
+### Home (top to bottom)
 
 ```
-Work
-[All] [Homes] [Offices] [Cafés & restaurants] [Commercial]     ← real links (crawlable URLs), accent underline on active
-┌────────────────┐ ┌────────────────┐ ┌────────────────┐
-│ cover photo     │ │                │ │                │      3 cols desktop / 2 tablet / 1 mobile
-└────────────────┘ └────────────────┘ └────────────────┘      natural aspect, aligned to top
-Project name                                                   H3
-Office · Noida · 5,000 sq ft · 2025                            muted
+┌ header ─ logo · Work Services Studio Journal · +91 89203 72862 · [Get a free quote] ┐
+│ HERO (100svh−64): full-bleed photo of one flagship project, obsidian scrim at the     │
+│ bottom-left only. Display headline "Offices, cafés and homes, designed and built by   │
+│ one team." · subline "Design, civil work, joinery and handover across Delhi NCR —     │
+│ one contract, one timeline." · [Get a free quote] [Call +91 89203 72862]              │
+│ "We call back within one working day."   — no form, no slider                         │
+├ PROOF ─ 4 stats in one row, display numerals: 120+ projects · 1,34,000 sq ft ·        │
+│ 15 cities · 98% would hire us again — then the client logo strip (marquee)            │
+├ STORY "We design. We build. We deliver." (the logo's tagline) ─ pinned on desktop,    │
+│ 3 beats, each its own photo + one sentence; stacked cards on mobile                   │
+├ SELECTED WORK ─ asymmetric 7/5 then 5/7 grid, 4 projects, mini title block under each │
+│ · link "See all projects"                                                             │
+├ CTA BAND (obsidian) ─ "Have a site and a deadline?" [Get a free quote] · Call ·       │
+│ Chat on WhatsApp                                                                      │
+├ SERVICES ─ 4 rows (Commercial architecture, Luxury interiors, Design & build,         │
+│ Project consultancy), each with one line and "Book a site visit" on hover/focus       │
+├ HOW A PROJECT RUNS ─ numbered 1–5 (a real sequence): Brief → Concept → Drawings →     │
+│ Build → Handover                                                                      │
+├ FOUNDER ─ photo + real bio, Dhirendra Kumar Thakur, Founder & Principal Architect     │
+├ TESTIMONIALS ─ 3 real quotes (DLF, Tata, Bikanerwala teams)                            │
+├ ENQUIRY (limewash) ─ "Tell us about your space" + form (name, mobile, project type,   │
+│ city, budget, message) + contact column (phone, WhatsApp, email, Greater Noida)       │
+└ FOOTER (obsidian) ─ light logo, tagline, links, newsletter, contact                   ┘
 ```
-Filters are routes, not JS toggles, so each typology page ranks ("office interior designers Noida").
+
+### Work — `/work`, `/work/[typology]`
+Heading + typology filter as links (All, Offices, Homes, Cafés & restaurants, Commercial; teak underline on active).
+3/2/1-col grid of covers at natural ratio, each with title and mini title block. A CTA band closes the page.
 
 ### Project — `/work/[slug]`
-
-```
-[ lead photo, full-bleed ]
-Project name                                  ┌──────────────── title block ─┐
-Two-sentence summary of the brief.            │ Client     DLF (if allowed)  │
-                                              │ Location   Gurgaon           │
-                                              │ Typology   Corporate office  │
-                                              │ Area       5,000 sq ft       │
-                                              │ Year       2025              │
-                                              │ Scope      Design & build    │
-                                              └──────────────────────────────┘
-Narrative (brief → approach → outcome), 68ch max
-Image sequence: full-width / pair / full-width rhythm, tap opens lightbox (native <dialog>)
-Next project →  (large, with cover)
-[Request a consultation for a similar space]
-```
+Breadcrumb · title · one-line brief · full-bleed cover · title block (location, type, area, year, scope) beside
+"Design approach" · optional material palette swatches · gallery in a full / pair / full rhythm with lightbox ·
+captions where given · "Download the project brochure (PDF)" when the CMS has one · CTA band
+"Planning a space like this?" [Request a quote for a similar space] · next project.
 
 ### Other screens
-- **Services** `/services/[slug]`: one page per service with related projects (SEO landing pages).
-- **Studio** `/studio-about`: founder, team, process, cities served. (`/studio` path is reserved for the CMS.)
-- **Contact** `/contact`: form, phone, WhatsApp, address with static map image (no embedded Google Maps iframe on load).
+Services (one page per service, related projects, Book a site visit) · Studio (founder, process, cities) ·
+Contact (form, phone, WhatsApp, email, static map image).
 
-## Components
+## Motion
 
-| Component | Notes |
-|---|---|
-| Button | Primary: text-colour bg / page-bg text. Secondary: 1px outline. 48 px min height. Label says what happens ("Request a consultation", "Send enquiry"). No trailing arrows. |
-| TitleBlock | `<dl>` with label/value rows, hairline frame in the direction's dark tone. Used on project cards (compact, one line) and project pages (full). |
-| ProjectImage | Wraps `next/image`/CMS URL builder: `sizes`, AVIF/WebP, LQIP blur, required `alt`, natural ratio. |
-| FilterNav | `<nav>` of links; `aria-current="page"` on active. |
-| Lightbox | Native `<dialog>`, arrow keys + swipe, focus trapped, Esc closes. Loads full-size image only when opened. |
-| EnquiryForm | Labelled inputs, inline errors in `error` colour with text, server action, honeypot + rate limit. Success: "Enquiry sent. We'll call you within one working day." |
-| WhatsAppButton | Fixed bottom-right on mobile, accessible name "Chat on WhatsApp", 56 px target. |
+One signature moment (the tagline story); everything else is quiet or answers the user.
 
-## Rendering and motion architecture (shared)
-
-**Server first.** Pages are React Server Components that fetch from Sanity, cached with `cacheComponents` / `"use cache"` and tag-revalidated by a Sanity webhook.
-The HTML contains all text, title blocks, stats and the story's first frame as an `<Image preload>`. Crawlers and slow phones get the full story as static content.
-
-**Client islands, smallest first.**
-
-| Island | Library | Loads |
+| Moment | Desktop | Mobile / reduced motion |
 |---|---|---|
-| UI response motion: menu, filters, lightbox, form states | Motion (`motion/react` with `LazyMotion` + `domAnimation`) | With the page (small) |
-| Scroll story: pinning, scrubbing, SplitText for the hero line | GSAP 3.15 + ScrollTrigger (+ DrawSVG for A), via `useGSAP()` from `@gsap/react` | `next/dynamic` after LCP, when the story is near the viewport |
-| Smooth scroll | Lenis, only for `pointer: fine` and no reduced motion, synced to ScrollTrigger | Desktop only |
-| 3D (C, optional B) | R3F 9 + drei (`frameloop="demand"`, `dpr={[1, 2]}`), or Spark for splats | `next/dynamic({ ssr: false })`, only if WebGL2 is available, `!navigator.connection?.saveData` and the device has ≥ 4 cores; otherwise frame-sequence fallback |
+| Hero | Headline lines rise once (GSAP SplitText, ≤ 700 ms); photo is the server-rendered LCP image, never hidden | Instant render |
+| Story | GSAP ScrollTrigger pin, scrub 0.6, three photos cross-fade with their sentence | Stacked cards, normal scroll |
+| Image reveal | Motion `whileInView`, once, opacity + 8 px | None |
+| Logo strip | CSS keyframes loop, pauses on hover/focus, 0 KB JS | Static row |
+| Stats | Final numbers in HTML; no count-up | Same |
+| Project hover | `scale(1.02)` inside the frame, 500 ms, `(hover: hover)` only | Tap |
+| Header | Condenses on scroll | Same |
 
-**Rules:**
-- GSAP owns scroll-linked timelines and Motion owns UI state transitions. Never both on the same element.
-- `prefers-reduced-motion: reduce` means no pinning, no scrubbing and no 3D: the story renders as a static, stacked sequence of its frames and captions.
-- Nothing animates on load except the hero line (one SplitText reveal, ≤ 800 ms). No fade-in on every section, no hover zoom on every card, no count-up numbers.
-- Budgets (mobile):
-  - First load JS ≤ 150 KB gzip before story and 3D chunks.
-  - Story chunk ≤ 60 KB.
-  - 3D assets ≤ 1.5 MB (C) and only on capable devices.
-  - Total home load before interaction < 1 MB.
-  - LCP < 2.5 s, CLS < 0.05, INP < 200 ms.
-- 3D asset pipeline (architect to web):
-  1. Export from SketchUp or Revit and clean it up in Blender.
-  2. Bake the lighting.
-  3. Export as `.glb`.
-  4. Compress with `gltf-transform` (Meshopt + KTX2).
-  5. Upload to Sanity as a file, with a poster image as the required fallback.
+Libraries: GSAP owns scroll timelines, Motion owns UI state (menu, filters, lightbox, form). Never both on one element.
+Lenis smooth scroll desktop-only. 3D (R3F or splat viewer) only behind an explicit "Walk through" tap on capable desktops.
 
-## Imagery rules (performance budget)
+## Performance budget
 
-- Client uploads originals (any size) to the CMS; the CMS image CDN serves resized AVIF/WebP.
-- Hero ≤ 200 KB at 1600 w; grid thumbnails ≤ 60 KB; project page images ≤ 250 KB at 1920 w.
-- Initial home load < 1 MB total. Only the hero image uses `preload`.
-- No autoplay video on mobile. Optional desktop hero video ≤ 1.5 MB, poster-first, after LCP.
-- Logos as SVG.
+First-load JS ≤ 150 KB gzip; story chunk ≤ 60 KB after LCP; home < 1 MB before interaction; LCP < 2.5 s, CLS < 0.05,
+INP < 200 ms on mobile 4G. Images via the CMS CDN (AVIF/WebP, LQIP); hero ≤ 200 KB at 1600 w; grid ≤ 60 KB; only the hero
+image uses `preload`.
 
-## CMS editing experience (client side)
+## CMS editing (client side)
 
-The client should only ever see plain fields, in this order:
-**Project:** title · cover photo (with hotspot) · gallery (drag to reorder, alt text required per photo) · typology (dropdown) · location · area (sq ft) · year · client name + "show client name publicly" toggle · scope · short summary · story · featured on home (toggle).
-Plus singletons for **Site settings** (phone, WhatsApp, email, address, stats), **Services**, **Testimonials**, **Clients**.
-Publishing a project rebuilds only that page (on-demand revalidation via webhook) — live in under a minute.
+Project: title · cover (hotspot) · gallery (reorder, alt required) · typology · location · area · year · client + "show
+publicly" · scope · summary · story · brochure PDF (optional) · featured toggle. Singletons: Site settings (phone,
+WhatsApp, email, address, stats), Services, Testimonials, Clients (logo + name + permission toggle).
 
 ## Self-review against generic defaults
 
-- Black + gold "luxury" (the current site and most competitors) is dropped in every direction. The palettes come from materials the firm builds with: Kota, Makrana, teak, corten.
-- B uses a serif on a light ground, so it deliberately avoids warm cream and terracotta (the generic AI look): cool Makrana white and teak instead.
-- C is dark, but its accent is a muted corten rather than an acid colour, and the dark ground exists for the 3D story, not for mood.
-- Each direction has exactly one memorable moment (its scroll story). Everything else stays quiet.
-- Numbering is used only for "How a project runs", which is a real sequence.
-
-## Open questions for the client
-1. Permission to show DLF, Tata, Bikanerwala names, logos and testimonials.
-2. Phone number, full address, year founded, and real stats to publish.
-3. 8 to 12 strongest projects with original photos for launch. For B: one room photographed at 4 to 5 times of day from a fixed tripod. For C: a SketchUp or Revit model of one commercial building.
+- No black-and-gold, no cream-and-terracotta: Makrana white and obsidian come from the logo and the stone the firm uses.
+- Dark is structural (bands that frame CTAs and the logo), not mood.
+- One bold moment (the tagline story); numbering only where it is a real sequence (how a project runs).
+- CTAs say what happens; one primary label site-wide.
