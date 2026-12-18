@@ -10,13 +10,25 @@ export function ProjectCard({
   sizes = "(max-width: 768px) 100vw, 50vw",
   aspect = "aspect-[4/3]",
   headingLevel: H = "h3",
+  variant,
 }: {
   project: Project;
   preload?: boolean;
   sizes?: string;
   aspect?: string;
   headingLevel?: "h2" | "h3";
+  variant?: "reveal";
 }) {
+  if (variant === "reveal") {
+    return <article className="reveal-card">
+      <Link href={`/work/project/${project.slug}`} aria-label={project.title} className="reveal-link">
+        <div className="reveal-media">
+          {project.cover && <ContentImage image={project.cover} fill preload={preload} sizes={sizes} className="reveal-image" />}
+        </div>
+        <div className="reveal-details"><H className="text-xl leading-tight">{project.title}</H><TitleBlock project={project} compact className="mt-2" /></div>
+      </Link>
+    </article>;
+  }
   return (
     <article className="group">
       <Link href={`/work/project/${project.slug}`} className="block focus-visible:outline-offset-4">

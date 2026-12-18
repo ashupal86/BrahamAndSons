@@ -3,6 +3,7 @@ import Image from "next/image";
 import { NewsletterForm } from "@/components/newsletter-form";
 import type { Service, SiteSettings } from "@/lib/sanity/types";
 import { navLinks } from "./nav-links";
+import { NorthArrow } from "@/components/graphics/drafting";
 
 async function currentYear() {
   "use cache";
@@ -43,6 +44,7 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
         <div className="md:col-span-2">
           <h2 className="font-sans text-sm font-medium text-stone">Contact</h2>
           <address className="mt-4 space-y-2 not-italic">
+            <NorthArrow className="mb-3 text-teak-light"/>
             <p>{[address.street, address.locality, address.city].filter(Boolean).join(", ")}</p>
             <p><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:underline">{settings.phone}</a></p>
             <p><a href={`mailto:${settings.email}`} className="break-all hover:underline">{settings.email}</a></p>

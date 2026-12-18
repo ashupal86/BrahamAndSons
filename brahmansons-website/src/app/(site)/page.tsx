@@ -10,6 +10,8 @@ import { ProjectCard } from "@/components/site/project-card";
 import { CtaBand } from "@/components/site/cta-band";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { Testimonials } from "@/components/site/testimonials";
+import { Values } from "@/components/site/values";
+import { getServiceIllustration } from "@/components/graphics/illustrations";
 import { getProjectsByTypology, getServices, getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
 import { getHomeProjectSections } from "@/lib/home-content";
 import { routeMetadata } from "@/lib/seo/metadata";
@@ -30,15 +32,16 @@ export default async function HomePage() {
 
       <section className="container-page border-t border-border py-12 md:py-20" aria-labelledby="work-title">
         <SectionHeading id="work-title" title="Our work" />
-        <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{work.map((project) => <li key={project._id}><ProjectCard project={project} /></li>)}</ul>
+        <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{work.map((project) => <li key={project._id}><ProjectCard project={project} variant="reveal" /></li>)}</ul>
         <Link href="/work" className="mt-8 inline-block text-teak underline underline-offset-4">Browse work by type</Link>
       </section>
 
       <CtaBand title="Have a site and a deadline?" settings={settings}/>
 
-      <section className="container-page border-b border-border py-12 md:py-20" aria-labelledby="services-title"><SectionHeading id="services-title" title="Services"/><ul className="mt-7">{services.slice(0, 4).map((service) => <li key={service._id} className="grid gap-2 border-t border-border py-5 md:grid-cols-[1fr_1.5fr_auto] md:items-center"><h3 className="text-2xl">{service.title}</h3><p className="text-sm text-shadow">{service.summary}</p><Link href="/contact?type=site-visit#enquiry" className="text-sm text-teak underline underline-offset-4">Book a site visit</Link></li>)}</ul></section>
+      <section className="container-page border-b border-border py-12 md:py-20" aria-labelledby="services-title"><SectionHeading id="services-title" title="Services"/><ul className="mt-7">{services.slice(0, 4).map((service) => <li key={service._id} className="grid gap-2 border-t border-border py-5 md:grid-cols-[72px_1fr_1.5fr_auto] md:items-center">{(() => { const Illustration = getServiceIllustration(service.slug); return Illustration ? <Illustration className="h-12 w-12 text-teak md:h-[72px] md:w-[72px]"/> : <span aria-hidden className="hidden md:block"/>; })()}<div><h3 className="text-2xl">{service.title}</h3><p className="mt-1 text-sm text-shadow md:hidden">{service.summary}</p></div><p className="hidden text-sm text-shadow md:block">{service.summary}</p><Link href="/contact?type=site-visit#enquiry" className="text-sm text-teak underline underline-offset-4">Book a site visit</Link></li>)}</ul></section>
 
       <ProcessSteps />
+      <Values />
 
       <section className="container-page grid gap-8 border-b border-border py-12 md:grid-cols-[minmax(220px,5fr)_7fr] md:items-center md:py-20" aria-labelledby="founder-title">
         {settings.founder?.photo && <div className="relative aspect-[4/5]"><ContentImage image={settings.founder.photo} fill sizes="(max-width: 767px) 100vw, 42vw" /></div>}

@@ -6,6 +6,7 @@ import { ClientMarquee } from "@/components/site/client-marquee";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { ProofStats } from "@/components/site/hero";
 import { Testimonials } from "@/components/site/testimonials";
+import { Values } from "@/components/site/values";
 import { getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
 
@@ -40,6 +41,7 @@ export default async function StudioProfilePage() {
         </section>
       )}
       {settings.stats?.length ? <ProofStats stats={settings.stats} /> : null}
+      <Values />
       <ClientMarquee clients={settings.clients ?? []} />
       <ProcessSteps title="How we work" />
       <Testimonials testimonials={testimonials} />

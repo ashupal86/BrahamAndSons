@@ -7,6 +7,7 @@ import { ProjectCard } from "@/components/site/project-card";
 import { getFeaturedProjects, getPosts, getSiteSettings } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
 import { journalRobots } from "@/lib/seo/journal-metadata";
+import { DraftingTable } from "@/components/graphics/illustrations";
 
 const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "long" });
 
@@ -57,6 +58,7 @@ export default async function JournalPage() {
     <main id="main">
       <PageHeader title="Journal" intro="Project stories, materials and the decisions behind our spaces." />
       <section aria-labelledby="stories-coming-title" className="container-page">
+        <DraftingTable className="mb-8 h-40 w-40 text-teak"/>
         <h2 id="stories-coming-title" className="text-3xl md:text-4xl">Stories are on the way</h2>
         <p className="mt-3 text-shadow">Meanwhile, see how our projects came together.</p>
         <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-3">

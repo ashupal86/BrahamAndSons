@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageHeader } from "@/components/site/page-header";
 import { getSiteSettings } from "@/lib/sanity/fetch";
+import { SiteVisitPlan } from "@/components/graphics/illustrations";
 import { contactLinks } from "@/lib/contact-links";
 import { routeMetadata } from "@/lib/seo/metadata";
 
@@ -25,7 +26,7 @@ async function ContactContent({ projectType }: { projectType: Promise<string | u
       <PageHeader title="Tell us about your space" intro="Share your site details or book a consultation across Delhi NCR. We call back within one working day." />
       <div className="container-page grid gap-12 pb-16 md:grid-cols-12 md:gap-16 md:pb-24">
         <section id="enquiry" aria-labelledby="enquiry-title" className="scroll-mt-24 md:col-span-7">
-          <h2 id="enquiry-title" className="mb-6 text-2xl">Start an enquiry</h2>
+          <div className="mb-6 flex items-center gap-4"><SiteVisitPlan className="h-20 w-20 shrink-0 text-teak md:h-[120px] md:w-[120px]"/><h2 id="enquiry-title" className="text-2xl">Start an enquiry</h2></div>
           <EnquiryForm projectType={projectType} />
           <p className="mt-4 text-sm text-shadow">Your details are used only to respond to this enquiry. See our <a href="/privacy" className="text-teak underline underline-offset-4">privacy policy</a>.</p>
         </section>
