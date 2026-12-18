@@ -7,9 +7,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-switzer), system-ui, sans-serif;
+  --font-display: var(--font-gambetta), Georgia, serif;
+  --font-heading: var(--font-display);
+  --color-makrana: #F5F5F0;
+  --color-limewash: #E9E7E1;
+  --color-charcoal: #28282A;
+  --color-shadow: #5A5753;
+  --color-oak: #6E5639;
+  --color-teak: #C07A52;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,38 +55,39 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Direction B — Stone & light. Contrast checked: charcoal on makrana 13.5:1, shadow 6.6:1, oak 6.3:1. */
+  --radius: 0.25rem;
+  --background: #F5F5F0;
+  --foreground: #28282A;
+  --card: #F5F5F0;
+  --card-foreground: #28282A;
+  --popover: #F5F5F0;
+  --popover-foreground: #28282A;
+  --primary: #28282A;
+  --primary-foreground: #F5F5F0;
+  --secondary: #E9E7E1;
+  --secondary-foreground: #28282A;
+  --muted: #E9E7E1;
+  --muted-foreground: #5A5753;
+  --accent: #E9E7E1;
+  --accent-foreground: #28282A;
+  --destructive: #A3322A;
+  --border: #D9D6CE;
+  --input: #BDB8AE;
+  --ring: #6E5639;
+  --chart-1: #6E5639;
+  --chart-2: #C07A52;
+  --chart-3: #5A5753;
+  --chart-4: #28282A;
+  --chart-5: #BDB8AE;
+  --sidebar: #F5F5F0;
+  --sidebar-foreground: #28282A;
+  --sidebar-primary: #28282A;
+  --sidebar-primary-foreground: #F5F5F0;
+  --sidebar-accent: #E9E7E1;
+  --sidebar-accent-foreground: #28282A;
+  --sidebar-border: #D9D6CE;
+  --sidebar-ring: #6E5639;
 }
 
 .dark {
@@ -122,9 +129,38 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern", "liga";
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
   html {
     @apply font-sans;
   }
+}
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .container-page { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 768px) { .container-page { padding-inline: 2rem; } }
+}
+
+/* Long-form text (journal, privacy, project stories): serif headings, measured line length. */
+@layer components {
+  .prose-b { max-width: 68ch; font-size: 18px; line-height: 1.6; }
+  .prose-b > * + * { margin-top: 1.25em; }
+  .prose-b h1 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.02; }
+  .prose-b h2 { margin-top: 2.25em; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; }
+  .prose-b h3 { margin-top: 1.75em; font-size: 1.5rem; }
+  .prose-b a { color: var(--color-oak); text-decoration: underline; text-underline-offset: 4px; }
+  .prose-b ul { list-style: disc; padding-left: 1.25em; }
+  .prose-b time, .prose-b .meta { color: var(--muted-foreground); font-size: 15px; }
 }
