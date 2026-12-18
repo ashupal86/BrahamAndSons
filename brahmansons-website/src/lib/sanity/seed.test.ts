@@ -1,9 +1,10 @@
 import { seedContent } from "./seed";
 
 describe("seed content (original site)", () => {
-  it("has the six original portfolio projects, each with a cover and alt text", () => {
+  it("has the six original projects plus the brochure sample, each with a cover and alt text", () => {
     const projects = seedContent.projectsByTypology();
-    expect(projects).toHaveLength(6);
+    expect(projects).toHaveLength(7);
+    expect(projects.map((p) => p.slug)).toContain("coworking-office-interior");
     for (const p of projects) {
       expect(p.cover?.url).toMatch(/^\/media\/work\//);
       expect(p.cover?.alt.length).toBeGreaterThan(10);

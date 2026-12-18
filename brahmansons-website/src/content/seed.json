@@ -197,6 +197,98 @@
       },
       "featured": true,
       "order": 6
+    },
+    {
+      "_id": "project-coworking-office-interior",
+      "title": "Coworking Office Interior",
+      "slug": "coworking-office-interior",
+      "typology": "office",
+      "city": "Delhi NCR",
+      "summary": "Reception, open workstations, cabins and meeting rooms for a coworking operator, designed to balance aesthetics, comfort and productivity.",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "approach",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "approach-span",
+              "text": "We design modern and functional office spaces that reflect each company's identity. Our approach combines creative planning, elegant materials and practical solutions to create productive and inspiring work environments. From reception areas to workstations, cabins and meeting rooms, every space is thoughtfully designed to balance aesthetics and functionality.",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        },
+        {
+          "_type": "block",
+          "_key": "materials",
+          "style": "normal",
+          "children": [
+            {
+              "_type": "span",
+              "_key": "materials-span",
+              "text": "Light wood laminates, textured carpet flooring, glass partitions and charcoal accents create a professional environment that balances aesthetics, comfort and functionality.",
+              "marks": []
+            }
+          ],
+          "markDefs": []
+        }
+      ],
+      "cover": {
+        "url": "/media/work/coworking-office-interior/reception-blue-slat-wall.webp",
+        "width": 1372,
+        "height": 837,
+        "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwAwCdASoUAAwAPwFqrE8rJiQiMAgBYCAJbACdAA7BoQKUQVDADAD+avLs5Ck7IT5+hF6ayc7273W+vYNVgJ4/uMKFHsz7aKsscIBC0GQjmp4WaH/BnKxjg9urkwmtXJuk1Sw2S4WzB89kOREOEeKrz0uBA660u9HjPZ5X2mWFhXnWeCgzWM3Cb/AAAA==",
+        "alt": "Coworking office reception with a blue slatted wall, yellow desk and teal seating"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/coworking-office-interior/open-workstations.webp",
+          "width": 1247,
+          "height": 821,
+          "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAA0APwFqrE6rJiQiMAgBYCAJZQCuHB4ampcohU+UDIZoAAD+x1HK64QT0NBfg/b4yVw/hEUKRidMYdKIBocUltxM8y5YqUrwqaL13OYAwT1lYj6hsmsMnXQLHNAA",
+          "alt": "Open coworking workstations with rows of desks, task chairs and overhead lighting",
+          "caption": "A functional workspace designed for productivity, comfort and efficient team collaboration"
+        },
+        {
+          "url": "/media/work/coworking-office-interior/lounge-area.webp",
+          "width": 1251,
+          "height": 833,
+          "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoUAA0APwFqrE8rJiQiMAgBYCAJbACsAA8JVhAVe4p55swA4CjIMc6nVvT58fF6FoCdmF/YvlRQjulxRJnhMkhFa01QY6aPLq3DesogWMm9FoQgSM6pC67koYT7o8g1qW5YDtb/3kgIwwZv923P3RA3YZxjGCdjAAA=",
+          "alt": "Office lounge with bright yellow and red sofas beneath a timber slatted ceiling"
+        },
+        {
+          "url": "/media/work/coworking-office-interior/meeting-room-timber-baffles.webp",
+          "width": 1120,
+          "height": 630,
+          "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoUAAsAPwFqrE6rJiQiMAgBYCAJZQAAP5ArsVg7OAup2QAA/mgND3m3OfFq5EqXhQCwE2YImB0u0kAdltgmQy0bHDtvbLBHU5ilXTz9a059OI0jJEy7iGIIPqv7NyupFs3tV+5P0RgAAA==",
+          "alt": "Meeting room with a long conference table, glass partition and timber ceiling baffles",
+          "caption": "A modern meeting space designed for professional discussions and effective collaboration"
+        },
+        {
+          "url": "/media/work/coworking-office-interior/training-room.webp",
+          "width": 1600,
+          "height": 900,
+          "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoUAAsAPwFqrE6rJiQiMAgBYCAJZQAATF1aU/BHfTOhR62csADG96CjOfr3Ap/lQ9LYzbd5gBzGH8yKxjkBjOvOonuKmuuTVzOUGx8TzcKyIVr3wlb1yBxCve8l0e4Wy/edUAAA",
+          "alt": "Training room arranged with rows of chairs and tables for group sessions"
+        },
+        {
+          "url": "/media/work/coworking-office-interior/collaborative-workstations.webp",
+          "width": 998,
+          "height": 668,
+          "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoUAA0APwFqrE6rJiQiMAgBYCAJZwDKACB/3OQkSETp2AAA/o37vMZ32MNOXIPKDdKH3xPXnrF+r5QwtDZCMZbFMK7ItTBCj14B/cTgNz5H3a1qRlkEO22GW3fEXqtZUouVvieBbXmy7zTmBSGYIAAA",
+          "alt": "Collaborative office workspace with long desks, ergonomic chairs and indoor plants"
+        },
+        {
+          "url": "/media/work/coworking-office-interior/glass-corridor-plants.webp",
+          "width": 1237,
+          "height": 843,
+          "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoUAA4APwFqrE8rJiQiMAgBYCAJYgC06B2TJKu+nbVJHtCQbAD+zYOPzxi5CQceVOZZt5qweAEk70+jpwfD7j1kz72UhO7pcHyUS7s31zFVyBR1lTKwTuaoNSwYMHyE5FUs/gB1BAAAAA==",
+          "alt": "Glass office corridor with blue slatted wall, potted plants and views into workspaces"
+        }
+      ],
+      "order": 7
     }
   ],
   "services": [
