@@ -1,46 +1,43 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { PageHeader } from "@/components/site/page-header";
 import { getSiteSettings } from "@/lib/sanity/fetch";
+import { contactLinks } from "@/lib/contact-links";
 import { routeMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({
-    title: "Contact",
-    description: "Tell Braham & Sons about your home, office or restaurant project in Delhi NCR. We call back within one working day.",
-    path: "/contact",
-  });
+  return routeMetadata({ title: "Contact", description: "Tell Braham & Sons about your architecture or interiors project in Delhi NCR.", path: "/contact" });
 }
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+type SearchParams = Promise<{ type?: string }>;
+
+export default function ContactPage({ searchParams }: { searchParams: SearchParams }) {
+  return <Suspense fallback={<main id="main" className="container-page min-h-[60vh] py-16"><p>Loading enquiry form…</p></main>}><ContactContent projectType={searchParams.then((params) => params.type)} /></Suspense>;
+}
+
+async function ContactContent({ projectType }: { projectType: Promise<string | undefined> }) {
   const settings = await getSiteSettings();
-  const { address } = settings;
-  const addressLine = [address.street, address.locality, address.city, address.region, address.postalCode].filter(Boolean).join(", ");
-  const whatsapp = settings.whatsapp.replace(/\D/g, "");
+  const links = contactLinks(settings);
   return (
     <main id="main">
-      <PageHeader title="Tell us about your space" intro="Share a few details and we will call you within one working day." />
-      <div id="enquiry" className="container-page grid gap-14 md:grid-cols-12">
-        <section aria-labelledby="enquiry-title" className="md:col-span-7">
-          <h2 id="enquiry-title" className="sr-only">Send an enquiry</h2>
-          <Suspense fallback={<div className="h-[520px]" aria-hidden />}>
-            <EnquiryForm projectType={searchParams.then((p) => p.type)} />
-          </Suspense>
+      <PageHeader title="Tell us about your space" intro="Share your site details or book a consultation across Delhi NCR. We call back within one working day." />
+      <div className="container-page grid gap-12 pb-16 md:grid-cols-12 md:gap-16 md:pb-24">
+        <section id="enquiry" aria-labelledby="enquiry-title" className="scroll-mt-24 md:col-span-7">
+          <h2 id="enquiry-title" className="mb-6 text-2xl">Start an enquiry</h2>
+          <EnquiryForm projectType={projectType} />
+          <p className="mt-4 text-sm text-shadow">Your details are used only to respond to this enquiry. See our <a href="/privacy" className="text-teak underline underline-offset-4">privacy policy</a>.</p>
         </section>
         <section aria-labelledby="contact-details" className="md:col-span-4 md:col-start-9">
-          <h2 id="contact-details" className="text-2xl">Studio</h2>
-          <address className="mt-4 space-y-3 border-t border-foreground pt-4 not-italic">
-            <p>{addressLine}</p>
-            <p><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="text-teak underline-offset-4 hover:underline">{settings.phone}</a></p>
-            <p><a href={`mailto:${settings.email}`} className="text-teak underline-offset-4 hover:underline">{settings.email}</a></p>
-            <p><a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("Hello, I'd like to discuss a project.")}`} target="_blank" rel="noreferrer" className="text-teak underline-offset-4 hover:underline">Chat on WhatsApp</a></p>
-            <p>
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${settings.name}, ${addressLine}`)}`} target="_blank" rel="noreferrer" className="text-teak underline-offset-4 hover:underline">
-                Open in Google Maps
-              </a>
-            </p>
-          </address>
+          <h2 id="contact-details" className="text-2xl">Direct contact</h2>
+          <ul className="mt-6 divide-y divide-obsidian/20 border-y border-obsidian/20">
+            <li><a href={links.phone} className="flex items-start gap-3 underline-offset-4 hover:underline"><Phone aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">Call</span><span>{settings.phone}</span></span></a></li>
+            <li><a href={links.email} className="flex items-start gap-3 underline-offset-4 hover:underline"><Mail aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">Email</span><span className="break-all">{settings.email}</span></span></a></li>
+            <li><a href={links.whatsapp} target="_blank" rel="noreferrer" className="flex items-start gap-3 underline-offset-4 hover:underline"><ArrowUpRight aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">WhatsApp</span><span>Message our team</span></span></a></li>
+            <li><a href={links.directions} target="_blank" rel="noreferrer" className="flex items-start gap-3 underline-offset-4 hover:underline"><MapPin aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">Location</span><span>Greater Noida, India</span><span className="mt-1 block text-sm text-teak">Open in Google Maps</span></span></a></li>
+          </ul>
+          <p className="mt-6 text-sm text-shadow">Serving Greater Noida and projects across Delhi NCR.</p>
         </section>
       </div>
     </main>

@@ -3,34 +3,28 @@ import { getProjectsByTypology } from "@/lib/sanity/fetch";
 import type { Typology } from "@/lib/sanity/types";
 import { typologyLabels } from "@/lib/content/labels";
 import { ProjectCard } from "./site/project-card";
-import { cn } from "@/lib/utils";
 
-const types: { slug: string; title: string; value?: Typology }[] = [
+export const types: { slug: string; title: string; value?: Typology }[] = [
   { slug: "", title: "All" },
-  ...(Object.keys(typologyLabels) as Typology[]).map((value) => ({ slug: value, title: typologyLabels[value], value })),
+  ...(Object.keys(typologyLabels) as Typology[]).map((value) => ({ slug: value, title: value === "commercial-building" ? "Commercial" : typologyLabels[value], value })),
 ];
 export { types as typologyLinks };
 
-/** Filters are real links (crawlable URLs), not client state. Empty types are hidden. */
+/** Filters are real links (crawlable URLs), not client state. */
 export async function ProjectList({ typology }: { typology?: Typology }) {
-  const [projects, all] = await Promise.all([getProjectsByTypology(typology), getProjectsByTypology()]);
-  const present = new Set(all.map((p) => p.typology));
-  const filters = types.filter((t) => !t.value || present.has(t.value));
+  const projects = await getProjectsByTypology(typology);
   return (
     <>
-      <nav aria-label="Filter projects by type" className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-        <ul className="flex gap-2 border-b border-border pb-4">
-          {filters.map((item) => {
+      <nav aria-label="Filter projects by type" className="-mx-4 max-w-full overflow-x-auto px-4 md:mx-0 md:px-0">
+        <ul className="flex w-max min-w-full flex-nowrap gap-6 border-b border-obsidian/20 pb-4">
+          {types.map((item) => {
             const current = typology === item.value;
             return (
               <li key={item.title}>
                 <Link
                   href={item.slug ? `/work/${item.slug}` : "/work"}
                   aria-current={current ? "page" : undefined}
-                  className={cn(
-                    "inline-flex h-10 items-center rounded-full border px-4 text-sm whitespace-nowrap transition-colors",
-                    current ? "border-obsidian bg-obsidian text-makrana" : "border-border hover:border-obsidian",
-                  )}
+                  className={`inline-flex h-10 items-center border-b-2 px-1 text-sm whitespace-nowrap transition-colors ${current ? "border-teak text-teak" : "border-transparent hover:border-obsidian"}`}
                 >
                   {item.title}
                 </Link>
@@ -40,22 +34,22 @@ export async function ProjectList({ typology }: { typology?: Typology }) {
         </ul>
       </nav>
       {projects.length ? (
-        <ul className="mt-10 grid gap-x-8 gap-y-14 md:mt-14 md:grid-cols-2">
+        <ul className="mt-10 grid gap-x-8 gap-y-14 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
-            <li key={project._id} className={cn(index % 3 === 0 && "md:col-span-2")}>
+            <li key={project._id}>
               <ProjectCard
                 project={project}
                 preload={index === 0}
                 headingLevel="h2"
-                aspect={index % 3 === 0 ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3]"}
-                sizes={index % 3 === 0 ? "(max-width: 768px) 100vw, 1320px" : "(max-width: 768px) 100vw, 650px"}
+                aspect="aspect-[4/3]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-10 text-muted-foreground">
-          No projects of this type yet. <Link href="/work" className="text-teak underline underline-offset-4">See all work</Link>
+        <p className="mt-10 text-shadow">
+          No projects in this category yet. <Link href="/work" className="text-teak underline underline-offset-4">See all projects</Link>
         </p>
       )}
     </>

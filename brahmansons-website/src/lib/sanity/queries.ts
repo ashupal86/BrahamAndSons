@@ -9,7 +9,7 @@ const picture = `{
   "height": asset->metadata.dimensions.height,
   "lqip": asset->metadata.lqip
 }`;
-const project = `{..., "slug": slug.current, cover${picture}, gallery[]${picture}}`;
+const project = `{..., "slug": slug.current, "brochure": brochure.asset->{url, size}, cover${picture}, gallery[]${picture}}`;
 const body = `body[]{..., _type == "image" => ${picture}}`;
 
 export const siteSettingsQuery = defineQuery(

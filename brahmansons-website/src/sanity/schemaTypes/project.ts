@@ -8,6 +8,7 @@ export const project = defineType({ name: "project", title: "Project", type: "do
   defineField({ name: "scope", title: "Our scope", type: "string", options: { list: [{ title: "Design", value: "design" }, { title: "Design and build", value: "design-build" }, { title: "Consultancy", value: "consultancy" }] } }),
   defineField({ name: "client", title: "Client (optional)", type: "string" }), defineField({ name: "summary", title: "Short summary", type: "text", validation: r => r.required().max(200) }),
   defineField({ name: "body", title: "Project story", type: "array", of: [{ type: "block" }] }),
+  defineField({ name: "brochure", title: "Brochure (PDF)", type: "file", options: { accept: "application/pdf" } }),
   defineField({ name: "cover", title: "Cover photo", type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Describe this photo", type: "string", validation: r => r.required() })], validation: r => r.required() }),
   defineField({ name: "gallery", title: "More photos", type: "array", of: [{ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Describe this photo", type: "string", validation: r => r.required() }), defineField({ name: "caption", title: "Caption (optional)", type: "string" })] }] }),
   defineField({ name: "featured", title: "Show on homepage", type: "boolean", initialValue: false }), defineField({ name: "order", title: "Display order", type: "number" }),

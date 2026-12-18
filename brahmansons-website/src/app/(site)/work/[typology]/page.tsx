@@ -4,6 +4,8 @@ import { ProjectList, typologyLinks } from "@/components/project-list";
 import { PageHeader } from "@/components/site/page-header";
 import type { Typology } from "@/lib/sanity/types";
 import { routeMetadata } from "@/lib/seo/metadata";
+import { getSiteSettings } from "@/lib/sanity/fetch";
+import { CtaBand } from "@/components/site/cta-band";
 
 export function generateStaticParams() {
   return typologyLinks.filter((item) => item.value).map((item) => ({ typology: item.slug }));
@@ -21,12 +23,14 @@ export default async function TypologyPage({ params }: { params: Promise<{ typol
   const { typology } = await params;
   const item = typologyLinks.find((link) => link.slug === typology && link.value);
   if (!item) notFound();
+  const settings = await getSiteSettings();
   return (
     <main id="main">
-      <PageHeader title={item.title} />
+      <PageHeader title={item.title} intro={`${item.title} designed and built across Delhi NCR.`} />
       <div className="container-page">
         <ProjectList typology={item.value as Typology} />
       </div>
+      <div className="mt-16 md:mt-24"><CtaBand title="Planning a commercial or residential space?" settings={settings} /></div>
     </main>
   );
 }

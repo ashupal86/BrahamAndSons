@@ -28,18 +28,18 @@ export default async function StudioProfilePage() {
           )}
           <div className="md:col-span-6 md:col-start-7 md:self-end">
             <h2 id="founder-title" className="text-4xl md:text-[56px]">{founder.name}</h2>
-            <p className="mt-1 text-muted-foreground">{founder.role}</p>
+            <p className="mt-1 text-shadow">{founder.role}</p>
             <p className="mt-8 text-lg leading-relaxed md:text-xl">{founder.bio}</p>
           </div>
         </section>
       )}
       {settings.stats?.length ? (
         <section aria-label="The studio in numbers" className="container-page mt-24">
-          <dl className="grid grid-cols-2 border-t border-foreground md:grid-cols-4">
+          <dl className="grid grid-cols-2 border-t border-obsidian md:grid-cols-4">
             {settings.stats.map((s) => (
               <div key={s.label} className="py-8">
-                <dd className="tabular font-display text-5xl">{formatNumber(s.value)}<span className="ml-1 text-3xl text-muted-foreground">{s.unit}</span></dd>
-                <dt className="mt-1 text-sm text-muted-foreground">{s.label}</dt>
+                <dd className="tabular whitespace-nowrap font-display text-4xl md:text-5xl">{s.value > 100_000 ? formatNumber(s.value, true) : formatNumber(s.value)}<span className="ml-1 text-2xl text-shadow md:text-3xl">{s.value > 100_000 ? "" : s.unit}</span></dd>
+                <dt className="mt-1 text-sm text-shadow">{s.value > 100_000 ? `${s.unit} ${s.label}`.trim() : s.label}</dt>
               </div>
             ))}
           </dl>
@@ -48,7 +48,7 @@ export default async function StudioProfilePage() {
       {settings.areasServed?.length ? (
         <section aria-labelledby="areas-title" className="container-page mt-16">
           <h2 id="areas-title" className="text-3xl">Where we work</h2>
-          <p className="mt-4 text-lg text-muted-foreground">{settings.areasServed.join(", ")}.</p>
+          <p className="mt-4 text-lg text-shadow">{settings.areasServed.join(", ")}.</p>
         </section>
       ) : null}
     </main>

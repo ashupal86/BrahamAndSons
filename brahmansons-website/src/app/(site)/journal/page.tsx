@@ -31,8 +31,8 @@ export default async function JournalPage() {
                     )}
                     <h2 className="mt-4 text-2xl group-hover:text-teak">{post.title}</h2>
                   </Link>
-                  <p className="mt-2 text-muted-foreground">{post.excerpt}</p>
-                  <time dateTime={post.publishedAt} className="mt-2 block text-sm text-muted-foreground">
+                  <p className="mt-2 text-shadow">{post.excerpt}</p>
+                  <time dateTime={post.publishedAt} className="mt-2 block text-sm text-shadow">
                     {date.format(new Date(post.publishedAt))}
                   </time>
                 </article>
@@ -40,7 +40,7 @@ export default async function JournalPage() {
             ))}
           </ul>
         ) : (
-          <div className="grid gap-10 border-t border-foreground pt-10 md:grid-cols-12">
+          <div className="grid gap-10 border-t border-obsidian pt-10 md:grid-cols-12">
             <p className="font-display text-3xl leading-snug md:col-span-6">
               The first stories are being written. Subscribe and we&apos;ll send them to you.
             </p>

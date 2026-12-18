@@ -14,7 +14,7 @@ export function PortableContent({ value }: { value?: unknown[] }) {
             image.url ? (
               <figure className="my-10">
                 <ContentImage image={image} sizes="(max-width: 768px) 100vw, 768px" />
-                {image.caption && <figcaption className="mt-2 text-sm text-muted-foreground">{image.caption}</figcaption>}
+                {image.caption && <figcaption className="mt-2 text-sm text-shadow">{image.caption}</figcaption>}
               </figure>
             ) : null,
         },

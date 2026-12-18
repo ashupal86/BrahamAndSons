@@ -41,7 +41,7 @@ export function EnquiryFormClient({ startedAt, whatsapp, projectType }: { starte
     return (
       <div role="status" className="border-t border-foreground pt-6">
         <p className="font-display text-3xl">Enquiry sent.</p>
-        <p className="mt-2 text-muted-foreground">We&apos;ll call you within one working day.</p>
+        <p className="mt-2 text-shadow">We&apos;ll call you within one working day.</p>
       </div>
     );
   }
@@ -52,7 +52,7 @@ export function EnquiryFormClient({ startedAt, whatsapp, projectType }: { starte
   return (
     <form action={action} className="grid gap-x-6 gap-y-5 md:grid-cols-2" noValidate={false}>
       {state.message && (
-        <p role="alert" className="text-destructive md:col-span-2">
+        <p role="alert" className="text-error md:col-span-2">
           {state.message}
         </p>
       )}
@@ -68,7 +68,7 @@ export function EnquiryFormClient({ startedAt, whatsapp, projectType }: { starte
       </div>
       <div className="space-y-2">
         <Label htmlFor="enquiry-type">Project type</Label>
-        <div className="relative"><select id="enquiry-type" name="projectType" required defaultValue={projectType === "site-visit" ? "site-visit" : ""} className={selectClass} aria-invalid={!!err("projectType")} aria-describedby={describedBy("projectType")}>
+        <div className="relative"><select id="enquiry-type" name="projectType" required defaultValue={projectTypes.some(([value]) => value === projectType) ? projectType : ""} className={selectClass} aria-invalid={!!err("projectType")} aria-describedby={describedBy("projectType")}>
           <option value="" disabled>Choose one</option>
           {projectTypes.map(([value, label]) => (
             <option key={value} value={value}>{label}</option>
@@ -101,7 +101,7 @@ export function EnquiryFormClient({ startedAt, whatsapp, projectType }: { starte
         <Textarea id="enquiry-message" name="message" maxLength={2000} rows={4} className="rounded-sm bg-makrana text-base" aria-describedby={describedBy("message")} />
         <FieldError name="message" message={err("message")} />
       </div>
-      <label className="flex items-start gap-3 text-sm text-muted-foreground md:col-span-2">
+      <label className="flex items-start gap-3 text-sm text-shadow md:col-span-2">
         <input type="checkbox" name="newsletterOptIn" className="mt-0.5 size-4 accent-teak" />
         <span>Also send me new projects and design notes, about once a month.</span>
       </label>
@@ -129,7 +129,7 @@ export function EnquiryFormClient({ startedAt, whatsapp, projectType }: { starte
 
 function FieldError({ name, message }: { name: string; message?: string }) {
   return message ? (
-    <p id={`${name}-error`} className="text-sm text-destructive">
+    <p id={`${name}-error`} className="text-sm text-error">
       {message}
     </p>
   ) : null;

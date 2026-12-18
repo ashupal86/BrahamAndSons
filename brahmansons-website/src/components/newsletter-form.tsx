@@ -37,12 +37,12 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
           </Button>
         </div>
       </div>
-      <label className={cn("flex items-start gap-3 text-sm", dark ? "text-makrana/80" : "text-muted-foreground")}>
+      <label className={cn("flex items-start gap-3 text-sm", dark ? "text-makrana/80" : "text-shadow")}>
         <input name="consent" type="checkbox" required className="mt-0.5 size-4 accent-teak" />
         <span>Send me new projects and design notes, about once a month. I can unsubscribe any time.</span>
       </label>
       {state.message && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="text-sm text-error">
           {state.message}
         </p>
       )}

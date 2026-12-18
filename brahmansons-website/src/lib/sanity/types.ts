@@ -21,6 +21,9 @@ export type Project = {
   slug: string;
   typology: Typology;
   city: string;
+  country?: string;
+  address?: string;
+  brochure?: { url: string; size?: number };
   /** One line such as "A 3BHK apartment interior". */
   brief?: string;
   areaSqft?: number;
@@ -54,7 +57,7 @@ export type SiteSettings = {
   defaultSeo?: { title?: string; description?: string; ogImage?: Picture };
 };
 
-export type Service = { _id: string; title: string; slug: string; summary: string; body?: unknown[]; order?: number };
+export type Service = { _id: string; title: string; slug: string; summary: string; body?: unknown[]; items?: string[]; order?: number };
 export type Testimonial = { _id: string; quote: string; name: string; role?: string; company?: string };
 export type Post = {
   _id: string;

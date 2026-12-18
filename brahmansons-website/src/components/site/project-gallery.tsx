@@ -21,9 +21,9 @@ export function ProjectGallery({ images, title }: { images: Picture[]; title: st
 
   return (
     <>
-      <ImageList variant="masonry" cols={wide ? 2 : 1} gap={wide ? 24 : 16} sx={{ m: 0, overflow: "visible" }}>
+      <ImageList variant="standard" cols={wide ? 2 : 1} gap={wide ? 24 : 16} sx={{ m: 0, overflow: "visible" }}>
         {images.map((image, i) => (
-          <ImageListItem key={`${image.url}-${i}`}>
+          <ImageListItem key={`${image.url}-${i}`} cols={i === 0 && wide ? 2 : 1}>
             <button
               type="button"
               onClick={() => setIndex(i)}
@@ -32,7 +32,7 @@ export function ProjectGallery({ images, title }: { images: Picture[]; title: st
             >
               <ContentImage image={image} sizes="(max-width: 768px) 100vw, 650px" className="h-auto w-full" />
             </button>
-            {image.caption && <p className="mt-2 text-sm text-muted-foreground">{image.caption}</p>}
+            {image.caption && <p className="mt-2 text-[15px] text-shadow">{image.caption}</p>}
           </ImageListItem>
         ))}
       </ImageList>
