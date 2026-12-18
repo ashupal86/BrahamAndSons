@@ -65,12 +65,12 @@ describe("home sections", () => {
     expect(screen.getByText(/ready for your team on day one/)).toBeInTheDocument();
   });
 
-  it("renders the CTA band and all actions", () => {
+  it("renders the CTA band with one primary action and a quiet phone link", () => {
     render(<CtaBand title="Have a site and a deadline?" settings={settings}/>);
     expect(screen.getByRole("heading", { name: "Have a site and a deadline?" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
-    expect(screen.getByRole("link", { name: /Call/ })).toHaveAttribute("href", "tel:+918920372862");
-    expect(screen.getByRole("link", { name: /Chat on WhatsApp/ })).toHaveAttribute("href", expect.stringContaining("wa.me/918920372862?text="));
+    expect(screen.getByRole("link", { name: settings.phone })).toHaveAttribute("href", "tel:+918920372862");
+    expect(screen.getAllByRole("link")).toHaveLength(2);
   });
 
   it("renders all five process steps without client JavaScript", () => {

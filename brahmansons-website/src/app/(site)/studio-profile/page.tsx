@@ -52,7 +52,7 @@ export default async function StudioProfilePage() {
           <p className="mt-2 text-shadow">Based in {base}; site visits across {visitArea}.</p>
         </section>
       ) : null}
-      <div className="mt-16"><CtaBand title="Ready to walk your site?" settings={settings} secondary="site-visit" /></div>
+      <div className="mt-16"><CtaBand title="Ready to walk your site?" settings={settings} /></div>
     </main>
   );
 }

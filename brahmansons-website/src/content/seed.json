@@ -59,8 +59,8 @@
         "name": "DLF",
         "logo": {
           "url": "/media/clients/dlf.webp",
-          "width": 225,
-          "height": 225,
+          "width": 165,
+          "height": 58,
           "alt": "DLF"
         }
       },
@@ -68,8 +68,8 @@
         "name": "Tata",
         "logo": {
           "url": "/media/clients/tata.webp",
-          "width": 261,
-          "height": 240,
+          "width": 246,
+          "height": 216,
           "alt": "Tata"
         }
       },
