@@ -16,6 +16,11 @@ const OBSIDIAN_RGB = { r: 0x18, g: 0x18, b: 0x1a };
 const OBSIDIAN_RGBA = { ...OBSIDIAN_RGB, alpha: 1 };
 
 const ICO_SIZES = [16, 32, 48];
+const ADAPTIVE_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <style>.m{fill:#18181A}@media (prefers-color-scheme: dark){.m{fill:#F5F5F0}}</style>
+  <path class="m" fill-rule="evenodd" d="M2 9h3v4H2zM6 3h4v10H6zM7 5v1h1V5zM7 7v1h1V7zM7 9v1h1V9zM11 6h3v7h-3zM1 13h14v1H1z"/>
+</svg>
+`;
 const TINY_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
   <rect width="16" height="16" fill="#18181A"/>
   <g fill="#F5F5F0">
@@ -129,6 +134,9 @@ async function main() {
     })),
   );
   await writeAsset("src/app/favicon.ico", buildIco(icoImages));
+
+  // Modern browsers prefer this: transparent background, mark recolours with the browser's light/dark theme.
+  await writeAsset("src/app/icon.svg", Buffer.from(ADAPTIVE_MARK_SVG));
 
   const [appleIcon, icon192, icon512, maskable512] = await Promise.all([
     renderTile(trimmedMark, 180),
