@@ -1,0 +1,253 @@
+{
+  "source": "Original content from brahamandsons.com (December 2026). Used when Sanity is not configured; also the source for `npm run sanity:seed`.",
+  "siteSettings": {
+    "name": "Braham & Sons",
+    "tagline": "High-performance commercial spaces and luxury interiors",
+    "intro": "We specialize in large-scale commercial developments and high-end luxury interior projects. Our approach combines structural integrity with aesthetic finesse.",
+    "phone": "+91 89203 72862",
+    "whatsapp": "+918920372862",
+    "email": "info@brahamandsons.com",
+    "address": {
+      "city": "Greater Noida",
+      "region": "Uttar Pradesh",
+      "country": "IN"
+    },
+    "areasServed": [
+      "Delhi",
+      "Noida",
+      "Greater Noida",
+      "Gurgaon",
+      "Delhi NCR",
+      "India"
+    ],
+    "stats": [
+      {
+        "value": 120,
+        "unit": "+",
+        "label": "Projects delivered"
+      },
+      {
+        "value": 134000,
+        "unit": "sq ft",
+        "label": "Designed"
+      },
+      {
+        "value": 15,
+        "unit": "",
+        "label": "Cities across India"
+      },
+      {
+        "value": 98,
+        "unit": "%",
+        "label": "Client satisfaction"
+      }
+    ],
+    "founder": {
+      "name": "Dhirendra Kumar Thakur",
+      "role": "Founder & Principal Architect",
+      "bio": "Driven by precision, creativity, and a vision to redefine modern architecture, our founder has led Braham & Sons to deliver large-scale commercial and luxury interior projects across India. With years of hands-on experience, the focus remains on combining structural excellence with timeless aesthetics, ensuring every project stands out.",
+      "photo": {
+        "url": "/media/studio/dhirendra-kumar-thakur.webp",
+        "width": 1024,
+        "height": 1024,
+        "lqip": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADwBQCdASoUABQAPu1osFAppaSiqAqpMB2JbACdMoRz3oIoAAUwqa9AHF9iFjnyy5+VXn/UyLCj4AD+07OL07fk9hH8fJzQjwij7BMTZsd3b5xTGUj8sry1XDBaJZfcJm4iZm567vP0TJvY2KBddD1cIZEbBGsum9HuP+fFCRF58+/qcVjL4IralCpAM246xxXOSLWQZj+Ys5rxsNUuabAt/miEDJ9CQ7B1XFytkZR1e3vcZBOKShjHEN+dnfWpMRXmxcoJ34N+SuWxJ9x7eDIBZrPIGAAA",
+        "alt": "Dhirendra Kumar Thakur, founder of Braham & Sons, seated in a studio with timber slat panelling"
+      }
+    },
+    "clients": [
+      {
+        "name": "DLF",
+        "logo": {
+          "url": "/media/clients/dlf.webp",
+          "width": 225,
+          "height": 225,
+          "alt": "DLF"
+        }
+      },
+      {
+        "name": "Tata",
+        "logo": {
+          "url": "/media/clients/tata.webp",
+          "width": 261,
+          "height": 240,
+          "alt": "Tata"
+        }
+      },
+      {
+        "name": "Bikanerwala",
+        "logo": {
+          "url": "/media/clients/bikanerwala.webp",
+          "width": 382,
+          "height": 132,
+          "alt": "Bikanerwala"
+        }
+      }
+    ],
+    "defaultSeo": {
+      "title": "Braham & Sons | Architects and luxury interior designers in Greater Noida",
+      "description": "Commercial architecture, office interiors, restaurant and luxury home interiors across Delhi NCR and India. Design and build from Greater Noida."
+    }
+  },
+  "projects": [
+    {
+      "_id": "project-modern-home-interior",
+      "title": "Modern Home Interior",
+      "slug": "modern-home-interior",
+      "typology": "home",
+      "city": "Delhi",
+      "brief": "A 3BHK apartment interior",
+      "summary": "A 3BHK apartment interior in Delhi, designed by Braham & Sons.",
+      "cover": {
+        "url": "/media/work/modern-home-interior.webp",
+        "width": 1107,
+        "height": 780,
+        "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZwCzgCPVLNXqHefNgcd1/IiAAAD+5fy3tWEzc4PwQAcz3WzxHUnuMMZZdWSyLdnvWcw3PxsWdfUxNtRMiNdfKM3/rRSWixqP1xdZvQ+vzBYibMC+wSPr9juKexuoGbq3YQ81HcsJizQJKuVcYAAA",
+        "alt": "Bedroom with a charcoal feature wall, timber wardrobes and a recessed ceiling with a fan"
+      },
+      "featured": true,
+      "order": 1
+    },
+    {
+      "_id": "project-luxury-living-room",
+      "title": "Luxury Living Room",
+      "slug": "luxury-living-room",
+      "typology": "home",
+      "city": "Gurgaon",
+      "brief": "A villa interior",
+      "summary": "A villa interior in Gurgaon, designed by Braham & Sons.",
+      "cover": {
+        "url": "/media/work/luxury-living-room.webp",
+        "width": 1107,
+        "height": 780,
+        "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZQC2yCPgC7nNKUIs0WcY2agA/k9F3wIOinXVCa1yIIJrB7uc6l3FJ29oFsCA/S2DfWa53cNrLSk19OhQKghXl+1wB5rieJqi2QSIYfrP2EX98MgPv6lOe+lnp2xN2+lqt8bgkAA=",
+        "alt": "Villa bedroom with stone-textured headboard wall, dark drapes and timber wardrobes"
+      },
+      "featured": true,
+      "order": 2
+    },
+    {
+      "_id": "project-corporate-office-workspace",
+      "title": "Corporate Office Workspace",
+      "slug": "corporate-office-workspace",
+      "typology": "office",
+      "city": "Noida",
+      "brief": "A 5,000 sq ft corporate office",
+      "summary": "A 5,000 sq ft corporate office in Noida, designed by Braham & Sons.",
+      "cover": {
+        "url": "/media/work/corporate-office-workspace.webp",
+        "width": 1107,
+        "height": 780,
+        "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JYgCdACHfSZlz1bD0vVAA/rCd5OFPjwbEGeEv246rx3ks9NCecRitdYThewiAaFauu52q31HGFvSbl11uipR4Ivvlq+rCgLouzhkfrs5oqkqfBQu2zVxBHZFi7pkygAA=",
+        "alt": "Office lounge with green leather sofas, timber slat wall and open shelving"
+      },
+      "featured": true,
+      "order": 3,
+      "areaSqft": 5000
+    },
+    {
+      "_id": "project-modern-office-interior",
+      "title": "Modern Office Interior",
+      "slug": "modern-office-interior",
+      "typology": "office",
+      "city": "Delhi",
+      "brief": "A startup office",
+      "summary": "A startup office in Delhi, designed by Braham & Sons.",
+      "cover": {
+        "url": "/media/work/modern-office-interior.webp",
+        "width": 1107,
+        "height": 780,
+        "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZACdAYvC39qDs7Npy7E/QO1LgAD+xAZfCZr3FsA5hsEnl+5B7Llbvwv1/0tM/Mg1H/5qDCI30a0exhBidAuq9xDSVMlGwktVB3ErBDs4h8W5nBTzHvjwXYGIvbBbu9cjkjsCcR6yguup2qFDaXl5DvhF4zLWWYk5CaAAAAA=",
+        "alt": "Conference room with a white oval table, grey chairs, timber slat wall and a wall-mounted screen"
+      },
+      "featured": true,
+      "order": 4
+    },
+    {
+      "_id": "project-cafe-interior-design",
+      "title": "Cafe Interior Design",
+      "slug": "cafe-interior-design",
+      "typology": "hospitality",
+      "city": "Delhi",
+      "brief": "A coffee shop interior",
+      "summary": "A coffee shop interior in Delhi, designed by Braham & Sons.",
+      "cover": {
+        "url": "/media/work/cafe-interior-design.webp",
+        "width": 2400,
+        "height": 1600,
+        "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBdgAVvaHKkKsCoAAP7u4ajtOj+0SN8d8A/scW2zQu/kWGS/sX7OR2aKJvFwbA5izMO1TQd9EPpa6DLVmGESLqHcv02liEOUIM9pzJOzeA9MAdI35Qic6lnOZuPiCeh7AB1nBCTVxUfF8P7lyfazTkOTRkAA",
+        "alt": "Coffee shop with a timber counter, chalkboard menus, pendant lights and bar stools"
+      },
+      "featured": true,
+      "order": 5
+    },
+    {
+      "_id": "project-restaurant-interior",
+      "title": "Restaurant Interior",
+      "slug": "restaurant-interior",
+      "typology": "hospitality",
+      "city": "Gurgaon",
+      "brief": "A fine dining restaurant",
+      "summary": "A fine dining restaurant in Gurgaon, designed by Braham & Sons.",
+      "cover": {
+        "url": "/media/work/restaurant-interior.webp",
+        "width": 736,
+        "height": 552,
+        "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwC7ACHaXSdZ04o+0iBMAAD+2nwlu2p7LOAX2yz3kaU6JI6bRWzp7Fh6ajXXu2+3im64EzLZzlQtnPsfBldwDYOzYhCKMcPT8U7PM0hiFgFL0+2jqo9ERaPm4Fe+hYJOgAAA",
+        "alt": "Rooftop restaurant under a glass roof with rattan pendant lights, hanging plants and timber tables"
+      },
+      "featured": true,
+      "order": 6
+    }
+  ],
+  "services": [
+    {
+      "_id": "service-commercial-architecture",
+      "title": "Commercial Architecture",
+      "slug": "commercial-architecture",
+      "summary": "Corporate offices and retail developments designed with spatial intelligence.",
+      "order": 1
+    },
+    {
+      "_id": "service-luxury-interior-design",
+      "title": "Luxury Interior Design",
+      "slug": "luxury-interior-design",
+      "summary": "High-end residential interiors crafted with premium material detailing.",
+      "order": 2
+    },
+    {
+      "_id": "service-design-and-build",
+      "title": "Design & Build",
+      "slug": "design-and-build",
+      "summary": "End-to-end management ensuring quality control and timeline precision.",
+      "order": 3
+    },
+    {
+      "_id": "service-project-consultancy",
+      "title": "Project Consultancy",
+      "slug": "project-consultancy",
+      "summary": "Strategic planning and feasibility analysis for large-scale developments.",
+      "order": 4
+    }
+  ],
+  "testimonials": [
+    {
+      "_id": "testimonial-dlf",
+      "quote": "Braham & Sons delivered exceptional quality and precision in our commercial project. Highly professional team.",
+      "name": "DLF Project Team",
+      "role": "Commercial client"
+    },
+    {
+      "_id": "testimonial-tata",
+      "quote": "Outstanding interior design and execution. The attention to detail was beyond expectations.",
+      "name": "Tata Interiors Division",
+      "role": "Corporate client"
+    },
+    {
+      "_id": "testimonial-bikanerwala",
+      "quote": "They transformed our restaurant space beautifully. Elegant, functional, and delivered on time.",
+      "name": "Bikanerwala Management",
+      "role": "Hospitality client"
+    }
+  ],
+  "posts": []
+}
