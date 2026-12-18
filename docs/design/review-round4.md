@@ -1,13 +1,13 @@
 # Stitch round 4 — direction B, CTA + consistency pass
 
 Stitch project: `B&S v2 — B Stone & light` (`projects/16814882162559113573`).
-Screens (final): home desktop `c613a66596cd420d925ce9f88861df01`, home mobile `ec7821071021442f82cf89323249ae5a`,
+Screens (final): home desktop `a0e60df736d0410bb209580c317326c1`, home mobile `be75b2376c86446f8dc4fb0828f97e5a`,
 project desktop `281f28bc008644ab85555e79005db227`. Previews in `prototype/round4/`.
 
 ## What changed from the built B home (feedback 2026-12-18: weak CTA, repeated content)
-- **One primary action everywhere: "Get a free quote".** In the header at all times, a 3-field quote form on the hero
-  (name, mobile, project type), a mid-page band ("Have a site and a deadline?"), the final enquiry form, and a sticky
-  Call / Get a free quote bar on mobile. Reference: rafainterior.in (quote form on hero, repeated quote CTA),
+- **One primary action everywhere: "Get a free quote".** In the header at all times, on the hero as
+  buttons only (no form in the hero: "Get a free quote" jumps to the contact form, plus "Call +91 89203 72862"), a mid-page band ("Have a site and a deadline?"), the final enquiry form, and a sticky
+  Call / Get a free quote bar on mobile. Reference: rafainterior.in (repeated quote CTA),
   architectsatelier.net (call button, collaborations wall).
 - **No repeated content.** The built page used the same bedroom photo in the hero, the first grid card and the first scroll
   frame. Now each section has its own job and photo: hero = office reception, story = design / build / deliver
