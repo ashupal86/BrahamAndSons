@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { NewsletterForm } from "@/components/newsletter-form";
 import type { Service, SiteSettings } from "@/lib/sanity/types";
 import { navLinks } from "./nav-links";
@@ -11,36 +12,36 @@ async function currentYear() {
 export async function SiteFooter({ settings, services }: { settings: SiteSettings; services: Service[] }) {
   const { address } = settings;
   return (
-    <footer className="mt-24 bg-charcoal text-makrana md:mt-40">
-      <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:py-24">
-        <div className="md:col-span-5">
-          <p className="font-display text-3xl leading-tight md:text-4xl">Design notes and new projects, about once a month.</p>
-          <div className="mt-6 max-w-md [&_label]:text-makrana/80">
+    <footer className="bg-obsidian text-makrana">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-12 md:py-16">
+        <div className="md:col-span-4">
+          <Link href="/" aria-label="Braham & Sons"><Image src="/brand/logo-full-light.png" alt="Braham & Sons — Design. We build. We deliver." width={360} height={110} className="h-auto w-52" /></Link>
+          <div className="mt-6 max-w-md [&_label]:text-stone">
             <NewsletterForm tone="dark" />
           </div>
         </div>
         <div className="md:col-span-2 md:col-start-7">
-          <h2 className="font-sans text-sm font-medium text-makrana/60">Studio</h2>
+          <h2 className="font-sans text-sm font-medium text-stone">Studio</h2>
           <ul className="mt-4 space-y-2">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:underline">{link.label}</Link>
+                <Link href={link.href} className="text-teak-light hover:underline">{link.label}</Link>
               </li>
             ))}
           </ul>
         </div>
         <div className="md:col-span-2">
-          <h2 className="font-sans text-sm font-medium text-makrana/60">Services</h2>
+          <h2 className="font-sans text-sm font-medium text-stone">Services</h2>
           <ul className="mt-4 space-y-2">
             {services.map((service) => (
               <li key={service._id}>
-                <Link href={`/services#${service.slug}`} className="hover:underline">{service.title}</Link>
+                <Link href={`/services#${service.slug}`} className="text-teak-light hover:underline">{service.title}</Link>
               </li>
             ))}
           </ul>
         </div>
         <div className="md:col-span-2">
-          <h2 className="font-sans text-sm font-medium text-makrana/60">Contact</h2>
+          <h2 className="font-sans text-sm font-medium text-stone">Contact</h2>
           <address className="mt-4 space-y-2 not-italic">
             <p>{[address.street, address.locality, address.city].filter(Boolean).join(", ")}</p>
             <p><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:underline">{settings.phone}</a></p>
@@ -48,7 +49,7 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
           </address>
         </div>
       </div>
-      <div className="container-page flex flex-col gap-2 border-t border-makrana/15 py-6 text-sm text-makrana/60 md:flex-row md:justify-between">
+      <div className="container-page flex flex-col gap-2 border-t border-makrana/15 py-6 text-sm text-stone md:flex-row md:justify-between">
         <p>© {await currentYear()} {settings.name}, {address.city}</p>
         <Link href="/privacy" className="hover:text-makrana">Privacy</Link>
       </div>

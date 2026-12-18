@@ -29,7 +29,7 @@ export async function ProjectList({ typology }: { typology?: Typology }) {
                   aria-current={current ? "page" : undefined}
                   className={cn(
                     "inline-flex h-10 items-center rounded-full border px-4 text-sm whitespace-nowrap transition-colors",
-                    current ? "border-charcoal bg-charcoal text-makrana" : "border-border hover:border-charcoal",
+                    current ? "border-obsidian bg-obsidian text-makrana" : "border-border hover:border-obsidian",
                   )}
                 >
                   {item.title}
@@ -55,7 +55,7 @@ export async function ProjectList({ typology }: { typology?: Typology }) {
         </ul>
       ) : (
         <p className="mt-10 text-muted-foreground">
-          No projects of this type yet. <Link href="/work" className="text-oak underline underline-offset-4">See all work</Link>
+          No projects of this type yet. <Link href="/work" className="text-teak underline underline-offset-4">See all work</Link>
         </p>
       )}
     </>

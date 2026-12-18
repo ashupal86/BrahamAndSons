@@ -29,7 +29,7 @@ export default async function JournalPage() {
                         <ContentImage image={post.cover} fill sizes="(max-width: 768px) 100vw, 33vw" />
                       </div>
                     )}
-                    <h2 className="mt-4 text-2xl group-hover:text-oak">{post.title}</h2>
+                    <h2 className="mt-4 text-2xl group-hover:text-teak">{post.title}</h2>
                   </Link>
                   <p className="mt-2 text-muted-foreground">{post.excerpt}</p>
                   <time dateTime={post.publishedAt} className="mt-2 block text-sm text-muted-foreground">

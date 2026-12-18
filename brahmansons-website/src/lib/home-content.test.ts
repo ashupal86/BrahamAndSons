@@ -1,0 +1,30 @@
+import type { Project } from "@/lib/sanity/types";
+import { getHomeProjectSections } from "./home-content";
+
+const projects = Array.from({ length: 8 }, (_, index) => ({
+  _id: `project-${index}`,
+  title: `Project ${index}`,
+  slug: index === 4 ? "coworking-office-interior" : `project-${index}`,
+  typology: "office" as const,
+  city: "Noida",
+  summary: "Project summary",
+  cover: { url: `/project-${index}.webp`, width: 1200, height: 800, alt: `Project ${index} cover` },
+})) satisfies Project[];
+
+describe("getHomeProjectSections", () => {
+  it("keeps the hero project out of the story and selected work", () => {
+    const sections = getHomeProjectSections(projects);
+    const usedIds = [sections.hero, ...sections.story, ...sections.work].map((project) => project?._id);
+    expect(sections.hero?.slug).toBe("coworking-office-interior");
+    expect(new Set(usedIds).size).toBe(usedIds.length);
+    expect(new Set([sections.hero, ...sections.story, ...sections.work].map((project) => project?.cover?.url)).size).toBe(8);
+    expect(sections.work).toHaveLength(4);
+  });
+
+  it("does not display a photo twice when projects share a cover", () => {
+    const duplicate = { ...projects[7], cover: projects[0].cover };
+    const sections = getHomeProjectSections([...projects, duplicate]);
+    const photos = [sections.hero, ...sections.story, ...sections.work].map((project) => project?.cover?.url).filter(Boolean);
+    expect(new Set(photos).size).toBe(photos.length);
+  });
+});

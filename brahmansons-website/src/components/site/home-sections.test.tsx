@@ -1,0 +1,75 @@
+import { render, screen } from "@testing-library/react";
+import type { Project, SiteSettings } from "@/lib/sanity/types";
+import { Hero, ProofStats } from "./hero";
+import { ClientMarquee } from "./client-marquee";
+import { ScrollStory } from "./scroll-story";
+import { CtaBand } from "./cta-band";
+import { ProcessSteps } from "./process-steps";
+import { EnquiryFormClient } from "@/components/enquiry-form-client";
+
+jest.mock("@/app/actions/enquiry", () => ({ submitEnquiry: jest.fn() }));
+
+jest.mock("@/components/content-image", () => ({ ContentImage: ({ image, preload }: { image: { alt: string }; preload?: boolean }) => <div role="img" aria-label={image.alt} data-preload={preload ? "true" : undefined}/> }));
+jest.mock("./hero-intro", () => ({ HeroIntro: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+jest.mock("./scroll-story-motion", () => ({ ScrollStoryMotion: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+
+const settings = {
+  name: "Braham & Sons", phone: "+91 89203 72862", whatsapp: "+91 89203 72862", email: "studio@example.com",
+  address: { city: "Greater Noida", country: "India" }, stats: [
+    { value: 120, unit: "+", label: "Projects delivered" }, { value: 134000, unit: "sq ft", label: "Designed" },
+    { value: 15, unit: "", label: "Cities" }, { value: 98, unit: "%", label: "Satisfaction" },
+  ],
+} as SiteSettings;
+const project = (id: string): Project => ({ _id: id, title: id, slug: id, typology: "office", city: "Noida", summary: "Summary", cover: { url: `/${id}.webp`, width: 800, height: 600, alt: `${id} photo` } });
+
+describe("home sections", () => {
+  it("renders the hero headline and both actions", () => {
+    render(<Hero settings={settings} image={project("hero").cover}/>);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Offices, cafés and homes, designed and built by one team.");
+    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
+    expect(screen.getByRole("link", { name: /Call \+91/ })).toHaveAttribute("href", "tel:+918920372862");
+    expect(screen.getByRole("img", { name: "hero photo" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "hero photo" })).toHaveAttribute("data-preload", "true");
+  });
+
+  it("formats the area proof stat as 1.34 lakh", () => {
+    render(<ProofStats stats={settings.stats!}/>);
+    expect(screen.getByText("1.34 lakh")).toBeInTheDocument();
+    expect(screen.getByText("sq ft designed")).toBeInTheDocument();
+  });
+
+  it("exposes each client once to assistive technology", () => {
+    render(<ClientMarquee clients={[{ name: "DLF" }, { name: "Tata" }]} />);
+    for (const name of ["DLF", "Tata"]) {
+      const labels = screen.getAllByText(name);
+      expect(labels).toHaveLength(2);
+      expect(labels.filter((label) => !label.closest("ul")?.hasAttribute("aria-hidden"))).toHaveLength(1);
+    }
+  });
+
+  it("renders all story beats as static content", () => {
+    render(<ScrollStory projects={[project("design"), project("build"), project("deliver")]}/>);
+    expect(screen.getByText("Every square foot is planned around workflow, natural light, and material longevity before a single wall is raised.")).toBeInTheDocument();
+    expect(screen.getByText(/no third-party hand-offs/)).toBeInTheDocument();
+    expect(screen.getByText(/ready for your team on day one/)).toBeInTheDocument();
+  });
+
+  it("renders the CTA band and all actions", () => {
+    render(<CtaBand title="Have a site and a deadline?" settings={settings}/>);
+    expect(screen.getByRole("heading", { name: "Have a site and a deadline?" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
+    expect(screen.getByRole("link", { name: /Call/ })).toHaveAttribute("href", "tel:+918920372862");
+    expect(screen.getByRole("link", { name: /Chat on WhatsApp/ })).toHaveAttribute("href", expect.stringContaining("wa.me/918920372862?text="));
+  });
+
+  it("renders all five process steps without client JavaScript", () => {
+    render(<ProcessSteps/>);
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+    expect(screen.getByText("5. Handover")).toBeInTheDocument();
+  });
+
+  it("preselects site visit enquiries from the query value", () => {
+    render(<EnquiryFormClient startedAt="started" whatsapp="918920372862" projectType="site-visit"/>);
+    expect(screen.getByRole("combobox", { name: "Project type" })).toHaveValue("site-visit");
+  });
+});

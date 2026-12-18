@@ -7,7 +7,7 @@ export function SectionHeading({ id, title, link }: { id: string; title: string;
         {title}
       </h2>
       {link && (
-        <Link href={link.href} className="shrink-0 text-sm font-medium text-oak underline-offset-4 hover:underline">
+        <Link href={link.href} className="shrink-0 text-sm font-medium text-teak underline-offset-4 hover:underline">
           {link.label}
         </Link>
       )}

@@ -15,10 +15,14 @@ export function TitleBlock({ project, compact = false, className }: { project: P
   ];
 
   if (compact) {
+    const compactRows: [string, string][] = [
+      ["Location", project.city],
+      ["Type / scale", `${typologyLabels[project.typology]}${project.areaSqft ? ` · ${formatNumber(project.areaSqft)} sq ft` : ""}`],
+    ];
     return (
-      <p className={cn("text-sm text-muted-foreground", className)}>
-        {rows.slice(0, 3).map(([, value]) => value).join(", ")}
-      </p>
+      <dl className={cn("grid grid-cols-1 border border-obsidian text-xs", className)}>
+        {compactRows.map(([label, value]) => <div key={label} className="flex justify-between gap-3 border-b border-obsidian px-2 py-1 last:border-0"><dt className="text-shadow">{label}</dt><dd className="text-right">{value}</dd></div>)}
+      </dl>
     );
   }
 

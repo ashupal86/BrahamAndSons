@@ -39,7 +39,7 @@ export function ProjectGallery({ images, title }: { images: Picture[]; title: st
 
       <Dialog open={open} onOpenChange={(o) => !o && setIndex(null)}>
         <DialogContent
-          className="max-w-[min(96vw,1400px)] gap-3 border-0 bg-charcoal p-3 text-makrana sm:max-w-[min(96vw,1400px)]"
+          className="max-w-[min(96vw,1400px)] gap-3 border-0 bg-obsidian p-3 text-makrana sm:max-w-[min(96vw,1400px)]"
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") step(1);
             if (e.key === "ArrowLeft") step(-1);

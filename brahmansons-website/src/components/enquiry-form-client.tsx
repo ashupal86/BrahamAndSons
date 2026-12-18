@@ -17,6 +17,7 @@ const projectTypes = [
   ["hospitality", "Café or restaurant"],
   ["retail", "Retail"],
   ["commercial-building", "Commercial building"],
+  ["site-visit", "Site visit"],
   ["other", "Something else"],
 ] as const;
 const budgets = [
@@ -33,7 +34,7 @@ const selectClass = cn(
   "w-full appearance-none border border-input px-3 pr-10 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40",
 );
 
-export function EnquiryFormClient({ startedAt, whatsapp }: { startedAt: string; whatsapp: string }) {
+export function EnquiryFormClient({ startedAt, whatsapp, projectType }: { startedAt: string; whatsapp: string; projectType?: string }) {
   const [state, action, pending] = useActionState(submitEnquiry, initialState);
 
   if (state.ok) {
@@ -67,7 +68,7 @@ export function EnquiryFormClient({ startedAt, whatsapp }: { startedAt: string; 
       </div>
       <div className="space-y-2">
         <Label htmlFor="enquiry-type">Project type</Label>
-        <div className="relative"><select id="enquiry-type" name="projectType" required defaultValue="" className={selectClass} aria-invalid={!!err("projectType")} aria-describedby={describedBy("projectType")}>
+        <div className="relative"><select id="enquiry-type" name="projectType" required defaultValue={projectType === "site-visit" ? "site-visit" : ""} className={selectClass} aria-invalid={!!err("projectType")} aria-describedby={describedBy("projectType")}>
           <option value="" disabled>Choose one</option>
           {projectTypes.map(([value, label]) => (
             <option key={value} value={value}>{label}</option>

@@ -22,6 +22,7 @@ describe("enquiry schema and action", () => {
   it("accepts valid enquiry fields and rejects invalid Indian numbers", () => {
     expect(enquirySchema.safeParse({ name: "Asha Sharma", phone: "9876543210", projectType: "office", city: "Noida", budget: "25-50-lakh" }).success).toBe(true);
     expect(enquirySchema.safeParse({ name: "A", phone: "123", projectType: "other", city: "Noida", budget: "above-5-crore" }).success).toBe(false);
+    expect(enquirySchema.safeParse({ name: "Asha Sharma", phone: "9876543210", projectType: "site-visit", city: "Noida", budget: "25-50-lakh" }).success).toBe(true);
   });
   it("sends a lead email and returns success", async () => {
     await expect(submitEnquiry({ ok: false }, makeForm())).resolves.toEqual({ ok: true });

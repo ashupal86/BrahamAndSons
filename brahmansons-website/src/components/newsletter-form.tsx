@@ -32,7 +32,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
             required
             className={cn("h-12 rounded-sm", dark && "border-makrana/30 bg-transparent text-makrana placeholder:text-makrana/50")}
           />
-          <Button type="submit" size="xl" disabled={pending} className={cn(dark && "bg-makrana text-charcoal hover:bg-limewash")}>
+          <Button type="submit" size="xl" disabled={pending} className={cn(dark && "bg-makrana text-obsidian hover:bg-limewash")}>
             {pending ? "Subscribing…" : "Subscribe"}
           </Button>
         </div>

@@ -27,7 +27,7 @@ export function ProjectCard({
               fill
               preload={preload}
               sizes={sizes}
-              className="transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+              className="project-card-image"
             />
           )}
         </div>

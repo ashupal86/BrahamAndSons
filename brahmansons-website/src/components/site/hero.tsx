@@ -1,50 +1,22 @@
 import Link from "next/link";
 import { ContentImage } from "@/components/content-image";
-import { buttonVariants } from "@/components/ui/button";
 import type { Picture, SiteSettings } from "@/lib/sanity/types";
 import { formatNumber } from "@/lib/content/labels";
-import { cn } from "@/lib/utils";
-import { HeroLine } from "./hero-line";
+import { HeroIntro } from "./hero-intro";
 
-/** Direction B hero: one quiet full-bleed photograph, then the line set large on makrana below it. */
 export function Hero({ settings, image }: { settings: SiteSettings; image?: Picture }) {
-  const stats = settings.stats ?? [];
-  return (
-    <section aria-labelledby="hero-title">
-      {image && (
-        <div className="relative h-[62svh] min-h-[360px] w-full overflow-hidden bg-limewash md:h-[78svh]">
-          <ContentImage image={image} fill preload sizes="100vw" />
-        </div>
-      )}
-      <div className="container-page grid gap-10 pt-10 pb-16 md:grid-cols-12 md:pt-16 md:pb-24">
-        <div className="md:col-span-9">
-          <HeroLine id="hero-title" text="Commercial spaces and interiors, designed and built across India." />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className={cn(buttonVariants({ size: "xl" }))}>
-              Request a consultation
-            </Link>
-            <Link href="/work" className={cn(buttonVariants({ variant: "outline", size: "xl" }), "bg-transparent")}>
-              See the work
-            </Link>
-          </div>
-        </div>
-        {image?.caption && <p className="text-sm text-muted-foreground md:col-span-3 md:self-end">{image.caption}</p>}
-      </div>
-      {stats.length > 0 && (
-        <div className="container-page">
-          <dl className="grid grid-cols-2 border-t border-foreground md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="border-b border-border py-6 pr-4 md:border-b-0">
-                <dd className="tabular font-display text-4xl whitespace-nowrap md:text-5xl">
-                  {formatNumber(stat.value)}
-                  {stat.unit && <span className="ml-1 text-xl text-muted-foreground md:text-3xl">{stat.unit}</span>}
-                </dd>
-                <dt className="mt-1 text-sm text-muted-foreground">{stat.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </div>
-      )}
+  const tel = `tel:${settings.phone.replace(/\s/g, "")}`;
+  return <>
+    <section aria-labelledby="hero-title" className="relative min-h-[560px] h-[calc(100svh-72px)] overflow-hidden max-md:h-auto max-md:min-h-0">
+      {image && <div className="relative h-[45svh] md:absolute md:inset-0 md:h-auto"><ContentImage image={image} fill preload sizes="100vw"/></div>}
+      <div className="container-page absolute inset-x-0 bottom-0 pb-12 pt-28 max-md:relative max-md:bg-obsidian max-md:px-6 max-md:py-6 md:pb-16">
+        <div className="bg-obsidian p-8 text-makrana md:w-5/12 md:p-12"><HeroIntro><h1 id="hero-title" className="text-[clamp(2.75rem,5.5vw,4.5rem)] leading-[.95]"><span data-hero-line className="block">Offices, cafés and</span>{" "}<span data-hero-line className="block">homes, designed and</span>{" "}<span data-hero-line className="block">built by one team.</span></h1><p className="mt-5 text-lg leading-relaxed text-stone">Design, civil work, joinery and handover across Delhi NCR — one contract, one timeline.</p><div className="mt-7 flex flex-wrap gap-3 max-md:grid"><Link href="/contact#enquiry" className="inline-flex min-h-[52px] items-center justify-center bg-makrana px-6 text-obsidian">Get a free quote</Link><a href={tel} className="inline-flex min-h-[52px] items-center justify-center border border-makrana px-6">Call {settings.phone}</a></div><p className="mt-3 text-[15px] text-stone">We call back within one working day.</p></HeroIntro></div>
+      </div><span aria-hidden className="absolute bottom-5 left-1/2 hidden h-10 w-px bg-makrana md:block"/>
     </section>
-  );
+    <ProofStats stats={settings.stats ?? []}/>
+  </>;
+}
+
+export function ProofStats({ stats }: { stats: NonNullable<SiteSettings["stats"]> }) {
+  return <section aria-label="Studio at a glance" className="container-page py-8 md:py-12"><dl className="grid grid-cols-2 md:grid-cols-4">{stats.slice(0, 4).map((stat) => <div key={stat.label} className="border-b border-obsidian/15 py-4 first:border-r first:pr-4 even:pl-4 md:border-b-0 md:border-r md:px-5 md:first:pl-0 md:last:border-0"><dd className="whitespace-nowrap font-display text-4xl md:text-[56px]">{stat.value > 100_000 ? formatNumber(stat.value, true) : `${formatNumber(stat.value)}${stat.unit}`}</dd><dt className="mt-1 text-[15px] text-shadow">{stat.value > 100_000 ? "sq ft designed" : stat.value === 98 ? "would hire us again" : stat.value === 15 ? "cities" : "projects delivered"}</dt></div>)}</dl></section>;
 }

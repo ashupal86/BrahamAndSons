@@ -15,4 +15,7 @@ export const scopeLabels: Record<Scope, string> = {
 };
 
 const inr = new Intl.NumberFormat("en-IN");
-export const formatNumber = (value: number) => inr.format(value);
+export const formatNumber = (value: number, compact = false) => {
+  if (compact && value >= 100_000) return `${(value / 100_000).toFixed(2).replace(/\.00$/, "")} lakh`;
+  return inr.format(value);
+};
