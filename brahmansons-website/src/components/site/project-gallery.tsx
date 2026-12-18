@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import ImageList from "@mui/material/ImageList";
 import ImageListItem from "@mui/material/ImageListItem";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -20,7 +21,7 @@ export function ProjectGallery({ images, title }: { images: Picture[]; title: st
   const step = (delta: number) => setIndex((i) => (i === null ? i : (i + delta + images.length) % images.length));
 
   return (
-    <>
+    <AppRouterCacheProvider options={{ enableCssLayer: true }}>
       <ImageList variant="standard" cols={wide ? 2 : 1} gap={wide ? 24 : 16} sx={{ m: 0, overflow: "visible" }}>
         {images.map((image, i) => (
           <ImageListItem key={`${image.url}-${i}`} cols={i === 0 && wide ? 2 : 1}>
@@ -69,6 +70,6 @@ export function ProjectGallery({ images, title }: { images: Picture[]; title: st
           )}
         </DialogContent>
       </Dialog>
-    </>
+    </AppRouterCacheProvider>
   );
 }

@@ -10,7 +10,6 @@ import { EnquiryFormClient } from "@/components/enquiry-form-client";
 jest.mock("@/app/actions/enquiry", () => ({ submitEnquiry: jest.fn() }));
 
 jest.mock("@/components/content-image", () => ({ ContentImage: ({ image, preload }: { image: { alt: string }; preload?: boolean }) => <div role="img" aria-label={image.alt} data-preload={preload ? "true" : undefined}/> }));
-jest.mock("./hero-intro", () => ({ HeroIntro: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 jest.mock("./scroll-story-motion", () => ({ ScrollStoryMotion: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 
 const settings = {

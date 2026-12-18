@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { SiteShell } from "@/components/site-shell";
 import { Splash } from "@/components/site/splash";
 import { getSiteSettings } from "@/lib/sanity/fetch";
@@ -42,9 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <Splash />
-        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
-          <SiteShell>{children}</SiteShell>
-        </AppRouterCacheProvider>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

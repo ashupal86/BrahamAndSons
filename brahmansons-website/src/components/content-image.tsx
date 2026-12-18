@@ -12,18 +12,21 @@ export function ContentImage({
   sizes = "(max-width: 768px) 100vw, 800px",
   className,
   fill = false,
+  fetchPriority,
 }: {
   image: Picture;
   preload?: boolean;
   sizes?: string;
   className?: string;
   fill?: boolean;
+  fetchPriority?: "high";
 }) {
   const shared = {
     loader: contentImageLoader,
     src: image.url,
     sizes,
     preload,
+    fetchPriority,
     placeholder: image.lqip ? ("blur" as const) : ("empty" as const),
     blurDataURL: image.lqip,
     className: cn("object-cover", className),

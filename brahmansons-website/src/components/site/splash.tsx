@@ -13,7 +13,7 @@ export function Splash() {
           <path className="splash-building splash-building-5" pathLength="1" d="M120 62V43H148V62" />
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative, shown once for 1.5 s; next/image adds no value */}
-        <img className="splash-wordmark" src="/brand/logo-wordmark-light.png" alt="" width={200} height={32} />
+        <img className="splash-wordmark" src="/brand/logo-wordmark-light.webp" alt="" width={200} height={23} />
         <p className="splash-tagline">We design. We build. We deliver.</p>
       </div>
       <button className="splash-skip" type="button" tabIndex={-1}>Skip</button>
