@@ -16,22 +16,16 @@ const OBSIDIAN_RGB = { r: 0x18, g: 0x18, b: 0x1a };
 const OBSIDIAN_RGBA = { ...OBSIDIAN_RGB, alpha: 1 };
 
 const ICO_SIZES = [16, 32, 48];
+const MARK_LINES = "M1.5 13.5V8.5h3v5M6.5 13.5V3.5h3v10M11.5 13.5V6.5h3v7M0.5 13.5h15";
 const ADAPTIVE_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <style>.m{fill:#18181A}@media (prefers-color-scheme: dark){.m{fill:#F5F5F0}}</style>
-  <path class="m" fill-rule="evenodd" d="M2 9h3v4H2zM6 3h4v10H6zM7 5v1h1V5zM7 7v1h1V7zM7 9v1h1V9zM11 6h3v7h-3zM1 13h14v1H1z"/>
+  <style>.m{stroke:#18181A}@media (prefers-color-scheme: dark){.m{stroke:#F5F5F0}}</style>
+  <path class="m" fill="none" stroke-width="1" stroke-linecap="square" d="${MARK_LINES}"/>
 </svg>
 `;
+// Line-only skyline, white lines on obsidian, pixel-aligned on a 16-unit grid so it stays crisp at 16/32/48 px.
 const TINY_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
   <rect width="16" height="16" fill="#18181A"/>
-  <g fill="#F5F5F0">
-    <rect x="2" y="9" width="3" height="4"/>
-    <rect x="6" y="3" width="4" height="10"/>
-    <rect x="11" y="6" width="3" height="7"/>
-    <rect x="1" y="13" width="14" height="1"/>
-  </g>
-  <g fill="#18181A">
-    <rect x="7" y="5" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/>
-  </g>
+  <path fill="none" stroke="#F5F5F0" stroke-width="1" stroke-linecap="square" d="${MARK_LINES}"/>
 </svg>`;
 const NORMAL_MARK_RATIO = 0.7;
 const MASKABLE_MARK_RATIO = 0.56;
@@ -122,8 +116,7 @@ async function writeAsset(relPath, buffer) {
 async function main() {
   const trimmedMark = await sharp(SOURCE_PATH).trim().png().toBuffer();
 
-  // The thin-line skyline turns to mush below ~64px, so tab sizes use a pixel-aligned
-  // filled silhouette of the same three-tower skyline, drawn on a 16-unit grid.
+  // The detailed skyline turns to mush below ~64px, so tab sizes use a simplified line skyline.
   const icoImages = await Promise.all(
     ICO_SIZES.map(async (size) => ({
       size,
