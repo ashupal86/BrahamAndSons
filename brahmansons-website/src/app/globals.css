@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -203,3 +204,40 @@
   .story-stage.is-pinned { position: relative; display: block; min-height: 70vh; }
   .story-stage.is-pinned .story-frame { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 }
+
+/* Splash overlay (see docs/design/build-spec-v2-splash.md) */
+.splash { display: none; }
+html[data-splash="on"] .splash,
+html[data-splash="skip"] .splash {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-obsidian);
+  color: var(--color-makrana);
+}
+html[data-splash="on"] .splash { animation: splash-lift 400ms cubic-bezier(.76, 0, .24, 1) 1150ms forwards; }
+html[data-splash="skip"] .splash { pointer-events: none; animation: splash-skip 220ms cubic-bezier(.22, 1, .36, 1) forwards; }
+.splash-lockup { width: min(76vw, 320px); display: flex; flex-direction: column; align-items: center; }
+.splash-skyline { width: 160px; height: auto; overflow: visible; }
+.splash-skyline line, .splash-skyline path { stroke: var(--color-makrana); stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.splash-baseline { animation: splash-draw 240ms cubic-bezier(.22, 1, .36, 1) 0ms forwards; }
+.splash-building-1 { animation: splash-draw 360ms cubic-bezier(.22, 1, .36, 1) 60ms forwards; }
+.splash-building-2 { animation: splash-draw 360ms cubic-bezier(.22, 1, .36, 1) 125ms forwards; }
+.splash-building-3 { animation: splash-draw 360ms cubic-bezier(.22, 1, .36, 1) 190ms forwards; }
+.splash-building-4 { animation: splash-draw 360ms cubic-bezier(.22, 1, .36, 1) 255ms forwards; }
+.splash-building-5 { animation: splash-draw 360ms cubic-bezier(.22, 1, .36, 1) 320ms forwards; }
+.splash-wordmark { width: 200px; height: auto; margin-top: 18px; opacity: 0; transform: translate3d(0, 6px, 0); animation: splash-lockup-in 280ms cubic-bezier(.16, 1, .3, 1) 640ms forwards; }
+.splash-tagline { margin: 12px 0 0; color: var(--color-makrana); font-family: var(--font-gambetta), serif; font-size: 20px; opacity: 0; transform: translate3d(0, 6px, 0); animation: splash-lockup-in 300ms cubic-bezier(.16, 1, .3, 1) 720ms forwards; }
+.splash-skip { position: absolute; right: 24px; bottom: 28px; border: 0; background: transparent; color: var(--color-stone); font: inherit; font-size: 15px; cursor: pointer; animation: splash-skip-fade 120ms ease-out 1150ms forwards; }
+.splash-skip:hover { color: var(--color-makrana); }
+@keyframes splash-draw { to { stroke-dashoffset: 0; } }
+@keyframes splash-wordmark { to { opacity: 1; } }
+@keyframes splash-lockup-in { to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes splash-lift { to { transform: translate3d(0, -100%, 0); } }
+@keyframes splash-skip { to { transform: translate3d(0, -100%, 0); } }
+@keyframes splash-skip-fade { to { opacity: 0; } }
+@media (max-width: 639px) { .splash-skyline { width: 120px; } .splash-wordmark { width: 160px; } }
+@media (prefers-reduced-motion: reduce) { .splash { display: none !important; } }

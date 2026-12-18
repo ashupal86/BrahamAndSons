@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { SiteShell } from "@/components/site-shell";
+import { Splash } from "@/components/site/splash";
 import { getSiteSettings } from "@/lib/sanity/fetch";
 import { absoluteImageUrl } from "@/lib/sanity/image";
 import { gambetta, switzer } from "../fonts";
@@ -31,8 +32,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${gambetta.variable} ${switzer.variable}`}>
+    <html lang="en-IN" className={`${gambetta.variable} ${switzer.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(!sessionStorage.getItem('bs_splash_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.splash='on';sessionStorage.setItem('bs_splash_seen','1')}}catch(e){}",
+          }}
+        />
+      </head>
       <body>
+        <Splash />
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
           <SiteShell>{children}</SiteShell>
         </AppRouterCacheProvider>
