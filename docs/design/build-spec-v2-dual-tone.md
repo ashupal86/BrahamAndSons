@@ -39,16 +39,14 @@ Header: light. Footer: dark. Adjacent sections must alternate; never two dark in
 Check each page top-to-bottom in a screenshot list in your report (section → tone).
 
 ## 3. Line-only logo
-- Header: currently a raster wordmark/mark. Replace the mark with an inline SVG `BrandMark` component
-  (`src/components/graphics/brand-mark.tsx`): line-only skyline traced from `public/brand/logo-mark-dark.png`
-  (stroke `currentColor`, `fill="none"`, stroke-width 1.5, `vector-effect="non-scaling-stroke"`, viewBox matching the
-  PNG's aspect 1016×456 → e.g. `0 0 254 114`), towers + ground line + the window ticks visible in the PNG. Keep the
-  wordmark next to it as text-image (raster is fine) but choose `-dark`/`-light` variant by tone: header light →
-  dark wordmark; footer dark → light wordmark.
-- Footer: replace `logo-full-light.png` with `BrandMark` (makrana lines) + light wordmark + tagline as live text
+- Header: currently a raster wordmark/mark. Replace the mark with the `LogoSkyline` component from the hero spec
+  (inline paths of `public/brand/logo-mark.svg`, the exact trace of the client's logo — never redraw or simplify it),
+  `stroke="currentColor"`, `fill="none"`. Wordmark: inline `public/brand/logo-wordmark.svg` (`fill="currentColor"`)
+  so it follows the tone colour too (no more -dark/-light raster pair).
+- Footer: replace `logo-full-light.png` with inline `public/brand/logo-full.svg` (makrana via currentColor)
   ("We design. We build. We deliver.") so it is crisp at any size.
 - Splash: if it uses its own SVG skyline, leave it.
-- `BrandMark` has `aria-hidden` when next to the wordmark; the home link keeps its accessible name "Braham & Sons —
+- The logo svg has `aria-hidden` when next to the wordmark; the home link keeps its accessible name "Braham & Sons —
   home".
 
 ## 4. Drawings
@@ -59,7 +57,7 @@ Remove any `fill` other than `none` (check with a test).
 - `Section` renders `tone-dark`/`tone-light`.
 - Home page section order alternates tones (render home sections in a test or unit-test a `HOME_SECTION_TONES` array
   used by page.tsx — your choice, keep it simple).
-- `BrandMark` renders an svg with `fill="none"` and no element with a non-none fill.
+- `LogoSkyline` renders an svg whose paths are `fill="none"` strokes.
 - Graphics test: no element inside any illustration has a fill other than none.
 
 Report: files changed, section→tone list per page, tests, lint/tsc, deviations.
