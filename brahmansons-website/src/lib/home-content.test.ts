@@ -12,19 +12,23 @@ const projects = Array.from({ length: 8 }, (_, index) => ({
 })) satisfies Project[];
 
 describe("getHomeProjectSections", () => {
-  it("keeps the hero project out of the story and selected work", () => {
+  it("keeps the hero project out of the story", () => {
     const sections = getHomeProjectSections(projects);
-    const usedIds = [sections.hero, ...sections.story, ...sections.work].map((project) => project?._id);
+    const usedIds = [sections.hero, ...sections.story].map((project) => project?._id);
     expect(sections.hero?.slug).toBe("coworking-office-interior");
     expect(new Set(usedIds).size).toBe(usedIds.length);
-    expect(new Set([sections.hero, ...sections.story, ...sections.work].map((project) => project?.cover?.url)).size).toBe(8);
-    expect(sections.work).toHaveLength(4);
   });
 
-  it("does not display a photo twice when projects share a cover", () => {
+  it("lists every project with a cover in the work grid", () => {
+    const withoutCover = { ...projects[7], _id: "no-cover", cover: undefined };
+    const sections = getHomeProjectSections([...projects, withoutCover]);
+    expect(sections.work.map((project) => project._id)).toEqual(projects.map((project) => project._id));
+  });
+
+  it("does not repeat a photo between hero and story when projects share a cover", () => {
     const duplicate = { ...projects[7], cover: projects[0].cover };
     const sections = getHomeProjectSections([...projects, duplicate]);
-    const photos = [sections.hero, ...sections.story, ...sections.work].map((project) => project?.cover?.url).filter(Boolean);
+    const photos = [sections.hero, ...sections.story].map((project) => project?.cover?.url).filter(Boolean);
     expect(new Set(photos).size).toBe(photos.length);
   });
 });

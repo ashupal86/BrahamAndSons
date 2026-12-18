@@ -9,5 +9,5 @@ export function getHomeProjectSections(projects: Project[]) {
     usedPhotos.add(photo);
     return true;
   });
-  return { hero, story: remaining.slice(0, 3), work: remaining.slice(3, 7) };
+  return { hero, story: remaining.slice(0, 3), work: projects.filter((project) => project.cover) };
 }

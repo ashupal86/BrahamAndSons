@@ -29,9 +29,9 @@ export default async function HomePage() {
       <ScrollStory projects={storyProjects} />
 
       <section className="container-page border-t border-border py-12 md:py-20" aria-labelledby="work-title">
-        <SectionHeading id="work-title" title="Selected work" />
-        <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-12">{work.map((project, i) => <div key={project._id} className={work.length === 3 ? "sm:col-span-4" : i % 2 === 0 ? "sm:col-span-7" : "sm:col-span-5"}><ProjectCard project={project} /></div>)}</div>
-        <Link href="/work" className="mt-8 inline-block text-teak underline underline-offset-4">See all projects <span aria-hidden>→</span></Link>
+        <SectionHeading id="work-title" title="Our work" />
+        <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{work.map((project) => <li key={project._id}><ProjectCard project={project} /></li>)}</ul>
+        <Link href="/work" className="mt-8 inline-block text-teak underline underline-offset-4">Browse work by type</Link>
       </section>
 
       <CtaBand title="Have a site and a deadline?" settings={settings}/>

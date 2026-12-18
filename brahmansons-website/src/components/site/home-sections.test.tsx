@@ -46,8 +46,20 @@ describe("home sections", () => {
     }
   });
 
-  it("renders all story beats as static content", () => {
+  it("renders each story frame, project caption, counter, and navigable step", () => {
     render(<ScrollStory projects={[project("design"), project("build"), project("deliver")]}/>);
+    expect(document.querySelectorAll("[data-story-frame]")).toHaveLength(3);
+    expect(screen.getByText("01 / 03")).toBeInTheDocument();
+    expect(screen.getByText("02 / 03")).toBeInTheDocument();
+    expect(screen.getByText("03 / 03")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["Design.", "Build.", "Deliver."]);
+    expect(screen.getByRole("link", { name: /^design office \/ Noida$/i })).toHaveAttribute("href", "/work/project/design");
+    expect(screen.getByRole("link", { name: /^build office \/ Noida$/i })).toHaveAttribute("href", "/work/project/build");
+    expect(screen.getByRole("link", { name: /^deliver office \/ Noida$/i })).toHaveAttribute("href", "/work/project/deliver");
+    expect(screen.getByRole("navigation", { name: "Story steps" }).querySelectorAll("button")).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "Go to Design" })).toHaveAttribute("aria-current", "step");
+    expect(screen.getByRole("button", { name: "Go to Build" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Go to Deliver" })).toBeInTheDocument();
     expect(screen.getByText("Every square foot is planned around workflow, natural light, and material longevity before a single wall is raised.")).toBeInTheDocument();
     expect(screen.getByText(/no third-party hand-offs/)).toBeInTheDocument();
     expect(screen.getByText(/ready for your team on day one/)).toBeInTheDocument();
