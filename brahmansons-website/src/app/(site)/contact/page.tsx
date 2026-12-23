@@ -7,10 +7,11 @@ import { Section } from "@/components/site/section";
 import { getSiteSettings } from "@/lib/sanity/fetch";
 import { SiteVisitPlan } from "@/components/graphics/illustrations";
 import { contactLinks } from "@/lib/contact-links";
+import { getPageSettings } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({ title: "Contact", description: "Tell Braham & Sons about your architecture or interiors project in Delhi NCR.", path: "/contact" });
+  return routeMetadata({ path: "/contact", page: await getPageSettings("contact"), fallback: { title: "Contact", description: "Tell Braham & Sons about your architecture or interiors project in Delhi NCR." } });
 }
 
 type SearchParams = Promise<{ type?: string }>;

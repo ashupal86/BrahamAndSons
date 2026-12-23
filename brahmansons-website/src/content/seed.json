@@ -86,7 +86,8 @@
     "defaultSeo": {
       "title": "Braham & Sons | Architects and luxury interior designers in Greater Noida",
       "description": "Commercial architecture, office interiors, restaurant and luxury home interiors across Delhi NCR and India. Design and build from Greater Noida."
-    }
+    },
+    "titleTemplate": "%s | Braham & Sons"
   },
   "projects": [
     {
@@ -341,5 +342,116 @@
       "role": "Hospitality client"
     }
   ],
-  "posts": []
+  "posts": [],
+  "pages": [
+    {
+      "_id": "page-home",
+      "route": "home",
+      "heading": "Offices, cafés and homes, designed and built by one team.",
+      "seo": {
+        "title": "Architects & Interior Designers Delhi NCR | Braham & Sons",
+        "description": "Commercial architecture, office interiors and luxury homes across Noida, Greater Noida and Delhi NCR. Design-and-build by one team. Get a free quote."
+      }
+    },
+    {
+      "_id": "page-work",
+      "route": "work",
+      "heading": "Selected work across Delhi NCR",
+      "seo": {
+        "title": "Architecture & Interior Portfolio NCR | Braham & Sons",
+        "description": "Explore completed offices, coworking spaces, cafés, restaurants and luxury homes across Delhi NCR. View project sheets or request a free quote today."
+      }
+    },
+    {
+      "_id": "page-work-office",
+      "route": "work-office",
+      "heading": "Offices and coworking spaces",
+      "seo": {
+        "title": "Office & Coworking Interior Design NCR | Braham & Sons",
+        "description": "Corporate office and coworking interior design in Noida, Delhi and Gurgaon. Turnkey space planning, MEP and joinery. Book a site visit with our team."
+      }
+    },
+    {
+      "_id": "page-work-home",
+      "route": "work-home",
+      "heading": "Homes and private residences",
+      "seo": {
+        "title": "Luxury Home & Villa Interiors Delhi NCR | Braham & Sons",
+        "description": "Bespoke apartment, builder floor and villa interiors in Greater Noida, Gurgaon and Delhi. Crafted joinery and turnkey handover. Request a consultation."
+      }
+    },
+    {
+      "_id": "page-work-hospitality",
+      "route": "work-hospitality",
+      "heading": "Cafés and restaurants",
+      "seo": {
+        "title": "Café & Restaurant Interior Design NCR | Braham & Sons",
+        "description": "Café, coffee shop and fine-dining restaurant interiors in Delhi NCR. Kitchen flow, lighting, acoustics and turnkey fit-outs. Get a free quote today."
+      }
+    },
+    {
+      "_id": "page-work-retail",
+      "route": "work-retail",
+      "heading": "Retail stores and showrooms",
+      "seo": {
+        "title": "Retail & Showroom Interior Design NCR | Braham & Sons",
+        "description": "Retail store and showroom interior design across Noida, Greater Noida and Delhi NCR. Custom display joinery, lighting and fit-outs. Book a site visit.",
+        "noIndex": true
+      }
+    },
+    {
+      "_id": "page-work-commercial-building",
+      "route": "work-commercial-building",
+      "heading": "Commercial buildings",
+      "seo": {
+        "title": "Commercial Architecture Projects NCR | Braham & Sons",
+        "description": "Commercial building architecture and mixed-use developments in Greater Noida, Noida and Delhi NCR. Authority drawings to build. Start an enquiry now.",
+        "noIndex": true
+      }
+    },
+    {
+      "_id": "page-services",
+      "route": "services",
+      "heading": "Architecture, interiors and turnkey build",
+      "seo": {
+        "title": "Architecture & Turnkey Interior Services | Braham & Sons",
+        "description": "Commercial architecture, luxury interiors, turnkey design-and-build and project consultancy across Greater Noida and Delhi NCR. Book a site visit today."
+      }
+    },
+    {
+      "_id": "page-studio-profile",
+      "route": "studio-profile",
+      "heading": "A Greater Noida studio built on single-team delivery",
+      "seo": {
+        "title": "Architecture & Design Studio in Noida | Braham & Sons",
+        "description": "Led by Dhirendra Kumar Thakur in Greater Noida, Braham & Sons has delivered 120+ projects across Delhi NCR. Meet our studio or get a free project quote."
+      }
+    },
+    {
+      "_id": "page-journal",
+      "route": "journal",
+      "heading": "Notes on spaces, costs and construction",
+      "seo": {
+        "title": "Architecture & Interior Cost Guides | Braham & Sons",
+        "description": "Practical notes on commercial fit-out costs, authority approvals, material choices and project stories across Delhi NCR. Read or start an enquiry now."
+      }
+    },
+    {
+      "_id": "page-contact",
+      "route": "contact",
+      "heading": "Tell us about your space",
+      "seo": {
+        "title": "Book a Site Visit or Free Quote NCR | Braham & Sons",
+        "description": "Share your site details for offices, cafés, retail or homes in Greater Noida and Delhi NCR. Call +91 89203 72862 or send an enquiry for a 1-day callback."
+      }
+    },
+    {
+      "_id": "page-privacy",
+      "route": "privacy",
+      "seo": {
+        "title": "Privacy",
+        "description": "How Braham & Sons handles enquiry and newsletter information."
+      }
+    }
+  ]
 }

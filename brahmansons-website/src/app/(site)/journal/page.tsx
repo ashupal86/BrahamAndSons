@@ -4,7 +4,7 @@ import { ContentImage } from "@/components/content-image";
 import { CtaBand } from "@/components/site/cta-band";
 import { PageHeader } from "@/components/site/page-header";
 import { ProjectCard } from "@/components/site/project-card";
-import { getFeaturedProjects, getPosts, getSiteSettings } from "@/lib/sanity/fetch";
+import { getFeaturedProjects, getPosts, getSiteSettings, getPageSettings } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
 import { journalRobots } from "@/lib/seo/journal-metadata";
 import { DraftingTable } from "@/components/graphics/illustrations";
@@ -13,7 +13,7 @@ const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "long" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const [metadata, posts] = await Promise.all([
-    routeMetadata({ title: "Journal", description: "Project stories and design notes from Braham & Sons.", path: "/journal" }),
+    routeMetadata({ path: "/journal", page: await getPageSettings("journal"), fallback: { title: "Journal", description: "Project stories and design notes from Braham & Sons." } }),
     getPosts(),
   ]);
   const robots = journalRobots(posts.length);
@@ -21,11 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function JournalPage() {
-  const posts = await getPosts();
+  const [posts, page] = await Promise.all([getPosts(), getPageSettings("journal")]);
   if (posts.length) {
     return (
       <main id="main">
-        <PageHeader title="Journal" intro="Project stories, materials and the decisions behind our spaces." />
+        <PageHeader title={page?.heading || "Journal"} intro={page?.intro || "Project stories, materials and the decisions behind our spaces."} />
         <div className="container-page">
           <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
             {posts.map((post) => (
@@ -56,7 +56,7 @@ export default async function JournalPage() {
   const [projects, settings] = await Promise.all([getFeaturedProjects(), getSiteSettings()]);
   return (
     <main id="main">
-      <PageHeader title="Journal" intro="Project stories, materials and the decisions behind our spaces." />
+      <PageHeader title={page?.heading || "Journal"} intro={page?.intro || "Project stories, materials and the decisions behind our spaces."} />
       <section aria-labelledby="stories-coming-title" className="tone-light container-page">
         <DraftingTable className="mb-8 h-40 w-40 text-teak"/>
         <h2 id="stories-coming-title" className="text-3xl md:text-4xl">Stories are on the way</h2>

@@ -14,6 +14,10 @@ export type Picture = {
   caption?: string;
 };
 
+export type Seo = { title?: string; description?: string; ogImage?: Picture; noIndex?: boolean; focusKeyword?: string };
+export type PageRoute = "home" | "work" | "services" | "studio-profile" | "journal" | "contact" | "privacy" | "work-office" | "work-home" | "work-hospitality" | "work-retail" | "work-commercial-building";
+export type PageSettings = { _id?: string; route: PageRoute; heading?: string; intro?: string; seo?: Seo };
+
 export type Project = {
   _id: string;
   _updatedAt?: string;
@@ -36,7 +40,7 @@ export type Project = {
   gallery?: Picture[];
   featured?: boolean;
   order?: number;
-  seo?: { title?: string; description?: string };
+  seo?: Seo;
 };
 
 export type SiteSettings = {
@@ -54,10 +58,12 @@ export type SiteSettings = {
   founder?: { name: string; role: string; bio: string; photo?: Picture };
   clients?: { name: string; logo?: Picture }[];
   socials?: { platform: string; url: string }[];
-  defaultSeo?: { title?: string; description?: string; ogImage?: Picture };
+  defaultSeo?: Seo;
+  titleTemplate?: string;
+  googleSiteVerification?: string;
 };
 
-export type Service = { _id: string; title: string; slug: string; summary: string; body?: unknown[]; items?: string[]; order?: number };
+export type Service = { _id: string; title: string; slug: string; summary: string; body?: unknown[]; items?: string[]; order?: number; seo?: Seo };
 export type Testimonial = { _id: string; quote: string; name: string; role?: string; company?: string };
 export type Post = {
   _id: string;
@@ -69,5 +75,5 @@ export type Post = {
   cover?: Picture;
   body?: unknown[];
   publishedAt: string;
-  seo?: { title?: string; description?: string };
+  seo?: Seo;
 };

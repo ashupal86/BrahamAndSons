@@ -7,19 +7,19 @@ import { Section } from "@/components/site/section";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { CtaBand } from "@/components/site/cta-band";
 import { ProjectCard } from "@/components/site/project-card";
-import { getProjectsByTypology, getServices, getSiteSettings } from "@/lib/sanity/fetch";
+import { getPageSettings, getProjectsByTypology, getServices, getSiteSettings } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
 import { getServiceIllustration } from "@/components/graphics/illustrations";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({ title: "Services", description: "Architecture, interiors and design-build services across Greater Noida and Delhi NCR.", path: "/services" });
+  return routeMetadata({ path: "/services", page: await getPageSettings("services"), fallback: { title: "Services", description: "Architecture, interiors and design-build services across Greater Noida and Delhi NCR." } });
 }
 
 export default async function ServicesPage() {
-  const [services, projects, settings] = await Promise.all([getServices(), getProjectsByTypology(), getSiteSettings()]);
+  const [services, projects, settings, page] = await Promise.all([getServices(), getProjectsByTypology(), getSiteSettings(), getPageSettings("services")]);
   return (
     <main id="main">
-      <PageHeader title="Services" intro="Architecture and interiors, coordinated from the first site visit through construction and handover across Delhi NCR." />
+      <PageHeader title={page?.heading || "Services"} intro={page?.intro || "Architecture and interiors, coordinated from the first site visit through construction and handover across Delhi NCR."} />
       <nav aria-label="Services" className="container-page pb-10"><ul className="flex max-w-full gap-6 overflow-x-auto border-b border-obsidian/20 pb-4">{services.map((service) => <li key={service._id} className="shrink-0"><a href={`#${service.slug}`} className="text-sm text-teak underline-offset-4 hover:underline">{service.title}</a></li>)}</ul></nav>
       <Section tone="dark" contentClassName="divide-y divide-[var(--tone-border)]">
         {services.map((service, index) => (

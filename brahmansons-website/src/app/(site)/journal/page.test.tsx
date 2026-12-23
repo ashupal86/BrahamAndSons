@@ -1,12 +1,13 @@
 import { render, screen, within } from "@testing-library/react";
 import JournalPage from "./page";
-import { getFeaturedProjects, getPosts, getSiteSettings } from "@/lib/sanity/fetch";
+import { getFeaturedProjects, getPageSettings, getPosts, getSiteSettings } from "@/lib/sanity/fetch";
 import type { Project } from "@/lib/sanity/types";
 
 jest.mock("@/lib/sanity/fetch", () => ({
   getFeaturedProjects: jest.fn(),
   getPosts: jest.fn(),
   getSiteSettings: jest.fn(),
+  getPageSettings: jest.fn(),
 }));
 
 const project = (slug: string): Project => ({
@@ -21,6 +22,7 @@ const project = (slug: string): Project => ({
 describe("JournalPage empty state", () => {
   beforeEach(() => {
     jest.mocked(getPosts).mockResolvedValue([]);
+    jest.mocked(getPageSettings).mockResolvedValue(undefined);
     jest.mocked(getFeaturedProjects).mockResolvedValue([project("first"), project("second"), project("third"), project("fourth")]);
     jest.mocked(getSiteSettings).mockResolvedValue({
       name: "Braham & Sons",

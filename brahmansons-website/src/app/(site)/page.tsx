@@ -12,12 +12,13 @@ import { ProcessSteps } from "@/components/site/process-steps";
 import { Testimonials } from "@/components/site/testimonials";
 import { Values } from "@/components/site/values";
 import { getServiceIllustration } from "@/components/graphics/illustrations";
-import { getProjectsByTypology, getServices, getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
+import { getPageSettings, getProjectsByTypology, getServices, getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
 import { getHeroNames, getHomeProjectSections } from "@/lib/home-content";
 import { routeMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata() {
-  return routeMetadata({ title: "Braham & Sons | Design. We build. We deliver.", description: "Commercial architecture, civil work and luxury interiors across Delhi NCR, delivered by one team.", path: "/" });
+  const page = await getPageSettings("home");
+  return routeMetadata({ path: "/", page, fallback: { title: "Braham & Sons | Design. We build. We deliver.", description: "Commercial architecture, civil work and luxury interiors across Delhi NCR, delivered by one team." } });
 }
 
 export default async function HomePage() {

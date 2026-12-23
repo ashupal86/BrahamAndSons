@@ -14,6 +14,9 @@ export default defineConfig({
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   plugins: [structureTool({ structure: S => S.list().title("Content").items([
     S.listItem().title("Site settings").id("siteSettings").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
+    S.divider(),
+    S.listItem().title("Pages").child(S.documentTypeList("pageSettings").title("Pages").defaultOrdering([{ field: "route", direction: "asc" }])),
+    S.divider(),
     ...schemaTypes.filter(type => type.name !== "siteSettings").map(type => S.documentTypeListItem(type.name).title(type.title ?? type.name)),
   ]) }), visionTool()],
   schema: {

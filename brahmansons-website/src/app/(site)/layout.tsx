@@ -15,8 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const og = settings.defaultSeo?.ogImage;
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: title, template: "%s | Braham & Sons" },
+    title: { default: title, template: settings.titleTemplate || "%s | Braham & Sons" },
     description,
+    ...(settings.googleSiteVerification || process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: settings.googleSiteVerification ?? process.env.GOOGLE_SITE_VERIFICATION } } : {}),
     openGraph: {
       title,
       description,

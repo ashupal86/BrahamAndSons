@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project not found", robots: { index: false, follow: false } };
-  return routeMetadata({ title: project.seo?.title || `${project.title}, ${project.city}`, description: project.seo?.description || project.summary, path: `/work/project/${slug}`, image: project.cover, type: "article" });
+  return routeMetadata({ path: `/work/project/${slug}`, seo: project.seo, fallback: { title: `${project.title}, ${project.city}`, description: project.summary }, image: project.cover, type: "article" });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

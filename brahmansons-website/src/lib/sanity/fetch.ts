@@ -8,6 +8,8 @@ import {
   featuredProjectsQuery,
   postBySlugQuery,
   postsQuery,
+  pageSettingsQuery,
+  allPageSettingsQuery,
   projectBySlugQuery,
   projectsByTypologyQuery,
   servicesQuery,
@@ -15,7 +17,7 @@ import {
   testimonialsQuery,
 } from "./queries";
 import { seedContent } from "./seed";
-import type { Post, Project, Service, SiteSettings, Testimonial, Typology } from "./types";
+import type { PageRoute, PageSettings, Post, Project, Service, SiteSettings, Testimonial, Typology } from "./types";
 
 type Slug = { slug: string; _updatedAt: string };
 
@@ -33,6 +35,18 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   cacheTag("settings");
   cacheLife("max");
   return load(siteSettingsQuery, {}, () => seedContent.siteSettings);
+}
+export async function getPageSettings(route: PageRoute): Promise<PageSettings | undefined> {
+  "use cache";
+  cacheTag("pageSettings", `pageSettings:${route}`);
+  cacheLife("max");
+  return load(pageSettingsQuery, { route }, () => seedContent.pages.find((page) => page.route === route));
+}
+export async function getAllPageSettings(): Promise<PageSettings[]> {
+  "use cache";
+  cacheTag("pageSettings");
+  cacheLife("max");
+  return load(allPageSettingsQuery, {}, () => seedContent.pages);
 }
 export async function getFeaturedProjects(): Promise<Project[]> {
   "use cache";
@@ -52,7 +66,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
   cacheLife("max");
   return load(projectBySlugQuery, { slug }, () => seedContent.projectBySlug(slug));
 }
-export async function getAllProjectSlugs(): Promise<Slug[]> {
+export async function getAllProjectSlugs(): Promise<(Slug & { seo?: import("./types").Seo })[]> {
   "use cache";
   cacheTag("project");
   cacheLife("max");
@@ -82,9 +96,9 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   cacheLife("max");
   return load(postBySlugQuery, { slug }, () => seedContent.posts().find((p) => p.slug === slug) ?? null);
 }
-export async function getAllPostSlugs(): Promise<Slug[]> {
+export async function getAllPostSlugs(): Promise<(Slug & { seo?: import("./types").Seo })[]> {
   "use cache";
   cacheTag("post");
   cacheLife("max");
-  return load(allPostSlugsQuery, {}, () => seedContent.posts().map(({ slug }) => ({ slug, _updatedAt: "" })));
+  return load(allPostSlugsQuery, {}, () => seedContent.posts().map(({ slug, seo }) => ({ slug, _updatedAt: "", seo })));
 }

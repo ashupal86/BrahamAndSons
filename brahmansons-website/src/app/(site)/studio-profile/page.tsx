@@ -8,25 +8,21 @@ import { ProcessSteps } from "@/components/site/process-steps";
 import { ProofStats } from "@/components/site/hero";
 import { Testimonials } from "@/components/site/testimonials";
 import { Values } from "@/components/site/values";
-import { getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
+import { getSiteSettings, getTestimonials, getPageSettings } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({
-    title: "Studio",
-    description: "Braham & Sons is an architecture and interior design studio in Greater Noida, led by founder Dhirendra Kumar Thakur.",
-    path: "/studio-profile",
-  });
+  return routeMetadata({ path: "/studio-profile", page: await getPageSettings("studio-profile"), fallback: { title: "Studio", description: "Braham & Sons is an architecture and interior design studio in Greater Noida, led by founder Dhirendra Kumar Thakur." } });
 }
 
 export default async function StudioProfilePage() {
-  const [settings, testimonials] = await Promise.all([getSiteSettings(), getTestimonials()]);
+  const [settings, testimonials, page] = await Promise.all([getSiteSettings(), getTestimonials(), getPageSettings("studio-profile")]);
   const { founder } = settings;
   const base = settings.address.locality ?? settings.address.city;
   const visitArea = settings.areasServed?.find((area) => /delhi ncr/i.test(area)) ?? settings.address.region ?? settings.address.city;
   return (
     <main id="main">
-      <PageHeader title="The studio" intro={settings.intro} />
+      <PageHeader title={page?.heading || "The studio"} intro={page?.intro || settings.intro} />
       {founder && (
         <Section tone="light" labelledBy="founder-title" contentClassName="grid gap-10 md:grid-cols-12">
           {founder.photo && (

@@ -33,6 +33,7 @@ async function image(pic) {
 }
 const slug = (current) => ({ _type: "slug", current });
 const key = (i) => `k${i}`;
+const seo = async (value) => value ? { ...value, ...(value.ogImage ? { ogImage: await image(value.ogImage) } : {}) } : undefined;
 
 const s = seed.siteSettings;
 const docs = [
@@ -45,26 +46,31 @@ const docs = [
     phone: s.phone,
     whatsapp: s.whatsapp,
     email: s.email,
+    titleTemplate: s.titleTemplate,
+    googleSiteVerification: s.googleSiteVerification,
     address: s.address,
     areasServed: s.areasServed,
     stats: s.stats.map((x, i) => ({ _key: key(i), ...x })),
     founder: { ...s.founder, photo: await image(s.founder.photo) },
     clients: await Promise.all(s.clients.map(async (c, i) => ({ _key: key(i), name: c.name, logo: await image(c.logo) }))),
-    defaultSeo: { title: s.defaultSeo.title, description: s.defaultSeo.description },
+    defaultSeo: await seo(s.defaultSeo),
   },
+  ...(await Promise.all(seed.pages.map(async (page) => ({ ...page, _type: "pageSettings", seo: await seo(page.seo) })))),
   ...(await Promise.all(
-    seed.projects.map(async ({ _id, slug: sl, cover, gallery, ...p }) => ({
+    seed.projects.map(async ({ _id, slug: sl, cover, gallery, seo: projectSeo, ...p }) => ({
       ...p,
       _id,
       _type: "project",
+      ...(projectSeo ? { seo: await seo(projectSeo) } : {}),
       slug: slug(sl),
       cover: await image(cover),
       ...(gallery ? { gallery: await Promise.all(gallery.map(async (photo, i) => ({ ...await image(photo), _key: key(i) }))) } : {}),
     })),
   )),
-  ...seed.services.map(({ slug: sl, ...x }) => ({ ...x, _type: "service", slug: slug(sl) })),
+  ...await Promise.all(seed.services.map(async ({ slug: sl, seo: serviceSeo, ...x }) => ({ ...x, ...(serviceSeo ? { seo: await seo(serviceSeo) } : {}), _type: "service", slug: slug(sl) }))),
   // These quotes are already public on the live site; the client confirmed them by publishing them there.
   ...seed.testimonials.map((t) => ({ ...t, _type: "testimonial", permissionConfirmed: true })),
+  ...await Promise.all(seed.posts.map(async ({ slug: sl, seo: postSeo, cover, ...post }) => ({ ...post, ...(postSeo ? { seo: await seo(postSeo) } : {}), _type: "post", slug: slug(sl), cover: await image(cover) }))),
 ];
 
 const tx = client.transaction();
