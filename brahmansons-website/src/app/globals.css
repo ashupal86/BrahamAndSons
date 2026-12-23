@@ -283,10 +283,10 @@
 .work-index-kicker { color: var(--color-shadow); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
 .work-index-toolbar a { text-decoration: underline; text-underline-offset: .3em; }
 .work-index-carousel { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--color-teak) transparent; }
-.work-index-track { display: flex; align-items: stretch; gap: 1rem; width: max-content; padding-inline: 10vw; }
-.work-index-card { position: relative; flex: 0 0 80vw; scroll-snap-align: center; overflow: hidden; background: var(--color-limewash); transform: scale(1); transition: transform 500ms cubic-bezier(.22,1,.36,1); }
+.work-index-track { display: flex; align-items: stretch; gap: 1rem; width: max-content; padding-inline: 12vw; }
+.work-index-card { position: relative; flex: 0 0 76vw; scroll-snap-align: center; overflow: hidden; background: var(--color-limewash); transform: scale(1); transition: transform 500ms cubic-bezier(.22,1,.36,1); }
 .work-index-card.is-expanded { transform: scale(1.04); }
-.work-index-photo { position: relative; display: block; width: 100%; height: 52vw; min-height: 16rem; max-height: 34rem; padding: 0; border: 0; overflow: hidden; color: inherit; background: transparent; cursor: pointer; }
+.work-index-photo { position: relative; display: block; width: 100%; height: min(calc(100svh - 56px - 25rem), 120vw); min-height: 16rem; max-height: 40rem; padding: 0; border: 0; overflow: hidden; color: inherit; background: transparent; cursor: pointer; }
 .work-index-photo img { object-fit: cover; transform: scale(1.04); transition: transform 500ms cubic-bezier(.22,1,.36,1); }
 .work-index-card.is-expanded .work-index-photo img { transform: scale(1); }
 .work-index-details { position: absolute; right: 0; bottom: 0; left: 0; padding: 1rem; color: var(--color-obsidian); background: linear-gradient(transparent, color-mix(in srgb, var(--color-makrana) 96%, transparent) 25%); opacity: 0; transform: translateY(1rem); visibility: hidden; pointer-events: none; transition: opacity 500ms cubic-bezier(.22,1,.36,1), transform 500ms cubic-bezier(.22,1,.36,1), visibility 0s linear 500ms; }
@@ -297,11 +297,11 @@
 .work-index-photo:focus-visible, .work-index-details a:focus-visible { outline: 3px solid var(--color-teak); outline-offset: -3px; }
 .work-index-noscript-link { display: block; padding: .75rem 1rem; font-family: var(--font-display); font-size: 1.25rem; }
 .work-index-progress { height: 2px; margin: 1rem 1rem 0; background: color-mix(in srgb, var(--color-stone) 35%, transparent); }
+.work-index-shell.is-enhanced .work-index-carousel { overflow: hidden; scroll-snap-type: none; }
 .work-index-progress span { display: block; width: 25%; height: 100%; background: var(--color-teak); }
 @media (min-width: 1024px) {
   .work-index-shell { padding: 2rem 0 3rem; }
   .work-index-toolbar { padding: 0 clamp(2rem, 5vw, 6rem) 1.5rem; }
-  .work-index-shell.is-enhanced .work-index-carousel { overflow: hidden; }
   .work-index-carousel { scroll-padding-inline: calc((100vw - 40vw) / 2); }
   .work-index-track { gap: 1.5rem; padding-inline: calc((100vw - 40vw) / 2); }
   .work-index-card, .work-index-card.is-expanded { flex-basis: 40vw; }
@@ -333,7 +333,6 @@
   .architectural-drawing path { animation: none !important; stroke-dashoffset: 0 !important; }
 }
 @media (prefers-reduced-motion: reduce) { .header-scroll, .header-scroll > div { transition: none; } }
-@media (max-width: 767px) { .marquee-track { animation: none; } }
 .story-stage { display: grid; gap: 1.5rem; }
 .story-frame {
   position: sticky;

@@ -21,7 +21,7 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
     const root = rootRef.current;
     const track = trackRef.current;
     if (!root || !track) return;
-    const media = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let revert: (() => void) | undefined;
     let generation = 0;
     const setup = () => {
@@ -59,8 +59,11 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
             const index = card ? Number(card.dataset.index) : -1;
             if (index >= 0) setExpanded((current) => current === index ? current : index);
           };
+          const cardCount = currentTrack.querySelectorAll(".work-index-card").length;
           gsap.to(currentTrack, { x: () => -distance(), ease: "none", onUpdate: syncActive, scrollTrigger: {
             id: "work-index-carousel", trigger: pinTarget, start: "top 56px", end: () => `+=${Math.max(window.innerHeight, distance())}`, scrub: 1, pin: pinTarget, invalidateOnRefresh: true,
+            // Come to rest with a card centred (track padding makes card i centred at progress i/(n-1)).
+            snap: cardCount > 1 ? { snapTo: 1 / (cardCount - 1), duration: { min: 0.2, max: 0.6 }, ease: "power2.out" } : undefined,
             onUpdate: (trigger) => { if (progressRef.current) progressRef.current.style.width = `${trigger.progress * 100}%`; },
           } });
           revert = () => { root.classList.remove("is-enhanced"); context.revert(); };
@@ -83,7 +86,7 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
     const carousel = root?.querySelector<HTMLElement>(".work-index-carousel");
     const track = trackRef.current;
     if (!root || !carousel || !track) return;
-    const desktopMotion = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)").matches;
+    const desktopMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
     if (desktopMotion) return;
     const observer = new IntersectionObserver((records) => {
       const candidates = records.filter((record) => record.isIntersecting && record.intersectionRatio >= 0.9);
