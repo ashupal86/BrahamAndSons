@@ -9,7 +9,7 @@ import { EnquiryFormClient } from "@/components/enquiry-form-client";
 
 jest.mock("@/app/actions/enquiry", () => ({ submitEnquiry: jest.fn() }));
 
-jest.mock("@/components/content-image", () => ({ ContentImage: ({ image, preload }: { image: { alt: string }; preload?: boolean }) => <div role="img" aria-label={image.alt} data-preload={preload ? "true" : undefined}/> }));
+jest.mock("@/components/content-image", () => ({ ContentImage: ({ image, preload, fetchPriority }: { image: { alt: string }; preload?: boolean; fetchPriority?: string }) => <div role="img" aria-label={image.alt} data-preload={preload ? "true" : undefined} data-fetch-priority={fetchPriority}/> }));
 jest.mock("./scroll-story-motion", () => ({ ScrollStoryMotion: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 
 const settings = {
@@ -24,12 +24,17 @@ const project = (id: string): Project => ({ _id: id, title: id, slug: id, typolo
 describe("home sections", () => {
   it("renders the hero headline and both actions", () => {
     const heroProject = project("hero");
-    render(<Hero settings={settings} slides={[{ image: heroProject.cover!, slug: heroProject.slug, title: heroProject.title, typology: heroProject.typology }]}/>);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Offices, cafés and homes, designed and built by one team.");
+    render(<Hero settings={settings} slides={[{ image: heroProject.cover!, slug: heroProject.slug, title: heroProject.title, typology: heroProject.typology }]} names={["offices", "coworking spaces", "cafés & restaurants", "homes"]}/>);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("We design. We build. We deliver.");
+    expect(screen.getByText("Interiors for offices, coworking spaces, cafés & restaurants and homes.")).toBeInTheDocument();
+    expect(document.querySelector(".logo-skyline")).toHaveAttribute("fill", "none");
+    expect(document.querySelectorAll(".logo-skyline path")).toHaveLength(12);
     expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
-    expect(screen.getByRole("link", { name: /Call \+91/ })).toHaveAttribute("href", "tel:+918920372862");
+    expect(screen.getByRole("link", { name: /or call \+91/ })).toHaveAttribute("href", "tel:+918920372862");
+    expect(screen.getByRole("region", { name: "We design. We build. We deliver." }).querySelectorAll("button")).toHaveLength(0);
     expect(screen.getByRole("img", { name: "hero photo" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "hero photo" })).toHaveAttribute("data-preload", "true");
+    expect(screen.getByRole("img", { name: "hero photo" })).toHaveAttribute("data-fetch-priority", "high");
   });
 
   it("formats the area proof stat as 1.34 lakh", () => {

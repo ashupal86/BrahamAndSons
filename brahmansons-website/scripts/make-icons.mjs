@@ -1,34 +1,31 @@
 /**
- * Generates favicon and app icons for Braham & Sons from the light skyline mark.
+ * Generates favicon and app icons for Braham & Sons from the original skyline paths.
  * Idempotent: overwrites outputs in place and creates missing directories.
  *
  *   node scripts/make-icons.mjs
  */
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SOURCE_PATH = path.join(ROOT, "public", "brand", "logo-mark-light.png");
+const SOURCE_PATH = path.join(ROOT, "public", "brand", "logo-mark.svg");
 
 // DESIGN.md palette: obsidian #18181A
 const OBSIDIAN_RGB = { r: 0x18, g: 0x18, b: 0x1a };
 const OBSIDIAN_RGBA = { ...OBSIDIAN_RGB, alpha: 1 };
 
 const ICO_SIZES = [16, 32, 48];
-const MARK_LINES = "M1.5 13.5V8.5h3v5M6.5 13.5V3.5h3v10M11.5 13.5V6.5h3v7M0.5 13.5h15";
-const ADAPTIVE_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <style>.m{stroke:#18181A}@media (prefers-color-scheme: dark){.m{stroke:#F5F5F0}}</style>
-  <path class="m" fill="none" stroke-width="1" stroke-linecap="square" d="${MARK_LINES}"/>
-</svg>
-`;
-// Line-only skyline, white lines on obsidian, pixel-aligned on a 16-unit grid so it stays crisp at 16/32/48 px.
-const TINY_MARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
-  <rect width="16" height="16" fill="#18181A"/>
-  <path fill="none" stroke="#F5F5F0" stroke-width="1" stroke-linecap="square" d="${MARK_LINES}"/>
-</svg>`;
 const NORMAL_MARK_RATIO = 0.7;
 const MASKABLE_MARK_RATIO = 0.56;
+
+async function readLogoSvg() {
+  return readFile(SOURCE_PATH, "utf8");
+}
+
+function recolorLogo(svg, stroke, strokeWidth = 13) {
+  return svg.replace('stroke="currentColor"', `stroke="${stroke}"`).replace('stroke-width="13"', `stroke-width="${strokeWidth}"`);
+}
 
 /**
  * Renders the trimmed skyline mark centred on an obsidian square tile.
@@ -114,22 +111,21 @@ async function writeAsset(relPath, buffer) {
 }
 
 async function main() {
-  const trimmedMark = await sharp(SOURCE_PATH).trim().png().toBuffer();
+  const sourceSvg = await readLogoSvg();
+  const trimmedMark = await sharp(Buffer.from(recolorLogo(sourceSvg, "#F5F5F0"))).trim().png().toBuffer();
 
-  // The detailed skyline turns to mush below ~64px, so tab sizes use a simplified line skyline.
   const icoImages = await Promise.all(
-    ICO_SIZES.map(async (size) => ({
-      size,
-      data: await sharp(Buffer.from(TINY_MARK_SVG), { density: 72 * (size / 16) })
-        .resize(size, size, { kernel: sharp.kernel.nearest })
-        .png()
-        .toBuffer(),
-    })),
+    ICO_SIZES.map(async (size) => {
+      const sizedMark = size < 48
+        ? await sharp(Buffer.from(recolorLogo(sourceSvg, "#F5F5F0", 18))).trim().png().toBuffer()
+        : trimmedMark;
+      return { size, data: await renderTile(sizedMark, size, { tinyBoost: true }) };
+    }),
   );
   await writeAsset("src/app/favicon.ico", buildIco(icoImages));
 
-  // Modern browsers prefer this: transparent background, mark recolours with the browser's light/dark theme.
-  await writeAsset("src/app/icon.svg", Buffer.from(ADAPTIVE_MARK_SVG));
+  const adaptiveSvg = recolorLogo(sourceSvg, "#18181A").replace("<svg ", '<svg class="mark" ').replace("fill=\"none\"", 'fill="none"').replace("</svg>", '<style>.mark g{stroke:#18181A}@media (prefers-color-scheme: dark){.mark g{stroke:#F5F5F0}}</style></svg>');
+  await writeAsset("src/app/icon.svg", Buffer.from(adaptiveSvg));
 
   const [appleIcon, icon192, icon512, maskable512] = await Promise.all([
     renderTile(trimmedMark, 180),

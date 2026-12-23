@@ -1,5 +1,5 @@
 import type { Project } from "@/lib/sanity/types";
-import { getHomeProjectSections } from "./home-content";
+import { getHeroNames, getHomeProjectSections } from "./home-content";
 
 const projects = Array.from({ length: 8 }, (_, index) => ({
   _id: `project-${index}`,
@@ -40,5 +40,17 @@ describe("getHomeProjectSections", () => {
     expect(reel.map((project) => project.slug)).toContain("project-6");
     expect(reel).toHaveLength(2);
     expect(new Set(reel.map((project) => project.cover?.url)).size).toBe(reel.length);
+  });
+});
+
+describe("getHeroNames", () => {
+  it("returns distinct project typologies and adds coworking spaces for coworking projects", () => {
+    const candidates = [
+      { ...projects[0], typology: "office" as const },
+      { ...projects[1], typology: "office" as const, slug: "coworking-office-interior" },
+      { ...projects[2], typology: "hospitality" as const },
+      { ...projects[3], typology: "home" as const },
+    ];
+    expect(getHeroNames(candidates)).toEqual(["offices", "coworking spaces", "cafés & restaurants", "homes"]);
   });
 });

@@ -12,7 +12,7 @@ import { Testimonials } from "@/components/site/testimonials";
 import { Values } from "@/components/site/values";
 import { getServiceIllustration } from "@/components/graphics/illustrations";
 import { getProjectsByTypology, getServices, getSiteSettings, getTestimonials } from "@/lib/sanity/fetch";
-import { getHomeProjectSections } from "@/lib/home-content";
+import { getHeroNames, getHomeProjectSections } from "@/lib/home-content";
 import { routeMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata() {
@@ -25,7 +25,7 @@ export default async function HomePage() {
   return (
     <>
       <main id="main">
-      <Hero settings={settings} slides={heroReel.map((project) => ({ image: project.cover!, title: project.title, slug: project.slug, typology: project.typology }))} />
+      <Hero settings={settings} slides={heroReel.map((project) => ({ image: project.cover!, title: project.title, slug: project.slug, typology: project.typology }))} names={getHeroNames(projects)} />
       <ClientMarquee clients={settings.clients ?? []} />
       <ScrollStory projects={storyProjects} />
 

@@ -1,4 +1,11 @@
 import type { Project } from "@/lib/sanity/types";
+import { typologyLabels } from "@/lib/content/labels";
+
+export function getHeroNames(projects: Project[]) {
+  const labels = [...new Set(projects.map((project) => typologyLabels[project.typology].toLowerCase()))];
+  const coworking = projects.some((project) => `${project.slug} ${project.title}`.toLowerCase().includes("cowork"));
+  return coworking && !labels.includes("coworking spaces") ? ["offices", "coworking spaces", ...labels.filter((label) => label !== "offices")] : labels;
+}
 
 export function getHomeProjectSections(projects: Project[]) {
   const hero = projects.find((project) => project.slug === "coworking-office-interior") ?? projects[0];
