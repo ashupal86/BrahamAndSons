@@ -1,35 +1,35 @@
 /**
- * Loads the original brahamandsons.com content (src/content/seed.json + public/media) into Sanity.
- * Idempotent: fixed document IDs + createOrReplace, and Sanity de-duplicates identical image uploads.
+ * Imports the website content (brahmansons-website/src/content/seed.json + public/media) into Sanity.
+ * Idempotent: fixed document IDs + createOrReplace; identical images are uploaded once.
  *
- *   SANITY_WRITE_TOKEN=... npm run sanity:seed      (reads NEXT_PUBLIC_SANITY_* from .env.local)
- *
- * Create the token at sanity.io/manage → project → API → Tokens (Editor). Never commit it.
+ *   npm run import:website     (uses your `sanity login`; no token needed)
  */
 import { readFile } from "node:fs/promises";
 import { createReadStream } from "node:fs";
-import { createClient } from "next-sanity";
+import { getCliClient } from "sanity/cli";
 
-import { existsSync } from "node:fs";
-if (existsSync(".env.local")) process.loadEnvFile(".env.local");
-const { NEXT_PUBLIC_SANITY_PROJECT_ID: projectId, NEXT_PUBLIC_SANITY_DATASET: dataset = "production", SANITY_WRITE_TOKEN: token } = process.env;
-if (!projectId || !token) {
-  console.error("Set NEXT_PUBLIC_SANITY_PROJECT_ID and SANITY_WRITE_TOKEN (in .env.local or the environment).");
-  process.exit(1);
-}
-const client = createClient({ projectId, dataset, token, apiVersion: "2026-12-01", useCdn: false });
-const seed = JSON.parse(await readFile(new URL("../src/content/seed.json", import.meta.url), "utf8"));
+const client = getCliClient({ apiVersion: "2026-12-01" });
+const seed = JSON.parse(await readFile(new URL("../../brahmansons-website/src/content/seed.json", import.meta.url), "utf8"));
 
 const assets = new Map();
+let uploads = Promise.resolve();
+async function upload(url, attempt = 1) {
+  try {
+    const path = new URL(`../../brahmansons-website/public${url}`, import.meta.url);
+    const asset = await client.assets.upload("image", createReadStream(path), { filename: url.split("/").pop() });
+    console.log("uploaded", url);
+    return asset._id;
+  } catch (error) {
+    if (attempt >= 5 || error?.statusCode !== 429) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+    return upload(url, attempt + 1);
+  }
+}
 async function image(pic) {
   if (!pic?.url) return undefined;
-  if (!assets.has(pic.url)) {
-    const path = new URL(`../public${pic.url}`, import.meta.url);
-    const asset = await client.assets.upload("image", createReadStream(path), { filename: pic.url.split("/").pop() });
-    assets.set(pic.url, asset._id);
-    console.log("uploaded", pic.url);
-  }
-  return { _type: "image", asset: { _type: "reference", _ref: assets.get(pic.url) }, alt: pic.alt, ...(pic.caption ? { caption: pic.caption } : {}) };
+  // One upload at a time (Sanity rate-limits parallel uploads); the same file is uploaded once.
+  if (!assets.has(pic.url)) assets.set(pic.url, uploads = uploads.then(() => upload(pic.url)));
+  return { _type: "image", asset: { _type: "reference", _ref: await assets.get(pic.url) }, alt: pic.alt, ...(pic.caption ? { caption: pic.caption } : {}) };
 }
 const slug = (current) => ({ _type: "slug", current });
 const key = (i) => `k${i}`;
@@ -50,6 +50,7 @@ const docs = [
     titleTemplate: s.titleTemplate,
     googleSiteVerification: s.googleSiteVerification,
     address: s.address,
+    socials: s.socials?.map((x, i) => ({ _key: key(i), ...x })),
     areasServed: s.areasServed,
     stats: s.stats.map((x, i) => ({ _key: key(i), ...x })),
     founder: { ...s.founder, photo: await image(s.founder.photo) },
@@ -89,4 +90,4 @@ const docs = [
 const tx = client.transaction();
 for (const doc of docs) tx.createOrReplace(doc);
 await tx.commit();
-console.log(`Imported ${docs.length} documents into ${projectId}/${dataset}.`);
+console.log(`Imported ${docs.length} documents into ${client.config().projectId}/${client.config().dataset}.`);

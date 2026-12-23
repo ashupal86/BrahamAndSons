@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // CMS images (client logos, founder photo) served by Sanity's CDN for this project only.
+  images: { remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/o88u8n5h/**" }] },
   // Dev only: let phones on the LAN / Tailscale load dev JS (production is same-origin and ignores this).
   allowedDevOrigins: ["100.100.1.20", "192.168.1.52"],
   experimental: { globalNotFound: true },

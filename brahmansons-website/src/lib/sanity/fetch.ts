@@ -22,7 +22,7 @@ import type { PageRoute, PageSettings, Post, Project, Service, SiteSettings, Tes
 type Slug = { slug: string; _updatedAt: string };
 
 /** Sanity when configured; otherwise the local seed (original site content). */
-async function load<T>(groq: string, params: Record<string, string>, fallback: () => T): Promise<T> {
+async function load<T>(groq: string, params: Record<string, string | null>, fallback: () => T): Promise<T> {
   if (!isSanityConfigured) {
     warnSanityNotConfigured();
     return fallback();
@@ -58,7 +58,8 @@ export async function getProjectsByTypology(typology?: Typology): Promise<Projec
   "use cache";
   cacheTag("project");
   cacheLife("max");
-  return load(projectsByTypologyQuery, typology ? { typology } : {}, () => seedContent.projectsByTypology(typology));
+  // GROQ rejects a query that references a parameter that was not sent, so always send it (null = all).
+  return load(projectsByTypologyQuery, { typology: typology ?? null }, () => seedContent.projectsByTypology(typology));
 }
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
   "use cache";
