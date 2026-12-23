@@ -1,34 +1,35 @@
-# Build spec v2 — pinned "Our work" + Design/Build/Deliver timeline (for Codex)
+# Build spec v2 — "Our work" scroll carousel + Design/Build/Deliver timeline (for Codex)
 
 Global rules: AGENTS.md. Server components by default; GSAP + ScrollTrigger only via dynamic import, desktop
 (>=1024px) only, after load; no GSAP on phones or with prefers-reduced-motion. Keep tests co-located and green.
 Do not edit jest.config.ts. Do not touch seed.json content.
 
-## 1. "Our work" becomes a pinned story (replaces the split-screen list)
+## 1. "Our work" becomes a horizontal scroll carousel (replaces the split-screen list)
 
 Files: `src/components/site/work-index.tsx`, `work-index-motion.tsx`, `work-index.test.tsx`, globals.css
-`.work-index-*` rules (replace them), home page usage unchanged (`<WorkIndex projects={work} />`).
-
-Behave like the current Design/Build/Deliver scroll story (`scroll-story.tsx` / `scroll-story-motion.tsx`) — reuse
-its pattern and CSS approach (pinned grid `grid-template-rows: minmax(0,1fr); align-items: stretch`, wipe-up photo
-swap with slight zoom, outgoing text slides out before incoming slides in). Extract a shared helper only if it removes
-real duplication; do not contort the story code.
+`.work-index-*` rules (replace them). Home page usage unchanged (`<WorkIndex projects={work} />`).
 
 Desktop (>=1024px):
-- Section pins below the 56px header, full remaining viewport height, width split exactly 50/50, edge to edge.
-- One step per project (cover photo). Scroll distance ~70vh per step.
-- Left (obsidian): counter "03 / 13", project title (display font, large), "Offices / Noida" meta line, one-line
-  summary, and a text link "View project" to `/work/project/<slug>`. Text swaps per step (out, then in).
-- Below the text: a compact vertical list of ALL project names (small, dim), current one in makrana with a teak rule;
-  each name is a button that scrolls to that step. If the list is taller than the space, it scrolls so the active
-  name stays visible.
-- Right: the cover photo fills the half; next project's cover wipes up over it (clip-path) with slight zoom-out.
-  Caption bottom-left: "+N photos" when the project has a gallery, linking to the project page.
-- A "See all work" link to `/work` at the end of the left column.
-Phones / no JS / reduced motion: no pinning. One card per project, stacked: cover photo (4:5), title, meta, link.
-Use CSS sticky stacking like the story's phone version if it is cheap; otherwise a plain list.
-Only the first cover is eager; others lazy with explicit `sizes` (`(min-width:1024px) 50vw, 100vw`).
-Tests: renders every project title + link to its page; phone fallback markup present; active-step logic if extracted.
+- Section pins below the 56px header for the scroll distance needed; a row of project cards (cover photo,
+  ~60vh tall, ~40vw wide, gap 1.5rem) moves right-to-left as the visitor scrolls down (GSAP ScrollTrigger
+  scrub, `x` of the track from 0 to -(trackWidth - viewportWidth)). Section heading + "See all work" link above
+  the track. Thin teak progress bar under the track.
+- Cards at rest: photo only (no text).
+- Click (or Enter/Space) on a card expands it in place: card widens (~40vw -> ~65vw, GSAP or CSS transition on
+  width/flex-basis) and a details panel slides in over the bottom of the photo: title, type (typologyLabels),
+  location, scope if present, "N photos", and a "View project" link. Only one card expanded at a time; clicking
+  another collapses the first. Clicking the expanded card's photo, or the link, opens `/work/project/<slug>`.
+  Escape collapses. ScrollTrigger must be refreshed after an expand/collapse changes track width.
+- Card element: a `<button aria-expanded>` wrapping the image when collapsed; when expanded, the panel contains
+  a real `<Link>`. Visible focus ring.
+Phones / tablets (<1024px): no pinning, no GSAP. Native horizontal scroll (`overflow-x: auto`,
+`scroll-snap-type: x mandatory`), cards ~80vw. Tap expands the same details panel (height/overlay, not width);
+tap the link to open the project.
+Reduced motion: no scrub, no width animation; layout as phones (native horizontal scroll), expand is instant.
+No JS: native horizontal scroll of cards, each card a plain link to its project with title visible.
+Only the first 2 covers eager; others lazy with `sizes="(min-width:1024px) 65vw, 80vw"`.
+Tests: every project renders a card with its cover alt; clicking a card sets aria-expanded and shows
+title, type, location and a link to `/work/project/<slug>`; only one expanded at a time; Escape collapses.
 
 ## 2. Design / Build / Deliver becomes a big numbered timeline
 
