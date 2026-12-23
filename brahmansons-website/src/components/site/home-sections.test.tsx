@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import type { Project, SiteSettings } from "@/lib/sanity/types";
 import { Hero, ProofStats } from "./hero";
 import { ClientMarquee } from "./client-marquee";
@@ -26,19 +26,21 @@ describe("home sections", () => {
     expect(container.querySelector("section > .container-page")).toBeInTheDocument();
   });
 
-  it("renders the hero headline and both actions", () => {
-    const heroProject = project("hero");
-    render(<Hero settings={settings} slides={[{ image: heroProject.cover!, slug: heroProject.slug, title: heroProject.title, typology: heroProject.typology }]}/>);
+  it("renders the hero headline, both actions and a clickable floor plan", () => {
+    render(<Hero settings={settings} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("We design. We build. We deliver.");
-    expect(screen.getByText("Interiors for offices, coworking spaces, homes and cafés & restaurants.")).toBeInTheDocument();
+    expect(screen.getByText("Interiors for offices, cafés & restaurants, homes and institutions.")).toBeInTheDocument();
     expect(document.querySelector(".logo-skyline")).toHaveAttribute("fill", "none");
-    expect(document.querySelectorAll(".logo-skyline path")).toHaveLength(12);
     expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact?from=%2F#enquiry");
     expect(screen.getByRole("link", { name: /or call \+91/ })).toHaveAttribute("href", "tel:+918920372862");
-    expect(screen.getByRole("region", { name: "We design. We build. We deliver." }).querySelectorAll("button")).toHaveLength(0);
-    expect(screen.getByRole("img", { name: "hero photo" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "hero photo" })).toHaveAttribute("data-preload", "true");
-    expect(screen.getByRole("img", { name: "hero photo" })).toHaveAttribute("data-fetch-priority", "high");
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    const plan = screen.getByRole("group", { name: /Floor plan of our work/ });
+    expect(within(plan).getAllByRole("link").map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")])).toEqual([
+      ["Offices: see projects", "/work/office"],
+      ["Cafés & restaurants: see projects", "/work/hospitality"],
+      ["Residential: see projects", "/work/home"],
+      ["Institutional: see projects", "/work/retail"],
+    ]);
   });
 
   it("formats the area proof stat as 1.34 lakh", () => {

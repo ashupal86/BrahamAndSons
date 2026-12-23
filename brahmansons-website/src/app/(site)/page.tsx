@@ -19,12 +19,12 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const [settings, projects, testimonials] = await Promise.all([getSiteSettings(), getProjectsByTypology(), getTestimonials()]);
-  const { heroReel, story: storyProjects, work } = getHomeProjectSections(projects, settings.heroProject);
+  const { story: storyProjects, work } = getHomeProjectSections(projects);
   const titles = settings.sectionTitles;
   return (
     <>
       <main id="main">
-      <Hero settings={settings} slides={heroReel.map((project) => ({ image: project.cover!, title: project.title, slug: project.slug, typology: project.typology }))} />
+      <Hero settings={settings} />
       <ClientMarquee title={titles.clients} clients={settings.clients ?? []} tone={HOME_SECTION_TONES[1]} />
       <ScrollStory heading="From first sketch to handover" beats={settings.story} projects={storyProjects} tone={HOME_SECTION_TONES[2]} />
 

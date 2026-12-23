@@ -3,9 +3,26 @@
 
 @import "shadcn/tailwind.css";
 
-.hero-slide:not([data-active="true"]) { visibility: hidden; }
-.hero-slide-image { transform: scale(1.015); }
-@media (prefers-reduced-motion: reduce) { .hero-slide, .hero-slide-image { animation: none !important; scroll-behavior: auto !important; } }
+/* Hero floor plan: draws itself in once, then the active zone (rotating word or hover) lights up. */
+@keyframes hero-plan-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hero-plan { color: var(--color-makrana); overflow: visible; }
+.hero-plan-line { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; stroke-linecap: square; opacity: .55; }
+.hero-plan-line > *, .hero-plan-line > g > * { stroke-dasharray: 1; animation: hero-plan-draw 1.6s cubic-bezier(.65,0,.35,1) both; }
+.hero-plan-wall { stroke-width: 2.5; opacity: .9; }
+.hero-plan-wall > * { animation-duration: 1.2s; }
+.hero-plan-faint { opacity: .35; }
+.hero-zone .hero-plan-line > *, .hero-zone .hero-plan-line > g > * { animation-delay: .5s; }
+.hero-zone-fill { fill: var(--color-teak); opacity: 0; transition: opacity 500ms cubic-bezier(.22,1,.36,1); }
+.hero-zone-label { fill: currentColor; font-family: var(--font-display); font-size: 22px; opacity: .6; transition: opacity 400ms ease; }
+.hero-zone-index { fill: var(--color-teak-light); font-family: var(--font-sans); font-size: 14px; }
+.hero-zone .hero-plan-line { transition: opacity 400ms ease, stroke 400ms ease; }
+.hero-zone { cursor: pointer; outline: none; }
+.hero-zone.is-active .hero-zone-fill, .hero-zone:hover .hero-zone-fill { opacity: .22; }
+.hero-zone.is-active .hero-zone-label, .hero-zone:hover .hero-zone-label, .hero-zone:focus-visible .hero-zone-label { opacity: 1; }
+.hero-zone.is-active .hero-plan-line, .hero-zone:hover .hero-plan-line { opacity: 1; stroke: var(--color-teak-light); }
+.hero-zone:focus-visible .hero-zone-fill { opacity: .22; stroke: var(--color-makrana); stroke-width: 2; vector-effect: non-scaling-stroke; }
+@media (max-width: 767px) { .hero-zone-label { font-size: 28px; } .hero-zone-index { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .hero-plan-line > *, .hero-plan-line > g > * { animation: none; } .hero-zone-fill, .hero-zone-label, .hero-zone .hero-plan-line { transition: none; } }
 
 @keyframes hero-line-in {
   from { opacity: 0; transform: translateY(16px); }

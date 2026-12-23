@@ -24,7 +24,7 @@ export const siteSettings = defineType({ name: "siteSettings", title: "Site sett
   defineField({ name: "defaultSeo", title: "Default search appearance", type: "seo", validation: r => r.required() }),
   defineField({ name: "heroHeadline", title: "Hero headline", description: "One line per entry. Also used for the splash and story heading.", type: "array", of: [{ type: "string" }], group: "copy", validation: (r) => r.required().min(1) }),
   defineField({ name: "heroLead", title: "Hero lead-in", description: "Text before the rotating words, e.g. \"Interiors for\"", type: "string", group: "copy", validation: (r) => r.required() }),
-  defineField({ name: "heroWords", title: "Hero rotating words", type: "array", of: [{ type: "string" }], group: "copy", validation: (r) => r.required().min(1) }),
+  defineField({ name: "heroWords", title: "Hero rotating words", description: "Shown after \"Interiors for\". Keep this order: offices, cafés & restaurants, homes, institutions. Each word lights up the matching room on the hero floor plan.", type: "array", of: [{ type: "string" }], group: "copy", validation: (r) => r.required().min(1) }),
   defineField({ name: "heroProject", title: "Hero project", description: "Web address (slug) of the project that opens the hero.", type: "string", group: "copy" }),
   defineField({ name: "ctaLabel", title: "Main button label", type: "string", group: "copy", validation: (r) => r.required() }),
   defineField({ name: "ctaLabelShort", title: "Main button label (mobile header)", type: "string", group: "copy", validation: (r) => r.required() }),
