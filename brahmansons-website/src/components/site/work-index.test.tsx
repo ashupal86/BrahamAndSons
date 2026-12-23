@@ -5,7 +5,8 @@ import { getWorkIndexImages, WorkIndex } from "./work-index";
 jest.mock("./work-index-motion", () => ({ WorkIndexMotion: ({ entries }: { entries: { project: Project; images: Picture[] }[] }) => <div>
   {entries.map(({ project, images }) => <div key={project._id}>
     <a href={`/work/project/${project.slug}`}>{project.title}</a>
-    {images.map((image) => <div key={image.url} role="img" aria-label={image.alt} data-testid="work-frame" />)}
+    <div role="img" aria-label={project.cover?.alt} data-testid="work-frame" />
+    <span>{images.length > 1 ? `+${images.length - 1} photos` : "View project"}</span>
   </div>)}
 </div> }));
 
@@ -19,12 +20,12 @@ describe("work index", () => {
     expect(getWorkIndexImages(first)).toEqual([cover, gallery]);
   });
 
-  it("renders project links and one accessible frame per unique image", () => {
+  it("renders one cover frame per project and reports additional photos", () => {
     render(<WorkIndex projects={[first, second]} />);
     expect(screen.getByRole("link", { name: "Noida Office" })).toHaveAttribute("href", "/work/project/noida-office");
     expect(screen.getByRole("link", { name: "Delhi Home" })).toHaveAttribute("href", "/work/project/delhi-home");
-    expect(screen.getByRole("link", { name: /See all work/ })).toHaveAttribute("href", "/work");
-    expect(screen.getAllByTestId("work-frame")).toHaveLength(3);
-    expect(screen.getAllByRole("img").map((image) => image.getAttribute("aria-label"))).toEqual(["Office reception", "Office meeting room", "Living room"]);
+    expect(screen.getAllByTestId("work-frame")).toHaveLength(2);
+    expect(screen.getAllByRole("img").map((image) => image.getAttribute("aria-label"))).toEqual(["Office reception", "Living room"]);
+    expect(screen.getByText("+1 photos")).toBeInTheDocument();
   });
 });

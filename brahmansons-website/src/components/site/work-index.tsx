@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Picture, Project } from "@/lib/sanity/types";
 import { WorkIndexMotion } from "./work-index-motion";
 
@@ -10,8 +9,5 @@ export function getWorkIndexImages(project: Project): Picture[] {
 export function WorkIndex({ projects }: { projects: Project[] }) {
   const entries = projects.filter((project) => project.cover?.url).map((project) => ({ project, images: getWorkIndexImages(project) }));
   if (!entries.length) return null;
-  return <div className="work-index-bleed">
-    <WorkIndexMotion entries={entries} />
-    <div className="work-index-all"><Link href="/work">See all work <span aria-hidden="true">↗</span></Link></div>
-  </div>;
+  return <div className="work-index-bleed"><WorkIndexMotion entries={entries} /></div>;
 }

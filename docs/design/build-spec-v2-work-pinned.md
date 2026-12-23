@@ -10,12 +10,16 @@ Files: `src/components/site/work-index.tsx`, `work-index-motion.tsx`, `work-inde
 `.work-index-*` rules (replace them). Home page usage unchanged (`<WorkIndex projects={work} />`).
 
 Desktop (>=1024px):
-- Section pins below the 56px header for the scroll distance needed; a row of project cards (cover photo,
+- The containing section content pins below the 56px header, with its heading and "See all work" link kept visible and a
+  top margin of about 2rem; a row of project cards (cover photo,
   ~60vh tall, ~40vw wide, gap 1.5rem) moves right-to-left as the visitor scrolls down (GSAP ScrollTrigger
   scrub, `x` of the track from 0 to -(trackWidth - viewportWidth)). Section heading + "See all work" link above
   the track. Thin teak progress bar under the track.
 - Cards at rest: photo only (no text).
-- Click (or Enter/Space) on a card expands it in place: card widens (~40vw -> ~65vw, GSAP or CSS transition on
+- The card fully in view and closest to the horizontal centre automatically expands: desktop derives the active card
+  from the pinned ScrollTrigger/card geometry; phones and reduced motion use an IntersectionObserver rooted at the
+  horizontal track with a threshold of about 0.9. As the next card reaches the centre, the previous collapses. Click
+  (or Enter/Space) on a card still expands it and centres it when appropriate. The card widens (~40vw -> ~65vw, GSAP or CSS transition on
   width/flex-basis) and a details panel slides in over the bottom of the photo: title, type (typologyLabels),
   location, scope if present, "N photos", and a "View project" link. Only one card expanded at a time; clicking
   another collapses the first. Clicking the expanded card's photo, or the link, opens `/work/project/<slug>`.
@@ -28,8 +32,9 @@ tap the link to open the project.
 Reduced motion: no scrub, no width animation; layout as phones (native horizontal scroll), expand is instant.
 No JS: native horizontal scroll of cards, each card a plain link to its project with title visible.
 Only the first 2 covers eager; others lazy with `sizes="(min-width:1024px) 65vw, 80vw"`.
-Tests: every project renders a card with its cover alt; clicking a card sets aria-expanded and shows
-title, type, location and a link to `/work/project/<slug>`; only one expanded at a time; Escape collapses.
+Tests: every project renders a card with its cover alt; active-card changes from mocked scroll/observer position set
+aria-expanded and show title, type, location and a link to `/work/project/<slug>`; only one expanded at a time;
+Escape collapses.
 
 ## 2. Design / Build / Deliver becomes a big numbered timeline
 
