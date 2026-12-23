@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { confirmNewsletter } from "@/app/actions/newsletter";
 import { routeMetadata } from "@/lib/seo/metadata";
-export async function generateMetadata(): Promise<Metadata> { return { ...(await routeMetadata({ path: "/newsletter/confirm", fallback: { title: "Newsletter confirmation", description: "Confirm your Braham & Sons newsletter subscription." } })), robots: { index: false, follow: false } }; }
+export async function generateMetadata(): Promise<Metadata> { return { ...(await routeMetadata({ path: "/newsletter/confirm", fallback: { title: "Newsletter confirmation", description: "Confirm your newsletter subscription." } })), robots: { index: false, follow: false } }; }
 async function ConfirmationResult({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
   const { token } = await searchParams;
   const confirmed = token && typeof token === "string" ? await confirmNewsletter(token) : false;

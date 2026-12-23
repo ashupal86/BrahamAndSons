@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,13 @@ export function EnquiryFormClient({ startedAt, whatsapp, phone, projectType, pro
   const [step, setStep] = useState(projectType ? 1 : 0);
   const [values, setValues] = useState({ projectType: projectType ?? "", city: "", cityOther: "", name: "", phone: "+91 " });
   const [validation, setValidation] = useState("");
-  useEffect(() => { document.querySelector<HTMLElement>(`[data-step-heading="${step}"]`)?.focus(); }, [step]);
+  const firstStep = useRef(step);
+  useEffect(() => {
+    // Move focus only when the visitor changes step, never on first render (that scrolls the page to the form).
+    if (step === firstStep.current) return;
+    firstStep.current = -1;
+    document.querySelector<HTMLElement>(`[data-step-heading="${step}"]`)?.focus();
+  }, [step]);
   if (state.ok) return <div role="status" className="border-t border-foreground pt-6"><p className="font-display text-3xl">Enquiry sent.</p><p className="mt-2 text-shadow">We&apos;ll call you within one working day.</p></div>;
 
   const total = projectType ? 3 : 4;

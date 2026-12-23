@@ -1,8 +1,9 @@
+import { seedContent } from "@/lib/sanity/seed";
 import { businessJsonLd, breadcrumbJsonLd, projectJsonLd, postJsonLd, serializeJsonLd } from "./jsonld";
 
 describe("JSON-LD builders", () => {
   it("builds local business structured data from settings", () => {
-    const result = businessJsonLd({ name: "Braham & Sons", phone: "+911234567890", whatsapp: "+911234567890", email: "hello@example.com", address: { street: "1 Main Rd", locality: "Sector 1", city: "Noida", region: "UP", postalCode: "201301", country: "IN" }, areasServed: ["Delhi NCR"], socials: [{ platform: "Instagram", url: "https://instagram.com/example" }] });
+    const result = businessJsonLd({ ...seedContent.siteSettings, name: "Braham & Sons", phone: "+911234567890", whatsapp: "+911234567890", email: "hello@example.com", address: { street: "1 Main Rd", locality: "Sector 1", city: "Noida", region: "UP", postalCode: "201301", country: "IN" }, areasServed: ["Delhi NCR"], socials: [{ platform: "Instagram", url: "https://instagram.com/example" }] });
     expect(result).toMatchObject({ "@type": "HomeAndConstructionBusiness", telephone: "+911234567890", areaServed: ["Delhi NCR"] });
   });
   it("creates ordered breadcrumbs", () => expect(breadcrumbJsonLd([{ name: "Home", url: "/" }]).itemListElement[0]).toMatchObject({ position: 1, name: "Home" }));

@@ -24,22 +24,22 @@
       {
         "value": 120,
         "unit": "+",
-        "label": "Projects delivered"
+        "label": "projects delivered"
       },
       {
         "value": 134000,
-        "unit": "sq ft",
-        "label": "Designed"
+        "unit": "",
+        "label": "sq ft designed"
       },
       {
         "value": 15,
         "unit": "",
-        "label": "Cities across India"
+        "label": "cities"
       },
       {
         "value": 98,
         "unit": "%",
-        "label": "Client satisfaction"
+        "label": "would hire us again"
       }
     ],
     "founder": {
@@ -87,7 +87,86 @@
       "title": "Braham & Sons | Architects and luxury interior designers in Greater Noida",
       "description": "Commercial architecture, office interiors, restaurant and luxury home interiors across Delhi NCR and India. Design and build from Greater Noida."
     },
-    "titleTemplate": "%s | Braham & Sons"
+    "titleTemplate": "%s | Braham & Sons",
+    "heroHeadline": [
+      "We design.",
+      "We build.",
+      "We deliver."
+    ],
+    "heroLead": "Interiors for",
+    "heroWords": [
+      "offices",
+      "coworking spaces",
+      "homes",
+      "cafés & restaurants"
+    ],
+    "heroProject": "coworking-office-interior",
+    "ctaLabel": "Get a free quote",
+    "ctaLabelShort": "Get quote",
+    "whatsappMessage": "Hello, I'd like to discuss a project.",
+    "serviceRegion": "Delhi NCR",
+    "story": [
+      {
+        "title": "Design",
+        "text": "Every square foot is planned around workflow, natural light, and material longevity before a single wall is raised."
+      },
+      {
+        "title": "Build",
+        "text": "Our in-house civil, MEP and joinery teams work directly from the drawings — no third-party hand-offs."
+      },
+      {
+        "title": "Deliver",
+        "text": "Fixed timelines, transparent billing and a turnkey handover, ready for your team on day one."
+      }
+    ],
+    "process": [
+      {
+        "title": "Brief",
+        "text": "Understand the space, goals and timeline."
+      },
+      {
+        "title": "Concept",
+        "text": "Set the layout, materials and project scope."
+      },
+      {
+        "title": "Drawings",
+        "text": "Coordinate detailed working drawings."
+      },
+      {
+        "title": "Build",
+        "text": "Deliver civil, MEP and joinery under one team."
+      },
+      {
+        "title": "Handover",
+        "text": "Complete checks and hand over a ready space."
+      }
+    ],
+    "values": [
+      {
+        "title": "Innovation",
+        "text": "We test layouts, light and materials in 3D before anything is built, so surprises happen on screen, not on site."
+      },
+      {
+        "title": "Dedication",
+        "text": "One team owns your project from the first sketch to the last fixture, and stays reachable after handover."
+      },
+      {
+        "title": "Craft",
+        "text": "Our joinery and finishing crews work to the drawing, millimetre by millimetre."
+      }
+    ],
+    "sectionTitles": {
+      "work": "Our work",
+      "services": "Services",
+      "process": "How a project runs",
+      "studioProcess": "How we work",
+      "values": "What we stand for",
+      "testimonials": "Client perspectives",
+      "clients": "Spaces we have designed and built for",
+      "enquiry": "Tell us about your space",
+      "areas": "Where we work",
+      "projectCta": "Planning a space like this?"
+    }
   },
   "projects": [
     {
@@ -290,6 +369,424 @@
         }
       ],
       "order": 7
+    },
+    {
+      "_id": "project-bhutani-alphathum-workspace",
+      "title": "Bhutani Alphathum Workspace",
+      "slug": "bhutani-alphathum-workspace",
+      "typology": "office",
+      "city": "Noida",
+      "summary": "A managed workspace at Bhutani Alphathum, Sector 90, Noida: reception, breakout lounges, open workstations, cabins and meeting rooms, planned for efficient circulation and finished in light timber, grey carpet and glass.",
+      "brief": "A managed office at Bhutani Alphathum, Sector 90",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/bhutani-alphathum-workspace/meeting-room-long-table.webp",
+        "width": 1623,
+        "height": 920,
+        "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoUAAsAPxFwsFAsJiSisAgBgCIJZwDKACLId2s8gOAFhwAA/fv4/YKZ+13kzTzl+A1ByaayzSBPvq7ECuBaj9SvzL76EIiq2xFSyU5cnjKXETrU7yY/Fy8AAAA=",
+        "alt": "Boardroom with a long light-oak table, grey chairs, sheer curtains and a wall-mounted screen"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/reception-lounge.webp",
+          "width": 1617,
+          "height": 902,
+          "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJaAC2yBc/Rrpt9bE3fQAA4ijTXPgtw9X19SIcE7YCywQAeRRjZpnu7CzcrQ8dvlBvTn0zDHVT2kuUdPXNGl6D8hmotGW9eqx7UG1g3pDM2XgCYy0f/VtycAA=",
+          "alt": "Reception with a planted counter, terracotta and sage lounge chairs and round side tables"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/glass-entrance.webp",
+          "width": 968,
+          "height": 549,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJYwC7ABZYM04CxtnwOgAA3jRW0QdmFxVS1ZXbkHjL9ykvKGH+DN1taH9Bc0vs1AMEX+pwy43esnd10w69Roc58UexomvSgAA=",
+          "alt": "Frameless glass entrance with the operator's signage, opening onto the breakout area"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/breakout-lounge.webp",
+          "width": 1136,
+          "height": 642,
+          "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJaACo9B7EAn9p3JZccwAA3g3rPz8iz93AYgKMm5R0n/1e495/9xa3FfhFdqTCK+oOvcr7i7bFCXnfn9xn+ikbkqlCa7C3R2cqv5d3PgDqkAUN08JTckcvtAAAAA==",
+          "alt": "Breakout lounge with a red sofa, cream tub chairs and round timber coffee tables beside glass offices"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/cafe-breakout.webp",
+          "width": 811,
+          "height": 460,
+          "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJZgCdMoACPL3XYq39nDAA2/GEsLkHS0DdRkf+qfc2RicPHSiGfn/+39sda5ZD9RSD9tPwnGK8YaMT6KahaeXT9plfEMjikcxdLiCNrY/kJCgA",
+          "alt": "Café-style breakout with colourful chairs, timber tables and a slatted timber ceiling"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/open-workstations.webp",
+          "width": 1145,
+          "height": 635,
+          "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoUAAsAPxF2sVAsJ6SisAgBgCIJZAAAVJtEVxgeAxIZHxwAAP6yN6oEzXX02ku8DzoWGkvGDyQr7wfZRqqNye0JRyOKmwGNhM2I2QtBpFXsskvlb+FV6dYxqHNMh+ELEL577sp+6QOLPyAA",
+          "alt": "Open workstations with black task chairs on grey carpet under daylight windows"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/team-workstations.webp",
+          "width": 1108,
+          "height": 644,
+          "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJZQDImCICIw41CmAQwjdIAP3wbPd7nBlx6TgXJETqlQEpAL/juuyExbiIJZxVkbZAFxm/tNKEii9exCGo3XuAAAA=",
+          "alt": "Team workstations with orange desk screens inside a glass-walled room"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/window-workstations.webp",
+          "width": 959,
+          "height": 553,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoUAAwAPxFysFAsJqSisAgBgCIJZwAAW+moiEJv8ysoYAAA/fBtWBqAkGm0Zo7Cko0Dvc+JuyJO+lmY/AfOB5edk7xfWiLWJTRBS+3E64dZMI94Vq3+TOEOAAA=",
+          "alt": "Row of workstations along a window wall with grey carpet and light oak desks"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/open-plan-office.webp",
+          "width": 1434,
+          "height": 834,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAAwAPxFysFAsJqSisAgBgCIJZwDImBtmDGsCJK/nRjJJAAD+W+dkGcJQksU3s3FzIz/p7ppqAyFLpCgHEQ8Zx6o9pluwsGAtpNO4kSa98MJX5IDAIHoIgAA=",
+          "alt": "Open-plan office floor with clustered desks and full-height windows"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/meeting-room-artwork.webp",
+          "width": 1122,
+          "height": 655,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAAwAPxFysFAsJqSisAgBgCIJZwAAXfT5gqLKfWt8dg0AAP7GAhoZZQR6ZtfwaP8P3WAXRvlDV7lE57qdDFQJ5iS+s3kbRVvmjRGE1z0ivXcfKARuVJNAAAA=",
+          "alt": "Small meeting room with a light oak table, white chairs, screen and framed blue artwork"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/private-cabin.webp",
+          "width": 1129,
+          "height": 636,
+          "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoUAAsAPxFysFAsJqSisAgBgCIJZwAAW7VA+2MqEYr84AD+xgFgahPAiokWu2rzREPUEIxpi0skQRwdMDhV61X7B+lV6FYFzvJO3T/YAAA=",
+          "alt": "Private cabin with a two-person desk, black chairs and framed prints"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/glass-corridor.webp",
+          "width": 973,
+          "height": 551,
+          "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoUAAsAPxFysVCsJqSisAgBgCIJZwAAYX37Ml5AHKPQdEsegAD+sjep9nbbP9DNLGMF+ipj5Jd6nnSElhNHZQdt3VOu/7k6fqmD6vvKD/SLj7sfDyAAAA==",
+          "alt": "Long corridor lined with frosted glass office fronts and grey carpet"
+        },
+        {
+          "url": "/media/work/bhutani-alphathum-workspace/corridor-artwork.webp",
+          "width": 966,
+          "height": 552,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJZwAAXHLGUVcqszwABoAA/rIlUMLbWVMRWQYllcGxEzRSKbkh2m8jK3zKs4UFi7gWJFZG5A00qSoygFQfQAPFgBjvZ7IxwAA=",
+          "alt": "Corridor with frosted glass partitions and framed abstract artwork"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A managed workspace at Bhutani Alphathum, Sector 90, Noida: reception, breakout lounges, open workstations, cabins and meeting rooms, planned for efficient circulation and finished in light timber, grey carpet and glass.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 8
+    },
+    {
+      "_id": "project-classical-villa-facade",
+      "title": "Classical Villa Facade",
+      "slug": "classical-villa-facade",
+      "typology": "home",
+      "city": "Delhi NCR",
+      "summary": "A two-storey white villa in a classical idiom: arched porticos, columns, wrought-iron balustrades and a crested entrance gate, lit by wall lanterns.",
+      "brief": "Residential exterior design, 3D visualisation",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/classical-villa-facade/villa-front.webp",
+        "width": 1226,
+        "height": 864,
+        "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoUAA4APxFysFAsJqSisAgBgCIJZwAAXASRgdmYr+ARz6uQAP5m05N8SeoZuNoDwfYmr7jLdn/eK1HkrO4uypzUT4Z5tZ6AGYK7O48II6eaZttlJjQ/47IiwvED+42gVUTyinub9X626khwlhAQpxLofouIxwAA",
+        "alt": "White classical villa with an arched portico, wrought-iron balconies and wall lanterns"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/classical-villa-facade/villa-gate.webp",
+          "width": 1226,
+          "height": 864,
+          "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoUAA4APxFysFAsJqSisAgBgCIJZwDImB2NPmTTb4Wb4AD+si1VkZk9Y5cGQHiRY0a3SjZM3tLy51uH0UgbHcNBbX+TOeoU5UL+Rlb2oLzAtBX7etoo3PjV9o2GjQNSm6Yk6AAA",
+          "alt": "Ornate wrought-iron entrance gate with a crest, set in a white boundary wall with lanterns"
+        },
+        {
+          "url": "/media/work/classical-villa-facade/villa-front-elevation.webp",
+          "width": 1226,
+          "height": 864,
+          "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACQAwCdASoUAA4APxFysFAsJqSisAgBgCIJZQAAXGN9M/o8nO7gAP7V5JWAMAHbbmvheZYWCPoU2/8guOaeWW14Lk19zXTsEj2uKObE/qjSTd4bwZeUboLepHKfUwj5QmSGVs6za0MQ8NuE7iuuj8BMPmil3NBc75jTLkAFMOAAAA==",
+          "alt": "Front elevation of the white villa with a central arch and symmetrical windows"
+        },
+        {
+          "url": "/media/work/classical-villa-facade/villa-corner.webp",
+          "width": 1226,
+          "height": 864,
+          "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQAwCdASoUAA4APxFysFAsJqSisAgBgCIJZQDA3dwAVtjWDzAIAP7fiBa7nE+wj9m/7wMygHLPHu3+KXJpVg9i+/2yUpR5d89TKBPrrOOPAcduVKhPzbYmrdGTDaybqoyISwvV/3vzH7XDUvzfeI61NhoPuugb1AA=",
+          "alt": "Corner view of the white villa with columns, arches and a palm tree"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A two-storey white villa in a classical idiom: arched porticos, columns, wrought-iron balustrades and a crested entrance gate, lit by wall lanterns.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 9
+    },
+    {
+      "_id": "project-courtyard-living-room",
+      "title": "Courtyard Living Room",
+      "slug": "courtyard-living-room",
+      "typology": "home",
+      "city": "Delhi NCR",
+      "summary": "A warm living room with a curved timber and stone TV wall, mustard seating and a view through to a planted courtyard.",
+      "brief": "Living room design, 3D visualisation",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/courtyard-living-room/living-room-courtyard.webp",
+        "width": 1280,
+        "height": 719,
+        "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoUAAsAPxFysFAsJqSisAgBgCIJZgCdMoR3ACV4tdW/UN6CcYhI0AD+JpyoQejLuVJEWo7+nemKXx2jB4bj+ZQy105hSF0RqCb817wLzHwc2453/jOl5ev4HwQM+p27eqrur00zXtbf9cTETqxzEqJs6XEQbAAA",
+        "alt": "Living room with a curved stone and timber TV wall, mustard sofa and a planted courtyard beyond"
+      },
+      "gallery": [],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A warm living room with a curved timber and stone TV wall, mustard seating and a view through to a planted courtyard.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 10
+    },
+    {
+      "_id": "project-modern-residence-facade",
+      "title": "Modern Residence Facade",
+      "slug": "modern-residence-facade",
+      "typology": "home",
+      "city": "Delhi NCR",
+      "summary": "A contemporary three-storey residence facade with vertical timber fins, curved glass balconies and warm wall-washer lighting.",
+      "brief": "Residential exterior design, 3D visualisation",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/modern-residence-facade/facade-night.webp",
+        "width": 938,
+        "height": 768,
+        "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoUABAAPxFysFAsJqSisAgBgCIJZAC7H8ACMqNMT2CbpyAA/uNLbD6MKEg6J6ZC2UTibLYIbrRPfEzxEu9w0bmJ0z3prz83oMofNB4pXxa4AWMtzlaGKAAA",
+        "alt": "Modern three-storey house at night with vertical timber fins, glass balconies and warm uplighting"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/modern-residence-facade/facade-day.webp",
+          "width": 1098,
+          "height": 768,
+          "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA4APxFysFAsJqSisAgBgCIJQBUegr+Du1hC+Fge7l2AAPsT8i+7OIrLcGyvxe2xr4PUR1j3cUOEiN2gE3IVRu1OVtIvbAlAKrkqgVl3cnYZvR6n3pGkyIyOGatyxya73sHtZ6BruNEBTcHAY//gTDYEOBQAAAA=",
+          "alt": "Daytime view of the modern house facade with timber fins, curved balconies and a jali boundary panel"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A contemporary three-storey residence facade with vertical timber fins, curved glass balconies and warm wall-washer lighting.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 11
+    },
+    {
+      "_id": "project-terracotta-jali-residence",
+      "title": "Terracotta Jali Residence",
+      "slug": "terracotta-jali-residence",
+      "typology": "home",
+      "city": "Delhi NCR",
+      "summary": "A home interior built around a terracotta jali screen and navy walls, carried through the living room, dining, modular kitchen, puja niche, bedrooms and a terrace seating corner.",
+      "brief": "Home interior design, 3D visualisation",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/terracotta-jali-residence/living-room-terracotta-jali.webp",
+        "width": 638,
+        "height": 428,
+        "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoUAA0APxFysFAsJqSisAgBgCIJQBWAAtnHS9/SxEsGHwAAzjgBKIdDEqVUN64VKQIm8tQLVqTrxue1qBnc7HHRF4a4pQPZ1LFY3FBDl6y3pOnaxeS1NiRl0QMLk8/4aox+0W0Fy0DYTtbdrMoNlPAA",
+        "alt": "Living room with a terracotta jali screen, navy walls, cream sofas and linear ceiling lights"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/terracotta-jali-residence/living-room-navy-wall.webp",
+          "width": 636,
+          "height": 437,
+          "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoUAA4APxFysFAsJqSisAgBgCIJYwC7ACBUE9P/TSz0tyGkEAD+gc28TA0nuUbAFZVECx+l2NChHndtrjV0csBZtwQpDredD8NFZTo+fwr5SPRyKYHdhNEN3YzTHIYmfEvGOmxjfEVs9Tu2TZDAQ0Rs0b2P2oAA",
+          "alt": "Living room with navy panelled walls, a wall-mounted TV, an arc floor lamp and cream sofas"
+        },
+        {
+          "url": "/media/work/terracotta-jali-residence/dining-room.webp",
+          "width": 632,
+          "height": 436,
+          "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoUAA4APxFysFAsJqSisAgBgCIJQBOmUABNqqe7B4Ts2lW7IAD+rRH977qcrXvF3VUVup92MoFkXjBHOCZ1DqNe8l4Bm4YX8JXMPSnU9aT1UNeMlY+IebXElK3mOXnXRzm2eU4bKYaG94m9i5n4wu5U/ed3zfrgoN9CMI0eqO7O/MOQAAA=",
+          "alt": "Dining room with a dark six-seater table, hexagonal wall shelves and a timber-framed ceiling"
+        },
+        {
+          "url": "/media/work/terracotta-jali-residence/modular-kitchen.webp",
+          "width": 634,
+          "height": 417,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAA0APxFysFAsJqSisAgBgCIJZQC06B6TErjqNp9eLIVvAAD+iZ+98qgW8TTfUl/VnUxpuQiSVPQPMk/jBzwhrtnPbguKKd0uPmHXkOViCFcmuWaXaBoAAAA=",
+          "alt": "Modular kitchen in beige and black with built-in ovens and a black stone counter"
+        },
+        {
+          "url": "/media/work/terracotta-jali-residence/puja-niche.webp",
+          "width": 636,
+          "height": 424,
+          "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoUAA0APxFysFAsJqSisAgBgCIJZQCw7BiughOi3D3usAD+7NFgpGfmsftA84KogCn/SqTsq4cpMQtYWcrTZ1jgq1vNwAL120u5VjBhptgF6tcAAAA=",
+          "alt": "Puja niche with arched recesses, a brass diya stand and decorative cut-outs on a stone wall"
+        },
+        {
+          "url": "/media/work/terracotta-jali-residence/bedroom.webp",
+          "width": 660,
+          "height": 509,
+          "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJZQC/OCPadrlrogX0T1eK3SAA/ty7EieOC6P2g38S7SlAvTg2fGbXw0NUzeXf+TwNp2+bl0B3qkApiy1bBDuQIAUO8XgW/nEpTT30Bw2LWXTdPOte4mj2TEreLuMBdwrC7FFFyth4AA==",
+          "alt": "Bedroom with a charcoal feature wall, layered ceiling with a fan and grey bedding"
+        },
+        {
+          "url": "/media/work/terracotta-jali-residence/bedroom-tv-wall.webp",
+          "width": 633,
+          "height": 417,
+          "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoUAA0APxFysFAsJqSisAgBgCIJZQAAYZoTSU8J85hy8QAAAAD7iBBJY6M9CKNVBXLWFfrTiS+8hhqX+xnC76OGq55KnooGDnznnNNNy9S9O4iVonTrX9WbbQW5j36EnXoFvS9UwzcxFGfzJLpUQQsxhrdfovRIAAA=",
+          "alt": "Bedroom TV wall in charcoal and grey stone with built-in wardrobes"
+        },
+        {
+          "url": "/media/work/terracotta-jali-residence/terrace-swing.webp",
+          "width": 633,
+          "height": 429,
+          "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoUAA4APxFysFAsJqSisAgBgCIJZQDImBjPJNF6qkC64LTDAAD+2V4Hp/mailavFgYlqlovA3tYTJg27wAd1YHyxGWJ7OP9bpolGjZutOzTERSN4wz6QE14g9etrm6ePyNS6JvuEQlol0Ec9YAAAA==",
+          "alt": "Terrace seating corner with a carved timber swing and potted plants against a navy wall"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A home interior built around a terracotta jali screen and navy walls, carried through the living room, dining, modular kitchen, puja niche, bedrooms and a terrace seating corner.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 12
+    },
+    {
+      "_id": "project-timber-jali-office",
+      "title": "Timber and Jali Office",
+      "slug": "timber-jali-office",
+      "typology": "office",
+      "city": "Delhi NCR",
+      "summary": "An office interior in dark timber, brick jali and glass: a glazed entrance, lounge, conference and meeting rooms with bold artwork, a director's cabin and a pantry.",
+      "brief": "Office interior design, 3D visualisation",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/timber-jali-office/glass-entrance-jali.webp",
+        "width": 1280,
+        "height": 720,
+        "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoUAAsAPxFysFAsJqSisAgBgCIJQBOgBDerGYdaXGi4TjwAAP6D/VJcPQuVPWGdbtvHfpjoQTeKQRhozsnel+HLPsB/deZYXP2HU6gbCFInTPKBIAA=",
+        "alt": "Glazed office entrance framed by brick jali panels and timber, with a lounge visible behind"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/timber-jali-office/entrance-wide.webp",
+          "width": 1280,
+          "height": 568,
+          "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoUAAkAPxFysFAsJqSisAgBgCIJYgCdACHqV70R1PNVB2hIAAD+g/mH2X+TKOxx9VqjTOgoin9S+X0SHJ+sesnel8VWBR2aM8FT4K6niQhrJ3q9XfZqQAAA",
+          "alt": "Wide view of the office entrance with jali walls, glass doors and a reception counter"
+        },
+        {
+          "url": "/media/work/timber-jali-office/lounge-timber-slats.webp",
+          "width": 1280,
+          "height": 1202,
+          "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQBACdASoUABMAPxF+tlWsJ6SjKAgBgCIJYwC/OBD1e8x8bZ+24nRi0dU6ExU0sAD+wEzrD1F3qyFByexr9LMrPvKoRv/JS5KfP3IC3G+kGldRdn9kMaAV+3jVKkO22HttVxj2BlFMdLTHBzmSOuW8K7AuV03mbERQbBVJaZoLvwAA",
+          "alt": "Lounge with cream sofas, round tables and backlit vertical timber slats"
+        },
+        {
+          "url": "/media/work/timber-jali-office/conference-room.webp",
+          "width": 1180,
+          "height": 1280,
+          "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwBACdASoUABYAPxF6slQsJ6QjKAqpgCIJYgCdAA+AlEBwOTp7NXgUkD/zEFVtC9AA/ujfB9FqEGHsvAXc1Wnnidtj/7E16WYxTZcyYrhFUG5+lsnnYmilJNq8AxJn9ppuXvH+Lr36H33zOwRBADzWDc2hpS28ZlGg9bwY2LsdE5dVO0gKjMS2QEKWhRcYTU5RKOyzs4g9Z1ZSNqL1CyiLZAjPa9AA",
+          "alt": "Conference room with a timber table, black chairs, an arched timber frame and an abstract mural"
+        },
+        {
+          "url": "/media/work/timber-jali-office/meeting-room-colour-panels.webp",
+          "width": 1024,
+          "height": 1280,
+          "lqip": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBQCdASoUABkAPxF8sVSsJ6QjKAqpgCIJQBOmarg2aRC6F8XH/ScOwGTsWaVBJNWKA7gAAP26EWJf+bVnB2nS66HjL7YjvBYMBcJR/vV2RZ2TWWRag2AaHRVXZRzV5nc8ZJxcxvc8P8KicXkWS1MzeJ6LLc6BxnXOPg/tl1cYkOV8QCp5s/9fHle/Jvbnwm2VFwIAAAA=",
+          "alt": "Meeting room with a geometric multicolour glass wall and backlit shelving"
+        },
+        {
+          "url": "/media/work/timber-jali-office/director-cabin.webp",
+          "width": 1280,
+          "height": 870,
+          "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAA4APxFysFAsJqSisAgBgCIJYwCsACFsrMmSSGePG0OXwAD+vIA9hlD0CpgjpDp7DQ9HrM4x7PWYELC0yaa1o0+upWQPA8jweXkgsG3mOMzxtkCLUOmvSiAAAA==",
+          "alt": "Director's cabin with a dark timber desk, linear pendants and an abstract triptych"
+        },
+        {
+          "url": "/media/work/timber-jali-office/pantry.webp",
+          "width": 850,
+          "height": 1280,
+          "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBQCdASoUAB4APxF6sFIsJ6QisBgIAYAiCWIAnTKAAYAFvSO9s3cl4YTOeWtzFrak6AD+49YwqUXsWDP2OJ8dQTDZ9hTqBMRHZlGWYE7S2Xgd/Qu9AIbGfjeY+9kbeS8IzLsqozs8M+fGgSr0NmKUYYtz/5LJVpkj8f9zV77jheKKhVwZ7yELIEiAsMFCw4VF5wAA",
+          "alt": "Pantry with a dark timber counter, open shelving, a fridge and a bar stool"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "An office interior in dark timber, brick jali and glass: a glazed entrance, lounge, conference and meeting rooms with bold artwork, a director's cabin and a pantry.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 13
     }
   ],
   "services": [
@@ -298,14 +795,16 @@
       "title": "Commercial Architecture",
       "slug": "commercial-architecture",
       "summary": "Corporate offices and retail developments designed with spatial intelligence.",
-      "order": 1
+      "order": 1,
+      "enquiryType": "office"
     },
     {
       "_id": "service-luxury-interior-design",
       "title": "Luxury Interior Design",
       "slug": "luxury-interior-design",
       "summary": "High-end residential interiors crafted with premium material detailing.",
-      "order": 2
+      "order": 2,
+      "enquiryType": "home"
     },
     {
       "_id": "service-design-and-build",
@@ -360,7 +859,9 @@
       "seo": {
         "title": "Architecture & Interior Portfolio NCR | Braham & Sons",
         "description": "Explore completed offices, coworking spaces, cafés, restaurants and luxury homes across Delhi NCR. View project sheets or request a free quote today."
-      }
+      },
+      "intro": "Homes, offices, cafés and commercial spaces designed and built by our studio.",
+      "ctaTitle": "Planning a commercial or residential space?"
     },
     {
       "_id": "page-work-office",
@@ -369,7 +870,9 @@
       "seo": {
         "title": "Office & Coworking Interior Design NCR | Braham & Sons",
         "description": "Corporate office and coworking interior design in Noida, Delhi and Gurgaon. Turnkey space planning, MEP and joinery. Book a site visit with our team."
-      }
+      },
+      "intro": "Offices designed and built across Delhi NCR.",
+      "ctaTitle": "Planning a commercial or residential space?"
     },
     {
       "_id": "page-work-home",
@@ -378,7 +881,9 @@
       "seo": {
         "title": "Luxury Home & Villa Interiors Delhi NCR | Braham & Sons",
         "description": "Bespoke apartment, builder floor and villa interiors in Greater Noida, Gurgaon and Delhi. Crafted joinery and turnkey handover. Request a consultation."
-      }
+      },
+      "intro": "Homes designed and built across Delhi NCR.",
+      "ctaTitle": "Planning a commercial or residential space?"
     },
     {
       "_id": "page-work-hospitality",
@@ -387,7 +892,9 @@
       "seo": {
         "title": "Café & Restaurant Interior Design NCR | Braham & Sons",
         "description": "Café, coffee shop and fine-dining restaurant interiors in Delhi NCR. Kitchen flow, lighting, acoustics and turnkey fit-outs. Get a free quote today."
-      }
+      },
+      "intro": "Cafés & restaurants designed and built across Delhi NCR.",
+      "ctaTitle": "Planning a commercial or residential space?"
     },
     {
       "_id": "page-work-retail",
@@ -397,7 +904,9 @@
         "title": "Retail & Showroom Interior Design NCR | Braham & Sons",
         "description": "Retail store and showroom interior design across Noida, Greater Noida and Delhi NCR. Custom display joinery, lighting and fit-outs. Book a site visit.",
         "noIndex": true
-      }
+      },
+      "intro": "Retail designed and built across Delhi NCR.",
+      "ctaTitle": "Planning a commercial or residential space?"
     },
     {
       "_id": "page-work-commercial-building",
@@ -407,7 +916,9 @@
         "title": "Commercial Architecture Projects NCR | Braham & Sons",
         "description": "Commercial building architecture and mixed-use developments in Greater Noida, Noida and Delhi NCR. Authority drawings to build. Start an enquiry now.",
         "noIndex": true
-      }
+      },
+      "intro": "Commercial buildings designed and built across Delhi NCR.",
+      "ctaTitle": "Planning a commercial or residential space?"
     },
     {
       "_id": "page-services",
@@ -416,7 +927,9 @@
       "seo": {
         "title": "Architecture & Turnkey Interior Services | Braham & Sons",
         "description": "Commercial architecture, luxury interiors, turnkey design-and-build and project consultancy across Greater Noida and Delhi NCR. Book a site visit today."
-      }
+      },
+      "intro": "Architecture and interiors, coordinated from the first site visit through construction and handover across Delhi NCR.",
+      "ctaTitle": "Ready to walk your site?"
     },
     {
       "_id": "page-studio-profile",
@@ -425,7 +938,9 @@
       "seo": {
         "title": "Architecture & Design Studio in Noida | Braham & Sons",
         "description": "Led by Dhirendra Kumar Thakur in Greater Noida, Braham & Sons has delivered 120+ projects across Delhi NCR. Meet our studio or get a free project quote."
-      }
+      },
+      "intro": "We specialize in large-scale commercial developments and high-end luxury interior projects. Our approach combines structural integrity with aesthetic finesse.",
+      "ctaTitle": "Ready to walk your site?"
     },
     {
       "_id": "page-journal",
@@ -434,7 +949,9 @@
       "seo": {
         "title": "Architecture & Interior Cost Guides | Braham & Sons",
         "description": "Practical notes on commercial fit-out costs, authority approvals, material choices and project stories across Delhi NCR. Read or start an enquiry now."
-      }
+      },
+      "intro": "Project stories, materials and the decisions behind our spaces.",
+      "ctaTitle": "Have a site and a deadline?"
     },
     {
       "_id": "page-contact",
@@ -443,7 +960,8 @@
       "seo": {
         "title": "Book a Site Visit or Free Quote NCR | Braham & Sons",
         "description": "Share your site details for offices, cafés, retail or homes in Greater Noida and Delhi NCR. Call +91 89203 72862 or send an enquiry for a 1-day callback."
-      }
+      },
+      "intro": "Share your site details or book a consultation across Delhi NCR. We call back within one working day."
     },
     {
       "_id": "page-privacy",
@@ -451,7 +969,196 @@
       "seo": {
         "title": "Privacy",
         "description": "How Braham & Sons handles enquiry and newsletter information."
-      }
+      },
+      "heading": "Privacy notice",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "p1",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p1a",
+              "text": "This notice explains how Braham & Sons uses information submitted through this website, in line with the Digital Personal Data Protection Act, 2023.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "h1",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "h1a",
+              "text": "Enquiries",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "p2",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p2a",
+              "text": "We use your name, phone number, email address, project details and message only to respond to your enquiry and discuss the project. Enquiry information is sent to our business inbox by our email service and is not stored in this website or in our project content system. We retain it only as long as needed to respond and manage the resulting business relationship, subject to applicable legal requirements.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "h2",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "h2a",
+              "text": "Newsletter",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "p3",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "lp3",
+              "href": "mailto:info@brahamandsons.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p3a",
+              "text": "If you request project and design updates, we send a confirmation email first. We add your email to our newsletter provider only after you confirm. You can unsubscribe using the link in any newsletter or email us at ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "p3b",
+              "text": "info@brahamandsons.com",
+              "marks": [
+                "lp3"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "p3c",
+              "text": ". We keep the address while you remain subscribed and remove it after you withdraw consent, except where we must retain a minimal suppression record to honour that choice.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "h3",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "h3a",
+              "text": "Your choices",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "p4",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "lp4",
+              "href": "mailto:info@brahamandsons.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p4a",
+              "text": "You may withdraw newsletter consent at any time and may ask us about or request correction or erasure of information you supplied by emailing ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "p4b",
+              "text": "info@brahamandsons.com",
+              "marks": [
+                "lp4"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "p4c",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "h4",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "h4a",
+              "text": "Contact",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "p5",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "lp5",
+              "href": "mailto:info@brahamandsons.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p5a",
+              "text": "For privacy questions, write to ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "p5b",
+              "text": "info@brahamandsons.com",
+              "marks": [
+                "lp5"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "p5c",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }

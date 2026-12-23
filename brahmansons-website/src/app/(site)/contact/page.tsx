@@ -11,8 +11,10 @@ import { getPageSettings } from "@/lib/sanity/fetch";
 import { routeMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({ path: "/contact", page: await getPageSettings("contact"), fallback: { title: "Contact", description: "Tell Braham & Sons about your architecture or interiors project in Delhi NCR." } });
+  return routeMetadata({ path: "/contact", page: await getPageSettings("contact"), fallback: {} });
 }
+
+const countryName = (code: string) => new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code;
 
 type SearchParams = Promise<{ type?: string; project?: string; from?: string }>;
 
@@ -23,16 +25,16 @@ export default function ContactPage({ searchParams }: { searchParams: SearchPara
 const allowedTypes = ["home", "office", "coworking", "hospitality", "retail", "site-visit", "other"];
 const typeNames: Record<string, string> = { home: "home", office: "office", coworking: "coworking", hospitality: "café or restaurant", retail: "retail", "site-visit": "site visit", other: "space" };
 async function ContactContent({ searchParams }: { searchParams: SearchParams }) {
-  const [params, settings, slugs] = await Promise.all([searchParams, getSiteSettings(), getAllProjectSlugs()]);
+  const [params, settings, slugs, page] = await Promise.all([searchParams, getSiteSettings(), getAllProjectSlugs(), getPageSettings("contact")]);
   const type = params.type && allowedTypes.includes(params.type) ? params.type : undefined;
   const projectSlug = params.project && slugs.some(({ slug }) => slug === params.project) ? params.project : undefined;
   const project = projectSlug ? await getProjectBySlug(projectSlug) : null;
   const sourcePath = params.from?.startsWith("/") && !params.from.startsWith("//") ? params.from.slice(0, 500) : "";
-  const heading = project ? `Enquire about a space like ${project.title}` : type ? `Planning a new ${typeNames[type]}?` : "Tell us about your space";
+  const heading = project ? `Enquire about a space like ${project.title}` : type ? `Planning a new ${typeNames[type]}?` : page?.heading ?? settings.sectionTitles.enquiry;
   const links = contactLinks(settings);
   return (
     <main id="main">
-      <PageHeader title={heading} intro="Share your site details or book a consultation across Delhi NCR. We call back within one working day." />
+      <PageHeader title={heading} intro={page?.intro} />
       <Section tone="light" labelledBy="enquiry-title" contentClassName="grid gap-12 pb-16 md:grid-cols-12 md:gap-16 md:pb-24">
         <section id="enquiry" aria-labelledby="enquiry-title" className="scroll-mt-24 md:col-span-7">
           <div className="mb-6 flex items-center gap-4"><SiteVisitPlan className="h-20 w-20 shrink-0 text-teak md:h-[120px] md:w-[120px]"/><h2 id="enquiry-title" className="text-2xl">Start an enquiry</h2></div>
@@ -45,9 +47,9 @@ async function ContactContent({ searchParams }: { searchParams: SearchParams }) 
             <li><a href={links.phone} className="flex items-start gap-3 underline-offset-4 hover:underline"><Phone aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">Call</span><span>{settings.phone}</span></span></a></li>
             <li><a href={links.email} className="flex items-start gap-3 underline-offset-4 hover:underline"><Mail aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">Email</span><span className="break-all">{settings.email}</span></span></a></li>
             <li><a href={links.whatsapp} target="_blank" rel="noreferrer" className="flex items-start gap-3 underline-offset-4 hover:underline"><ArrowUpRight aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">WhatsApp</span><span>Message our team</span></span></a></li>
-            <li><a href={links.directions} target="_blank" rel="noreferrer" className="flex items-start gap-3 underline-offset-4 hover:underline"><MapPin aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">Location</span><span>Greater Noida, India</span><span className="mt-1 block text-sm text-teak">Open in Google Maps</span></span></a></li>
+            <li><a href={links.directions} target="_blank" rel="noreferrer" className="flex items-start gap-3 underline-offset-4 hover:underline"><MapPin aria-hidden size={18} className="mt-1 shrink-0 text-teak" /><span><span className="block text-sm text-shadow">Location</span><span>{settings.address.city}, {countryName(settings.address.country)}</span><span className="mt-1 block text-sm text-teak">Open in Google Maps</span></span></a></li>
           </ul>
-          <p className="mt-6 text-sm text-shadow">Serving Greater Noida and projects across Delhi NCR.</p>
+          <p className="mt-6 text-sm text-shadow">Serving {settings.address.city} and projects across {settings.serviceRegion}.</p>
         </section>
       </Section>
     </main>

@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { Values } from "./values";
+import { seedContent } from "@/lib/sanity/seed";
 
 describe("Values", () => {
-  it("renders the three studio values and their specified copy", () => {
-    render(<Values />);
+  it("renders the studio values from settings", () => {
+    render(<Values title={seedContent.siteSettings.sectionTitles.values} values={seedContent.siteSettings.values} />);
     expect(screen.getByRole("heading", { level: 2, name: "What we stand for" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(3);
     expect(screen.getByRole("heading", { level: 3, name: "Innovation" })).toBeInTheDocument();

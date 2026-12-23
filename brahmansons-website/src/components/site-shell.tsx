@@ -13,11 +13,11 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-obsidian focus:px-4 focus:py-2 focus:text-makrana">
         Skip to main content
       </a>
-      <SiteHeader phone={settings.phone} />
+      <SiteHeader settings={settings} />
       <JsonLd data={businessJsonLd(settings)} />
       <div className="pb-16 md:pb-0">{children}<SiteFooter settings={settings} services={services} /></div>
-      <WhatsAppButton number={settings.whatsapp} />
-      <MobileCtaBar phone={settings.phone} />
+      <WhatsAppButton settings={settings} />
+      <MobileCtaBar settings={settings} />
     </>
   );
 }

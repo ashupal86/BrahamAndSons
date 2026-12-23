@@ -34,7 +34,7 @@ export function HeroReelMotion({ slides }: { slides: number }) {
         wordElapsed += delta;
       }
       lastTick = now;
-      const slideNodes = Array.from(rootElement.querySelectorAll<HTMLElement>("[data-hero-slide]"));
+      const slideNodes = Array.from(hero.querySelectorAll<HTMLElement>("[data-hero-slide]"));
       const wordNodes = Array.from(hero.querySelectorAll<HTMLElement>("[data-hero-word]"));
       if (visibleElapsed >= 5000 && slideNodes.length > 1) {
         const next = (slideIndex + 1) % slideNodes.length;
@@ -83,8 +83,8 @@ export function HeroReelMotion({ slides }: { slides: number }) {
         void import("gsap").then(async ({ gsap }) => {
           if (currentGeneration !== generation) return;
           gsapModule = gsap;
-          const slidesNodes = Array.from(rootElement.querySelectorAll<HTMLElement>("[data-hero-slide]"));
-          const images = slidesNodes.map((slide) => slide.querySelector("img"));
+          const slidesNodes = Array.from(hero.querySelectorAll<HTMLElement>("[data-hero-slide]"));
+          const images = slidesNodes.map((slide) => slide.querySelector("img")).filter((image) => image !== null);
           let ScrollTrigger: typeof import("gsap/ScrollTrigger")["ScrollTrigger"] | undefined;
           if (window.matchMedia?.("(min-width: 1024px)")?.matches ?? false) {
             ScrollTrigger = (await import("gsap/ScrollTrigger")).ScrollTrigger;
@@ -93,7 +93,7 @@ export function HeroReelMotion({ slides }: { slides: number }) {
           if (currentGeneration !== generation) return;
           context = gsap.context(() => {
             gsap.fromTo(".logo-skyline path", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1, stagger: 0.06, ease: "power2.inOut" });
-            gsap.fromTo(images[0], { scale: 1 }, { scale: 1.025, duration: 6, repeat: -1, yoyo: true, ease: "none" });
+            if (images[0]) gsap.fromTo(images[0], { scale: 1 }, { scale: 1.025, duration: 6, repeat: -1, yoyo: true, ease: "none" });
             if (ScrollTrigger) {
               gsap.to(".hero-reel-frames", { yPercent: 10, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
               gsap.to(".hero-copy-panel", { yPercent: -6, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });

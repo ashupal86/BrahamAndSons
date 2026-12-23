@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const og = settings.defaultSeo?.ogImage;
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: title, template: settings.titleTemplate || "%s | Braham & Sons" },
+    title: { default: title, template: settings.titleTemplate || "%s" },
     description,
     ...(settings.googleSiteVerification || process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: settings.googleSiteVerification ?? process.env.GOOGLE_SITE_VERIFICATION } } : {}),
     openGraph: {
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN" className={`${gambetta.variable} ${switzer.variable}`} suppressHydrationWarning>
       <head>
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <Splash />
+        <Splash tagline={(await getSiteSettings()).heroHeadline.join(" ")} />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

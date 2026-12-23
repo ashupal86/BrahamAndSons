@@ -6,9 +6,14 @@ export function contactLinks(settings: SiteSettings) {
     address,
     phone: `tel:${settings.phone.replace(/[^+\d]/g, "")}`,
     email: `mailto:${settings.email}`,
-    whatsapp: `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`,
+    whatsapp: whatsappHref(settings),
     directions: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
   };
+}
+
+/** WhatsApp chat link prefilled with the site's opening message. */
+export function whatsappHref(settings: Pick<SiteSettings, "whatsapp" | "whatsappMessage">) {
+  return `https://wa.me/${settings.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(settings.whatsappMessage)}`;
 }
 
 export function contactHref({ type, project, from }: { type?: string; project?: string; from?: string } = {}) {

@@ -16,7 +16,7 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
     <footer className="tone-dark border-t border-[color-mix(in_srgb,var(--color-makrana)_10%,transparent)]">
       <div className="container-page grid gap-10 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-4">
-          <Link href="/" aria-label="Braham & Sons"><FullLogo className="h-auto w-52" /></Link>
+          <Link href="/" aria-label={settings.name}><FullLogo className="h-auto w-52" /></Link>
           <div className="mt-6 max-w-md [&_label]:text-stone">
             <NewsletterForm tone="dark" />
           </div>

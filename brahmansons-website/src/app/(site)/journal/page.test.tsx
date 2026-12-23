@@ -1,3 +1,4 @@
+import { seedContent } from "@/lib/sanity/seed";
 import { render, screen, within } from "@testing-library/react";
 import JournalPage from "./page";
 import { getFeaturedProjects, getPageSettings, getPosts, getSiteSettings } from "@/lib/sanity/fetch";
@@ -22,9 +23,10 @@ const project = (slug: string): Project => ({
 describe("JournalPage empty state", () => {
   beforeEach(() => {
     jest.mocked(getPosts).mockResolvedValue([]);
-    jest.mocked(getPageSettings).mockResolvedValue(undefined);
+    jest.mocked(getPageSettings).mockResolvedValue(seedContent.pages.find((page) => page.route === "journal"));
     jest.mocked(getFeaturedProjects).mockResolvedValue([project("first"), project("second"), project("third"), project("fourth")]);
     jest.mocked(getSiteSettings).mockResolvedValue({
+      ...seedContent.siteSettings,
       name: "Braham & Sons",
       phone: "+91 89203 72862",
       whatsapp: "+91 89203 72862",

@@ -1,6 +1,9 @@
 import { defineField, defineType } from "sanity";
 
-export const siteSettings = defineType({ name: "siteSettings", title: "Site settings", type: "document", fields: [
+const beats = (name: string, title: string, description: string) => defineField({ name, title, description, type: "array", validation: (r) => r.required(), of: [{ type: "object", fields: [defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }), defineField({ name: "text", title: "Text", type: "text", rows: 2, validation: (r) => r.required() })] }] });
+const sectionTitles = ["work", "services", "process", "studioProcess", "values", "testimonials", "clients", "enquiry", "areas", "projectCta"];
+const sectionLabels: Record<string, string> = { work: "Home: work", services: "Home: services", process: "How a project runs", studioProcess: "Studio page: process", values: "Values", testimonials: "Testimonials", clients: "Client logos", enquiry: "Enquiry form", areas: "Studio page: areas served", projectCta: "Project page: closing call to action" };
+export const siteSettings = defineType({ name: "siteSettings", title: "Site settings", type: "document", groups: [{ name: "copy", title: "Website copy" }], fields: [
   defineField({ name: "name", title: "Business name", type: "string", validation: r => r.required() }),
   defineField({ name: "tagline", title: "Tagline", type: "string" }),
   defineField({ name: "intro", title: "About the studio (short)", type: "text", rows: 3 }),
@@ -18,4 +21,16 @@ export const siteSettings = defineType({ name: "siteSettings", title: "Site sett
   defineField({ name: "titleTemplate", title: "Page title template", description: "Use %s where the page title appears", type: "string", validation: r => r.required() }),
   defineField({ name: "googleSiteVerification", title: "Google Search Console verification", type: "string" }),
   defineField({ name: "defaultSeo", title: "Default search appearance", type: "seo", validation: r => r.required() }),
+  defineField({ name: "heroHeadline", title: "Hero headline", description: "One line per entry. Also used for the splash and story heading.", type: "array", of: [{ type: "string" }], group: "copy", validation: (r) => r.required().min(1) }),
+  defineField({ name: "heroLead", title: "Hero lead-in", description: "Text before the rotating words, e.g. \"Interiors for\"", type: "string", group: "copy", validation: (r) => r.required() }),
+  defineField({ name: "heroWords", title: "Hero rotating words", type: "array", of: [{ type: "string" }], group: "copy", validation: (r) => r.required().min(1) }),
+  defineField({ name: "heroProject", title: "Hero project", description: "Web address (slug) of the project that opens the hero.", type: "string", group: "copy" }),
+  defineField({ name: "ctaLabel", title: "Main button label", type: "string", group: "copy", validation: (r) => r.required() }),
+  defineField({ name: "ctaLabelShort", title: "Main button label (mobile header)", type: "string", group: "copy", validation: (r) => r.required() }),
+  defineField({ name: "whatsappMessage", title: "WhatsApp opening message", type: "string", group: "copy", validation: (r) => r.required() }),
+  defineField({ name: "serviceRegion", title: "Service region", description: "Used in \"site visits across …\"", type: "string", group: "copy", validation: (r) => r.required() }),
+  { ...beats("story", "Home scroll story", "Three beats shown beside featured projects."), group: "copy" },
+  { ...beats("process", "Project process steps", "Shown on the home, services and studio pages."), group: "copy" },
+  { ...beats("values", "Values", "Shown on the home and studio pages."), group: "copy" },
+  defineField({ name: "sectionTitles", title: "Section headings", type: "object", group: "copy", validation: (r) => r.required(), fields: sectionTitles.map((name) => defineField({ name, title: sectionLabels[name], type: "string", validation: (r) => r.required() })) }),
 ], preview: { prepare: () => ({ title: "Site settings" }) } });

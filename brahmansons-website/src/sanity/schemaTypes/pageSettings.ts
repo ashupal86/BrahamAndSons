@@ -10,5 +10,7 @@ export const pageSettings = defineType({ name: "pageSettings", title: "Page sett
   }) }),
   defineField({ name: "heading", title: "Page heading", type: "string" }),
   defineField({ name: "intro", title: "Introduction", type: "text", rows: 3 }),
+  defineField({ name: "ctaTitle", title: "Closing call-to-action heading", type: "string" }),
+  defineField({ name: "body", title: "Page text", description: "Long-form text, such as the privacy notice.", type: "array", of: [{ type: "block" }] }),
   defineField({ name: "seo", title: "Search appearance", type: "seo" }),
 ], preview: { select: { route: "route", title: "seo.title" }, prepare: ({ route, title }) => ({ title: route ? label(route) : "Page settings", subtitle: title }) } });

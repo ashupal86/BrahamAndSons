@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ typology:
   const label = typologyLinks.find((item) => item.slug === typology)?.title;
   if (!label) return {};
   const route = `work-${typology}` as "work-office" | "work-home" | "work-hospitality" | "work-retail" | "work-commercial-building";
-  return routeMetadata({ path: `/work/${typology}`, page: await getPageSettings(route), fallback: { title: label, description: `${label} designed and built by Braham & Sons in Delhi NCR.` } });
+  return routeMetadata({ path: `/work/${typology}`, page: await getPageSettings(route), fallback: { title: label } });
 }
 
 export default async function TypologyPage({ params }: { params: Promise<{ typology: string }> }) {
@@ -28,11 +28,11 @@ export default async function TypologyPage({ params }: { params: Promise<{ typol
   const [settings, page] = await Promise.all([getSiteSettings(), getPageSettings(route)]);
   return (
     <main id="main">
-      <PageHeader title={page?.heading || item.title} intro={page?.intro || `${item.title} designed and built across Delhi NCR.`} />
+      <PageHeader title={page?.heading ?? item.title} intro={page?.intro} />
       <div className="container-page">
         <Section tone="light"><ProjectList typology={item.value as Typology} /></Section>
       </div>
-      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} context={{ type: item.value }} /></div>
+      <div className="tone-light"><CtaBand title={page?.ctaTitle ?? ""} settings={settings} context={{ type: item.value }} /></div>
     </main>
   );
 }

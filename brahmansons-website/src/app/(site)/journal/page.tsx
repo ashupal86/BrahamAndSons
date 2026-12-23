@@ -13,7 +13,7 @@ const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "long" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const [metadata, posts] = await Promise.all([
-    routeMetadata({ path: "/journal", page: await getPageSettings("journal"), fallback: { title: "Journal", description: "Project stories and design notes from Braham & Sons." } }),
+    routeMetadata({ path: "/journal", page: await getPageSettings("journal"), fallback: {} }),
     getPosts(),
   ]);
   const robots = journalRobots(posts.length);
@@ -25,7 +25,7 @@ export default async function JournalPage() {
   if (posts.length) {
     return (
       <main id="main">
-        <PageHeader title={page?.heading || "Journal"} intro={page?.intro || "Project stories, materials and the decisions behind our spaces."} />
+        <PageHeader title={page?.heading ?? ""} intro={page?.intro} />
         <div className="container-page">
           <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
             {posts.map((post) => (
@@ -56,7 +56,7 @@ export default async function JournalPage() {
   const [projects, settings] = await Promise.all([getFeaturedProjects(), getSiteSettings()]);
   return (
     <main id="main">
-      <PageHeader title={page?.heading || "Journal"} intro={page?.intro || "Project stories, materials and the decisions behind our spaces."} />
+      <PageHeader title={page?.heading ?? ""} intro={page?.intro} />
       <section aria-labelledby="stories-coming-title" className="tone-light container-page">
         <DraftingTable className="mb-8 h-40 w-40 text-teak"/>
         <h2 id="stories-coming-title" className="text-3xl md:text-4xl">Stories are on the way</h2>
@@ -66,7 +66,7 @@ export default async function JournalPage() {
         </div>
         <Link href="/work" className="mt-8 inline-block text-teak underline underline-offset-4">See all projects</Link>
       </section>
-      <div className="tone-light"><CtaBand title="Have a site and a deadline?" settings={settings} context={{ from: "/journal" }} /></div>
+      <div className="tone-light"><CtaBand title={page?.ctaTitle ?? ""} settings={settings} context={{ from: "/journal" }} /></div>
     </main>
   );
 }

@@ -7,16 +7,16 @@ import { getPageSettings, getSiteSettings } from "@/lib/sanity/fetch";
 import { CtaBand } from "@/components/site/cta-band";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({ path: "/work", page: await getPageSettings("work"), fallback: { title: "Selected work across Delhi NCR", description: "Homes, offices, cafés and restaurants designed and built by Braham & Sons across Delhi NCR." } });
+  return routeMetadata({ path: "/work", page: await getPageSettings("work"), fallback: {} });
 }
 
 export default async function WorkPage() {
   const [settings, page] = await Promise.all([getSiteSettings(), getPageSettings("work")]);
   return (
     <main id="main">
-      <PageHeader title={page?.heading || "Selected work across Delhi NCR"} intro={page?.intro || "Homes, offices, cafés and commercial spaces designed and built by our studio."} />
+      <PageHeader title={page?.heading ?? ""} intro={page?.intro} />
       <Section tone="light"><ProjectList /></Section>
-      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} context={{ from: "/work" }} /></div>
+      <div className="tone-light"><CtaBand title={page?.ctaTitle ?? ""} settings={settings} context={{ from: "/work" }} /></div>
     </main>
   );
 }

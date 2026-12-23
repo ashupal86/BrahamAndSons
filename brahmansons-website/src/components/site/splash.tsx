@@ -1,6 +1,6 @@
 import { SplashDismiss } from "./splash-dismiss";
 
-export function Splash() {
+export function Splash({ tagline }: { tagline: string }) {
   return (
     <div className="splash" aria-hidden="true">
       <div className="splash-lockup">
@@ -14,7 +14,7 @@ export function Splash() {
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative, shown once for 1.5 s; next/image adds no value */}
         <img className="splash-wordmark" src="/brand/logo-wordmark-light.webp" alt="" width={200} height={23} />
-        <p className="splash-tagline">We design. We build. We deliver.</p>
+        <p className="splash-tagline">{tagline}</p>
       </div>
       <button className="splash-skip" type="button" tabIndex={-1}>Skip</button>
       <SplashDismiss />

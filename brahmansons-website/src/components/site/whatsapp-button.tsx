@@ -1,5 +1,8 @@
-export function WhatsAppButton({ number }: { number: string }) {
-  const href = `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent("Hello, I'd like to discuss a project.")}`;
+import type { SiteSettings } from "@/lib/sanity/types";
+import { whatsappHref } from "@/lib/contact-links";
+
+export function WhatsAppButton({ settings }: { settings: SiteSettings }) {
+  const href = whatsappHref(settings);
   return (
     <a
       href={href}

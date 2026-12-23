@@ -8,19 +8,14 @@ import { ProcessSteps } from "./process-steps";
 import { EnquiryFormClient } from "@/components/enquiry-form-client";
 import { Section } from "./section";
 import { HOME_SECTION_TONES } from "@/lib/home-section-tones";
+import { seedContent } from "@/lib/sanity/seed";
 
 jest.mock("@/app/actions/enquiry", () => ({ submitEnquiry: jest.fn() }));
 
 jest.mock("@/components/content-image", () => ({ ContentImage: ({ image, preload, fetchPriority }: { image: { alt: string }; preload?: boolean; fetchPriority?: string }) => <div role="img" aria-label={image.alt} data-preload={preload ? "true" : undefined} data-fetch-priority={fetchPriority}/> }));
 jest.mock("./scroll-story-motion", () => ({ ScrollStoryMotion: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
 
-const settings = {
-  name: "Braham & Sons", phone: "+91 89203 72862", whatsapp: "+91 89203 72862", email: "studio@example.com",
-  address: { city: "Greater Noida", country: "India" }, stats: [
-    { value: 120, unit: "+", label: "Projects delivered" }, { value: 134000, unit: "sq ft", label: "Designed" },
-    { value: 15, unit: "", label: "Cities" }, { value: 98, unit: "%", label: "Satisfaction" },
-  ],
-} as SiteSettings;
+const settings: SiteSettings = { ...seedContent.siteSettings, phone: "+91 89203 72862" };
 const project = (id: string): Project => ({ _id: id, title: id, slug: id, typology: "office", city: "Noida", summary: "Summary", cover: { url: `/${id}.webp`, width: 800, height: 600, alt: `${id} photo` } });
 
 describe("home sections", () => {
@@ -33,12 +28,12 @@ describe("home sections", () => {
 
   it("renders the hero headline and both actions", () => {
     const heroProject = project("hero");
-    render(<Hero settings={settings} slides={[{ image: heroProject.cover!, slug: heroProject.slug, title: heroProject.title, typology: heroProject.typology }]} names={["offices", "coworking spaces", "cafés & restaurants", "homes"]}/>);
+    render(<Hero settings={settings} slides={[{ image: heroProject.cover!, slug: heroProject.slug, title: heroProject.title, typology: heroProject.typology }]}/>);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("We design. We build. We deliver.");
-    expect(screen.getByText("Interiors for offices, coworking spaces, cafés & restaurants and homes.")).toBeInTheDocument();
+    expect(screen.getByText("Interiors for offices, coworking spaces, homes and cafés & restaurants.")).toBeInTheDocument();
     expect(document.querySelector(".logo-skyline")).toHaveAttribute("fill", "none");
     expect(document.querySelectorAll(".logo-skyline path")).toHaveLength(12);
-    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
+    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact?from=%2F#enquiry");
     expect(screen.getByRole("link", { name: /or call \+91/ })).toHaveAttribute("href", "tel:+918920372862");
     expect(screen.getByRole("region", { name: "We design. We build. We deliver." }).querySelectorAll("button")).toHaveLength(0);
     expect(screen.getByRole("img", { name: "hero photo" })).toBeInTheDocument();
@@ -53,7 +48,7 @@ describe("home sections", () => {
   });
 
   it("exposes each client once to assistive technology", () => {
-    render(<ClientMarquee clients={[{ name: "DLF" }, { name: "Tata" }]} />);
+    render(<ClientMarquee title={settings.sectionTitles.clients} clients={[{ name: "DLF" }, { name: "Tata" }]} />);
     for (const name of ["DLF", "Tata"]) {
       const labels = screen.getAllByText(name);
       expect(labels).toHaveLength(2);
@@ -62,15 +57,15 @@ describe("home sections", () => {
   });
 
   it("renders each story frame, project caption, counter, and navigable step", () => {
-    render(<ScrollStory projects={[project("design"), project("build"), project("deliver")]}/>);
+    render(<ScrollStory heading={settings.heroHeadline.join(" ")} beats={settings.story} projects={[project("design"), project("build"), project("deliver")]}/>);
     expect(document.querySelectorAll("[data-story-frame]")).toHaveLength(3);
     expect(screen.getByText("01 / 03")).toBeInTheDocument();
     expect(screen.getByText("02 / 03")).toBeInTheDocument();
     expect(screen.getByText("03 / 03")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["Design.", "Build.", "Deliver."]);
-    expect(screen.getByRole("link", { name: /^design office \/ Noida$/i })).toHaveAttribute("href", "/work/project/design");
-    expect(screen.getByRole("link", { name: /^build office \/ Noida$/i })).toHaveAttribute("href", "/work/project/build");
-    expect(screen.getByRole("link", { name: /^deliver office \/ Noida$/i })).toHaveAttribute("href", "/work/project/deliver");
+    expect(screen.getByRole("link", { name: /^design offices \/ Noida$/i })).toHaveAttribute("href", "/work/project/design");
+    expect(screen.getByRole("link", { name: /^build offices \/ Noida$/i })).toHaveAttribute("href", "/work/project/build");
+    expect(screen.getByRole("link", { name: /^deliver offices \/ Noida$/i })).toHaveAttribute("href", "/work/project/deliver");
     expect(screen.getByRole("navigation", { name: "Story steps" }).querySelectorAll("button")).toHaveLength(3);
     expect(screen.getByRole("button", { name: "Go to Design" })).toHaveAttribute("aria-current", "step");
     expect(screen.getByRole("button", { name: "Go to Build" })).toBeInTheDocument();
@@ -83,13 +78,13 @@ describe("home sections", () => {
   it("renders the CTA band with one primary action and a quiet phone link", () => {
     render(<CtaBand title="Have a site and a deadline?" settings={settings}/>);
     expect(screen.getByRole("heading", { name: "Have a site and a deadline?" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact?from=%2F#enquiry");
+    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
     expect(screen.getByRole("link", { name: settings.phone })).toHaveAttribute("href", "tel:+918920372862");
     expect(screen.getAllByRole("link")).toHaveLength(2);
   });
 
   it("renders all five process steps without client JavaScript", () => {
-    render(<ProcessSteps/>);
+    render(<ProcessSteps title={settings.sectionTitles.process} steps={settings.process}/>);
     expect(screen.getAllByRole("listitem")).toHaveLength(5);
     expect(screen.getByText("5. Handover")).toBeInTheDocument();
   });

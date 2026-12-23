@@ -6,7 +6,7 @@ import type { PageSettings, Picture, Seo } from "@/lib/sanity/types";
 export async function routeMetadata({ path, fallback, seo, page, image, type = "website", noIndex = false }: { path: string; fallback: { title?: string; description?: string }; seo?: Seo; page?: PageSettings; image?: Picture; type?: "website" | "article"; noIndex?: boolean }): Promise<Metadata> {
   const settings = await getSiteSettings();
   const fullTitle = seo?.title ?? page?.seo?.title ?? fallback.title ?? settings.defaultSeo?.title ?? settings.name;
-  const template = settings.titleTemplate || "%s | Braham & Sons";
+  const template = settings.titleTemplate || "%s";
   const templateToken = template.indexOf("%s");
   const suffix = templateToken < 0 ? "" : template.slice(templateToken + 2).trimStart();
   const title = suffix && fullTitle.endsWith(suffix) ? fullTitle.slice(0, -suffix.length).trimEnd() : fullTitle;

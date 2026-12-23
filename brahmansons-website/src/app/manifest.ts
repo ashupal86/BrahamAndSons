@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
+import { getSiteSettings } from "@/lib/sanity/fetch";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const settings = await getSiteSettings();
   return {
-    name: "Braham & Sons",
-    short_name: "Braham & Sons",
-    description:
-      "Commercial architecture and luxury interiors in Delhi NCR — designed and built by one team.",
+    name: settings.name,
+    short_name: settings.name,
+    description: settings.defaultSeo?.description ?? settings.tagline,
     start_url: "/",
     display: "standalone",
     background_color: "#F5F5F0",

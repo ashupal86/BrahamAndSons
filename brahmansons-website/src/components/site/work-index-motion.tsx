@@ -37,8 +37,7 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
         rootRef.current?.querySelectorAll<HTMLElement>("[data-work-frame]").forEach((frame) => {
           const image = frame.querySelector("img");
           if (!image) return;
-          gsap.fromTo(image, { scale: 1.12, yPercent: -6 }, { scale: 1, yPercent: 6, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } });
-          if (frame.dataset.imageIndex === "0") gsap.fromTo(frame, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0)", ease: "none", scrollTrigger: { trigger: frame, start: "top 80%", end: "top 40%", scrub: true } });
+          gsap.fromTo(image, { scale: 1.15, yPercent: -5 }, { scale: 1.15, yPercent: 5, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } });
         });
       });
     });

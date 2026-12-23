@@ -12,17 +12,16 @@ import { getSiteSettings, getTestimonials, getPageSettings } from "@/lib/sanity/
 import { routeMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return routeMetadata({ path: "/studio-profile", page: await getPageSettings("studio-profile"), fallback: { title: "Studio", description: "Braham & Sons is an architecture and interior design studio in Greater Noida, led by founder Dhirendra Kumar Thakur." } });
+  return routeMetadata({ path: "/studio-profile", page: await getPageSettings("studio-profile"), fallback: {} });
 }
 
 export default async function StudioProfilePage() {
   const [settings, testimonials, page] = await Promise.all([getSiteSettings(), getTestimonials(), getPageSettings("studio-profile")]);
-  const { founder } = settings;
+  const { founder, sectionTitles: titles } = settings;
   const base = settings.address.locality ?? settings.address.city;
-  const visitArea = settings.areasServed?.find((area) => /delhi ncr/i.test(area)) ?? settings.address.region ?? settings.address.city;
   return (
     <main id="main">
-      <PageHeader title={page?.heading || "The studio"} intro={page?.intro || settings.intro} />
+      <PageHeader title={page?.heading ?? ""} intro={page?.intro} />
       {founder && (
         <Section tone="light" labelledBy="founder-title" contentClassName="grid gap-10 md:grid-cols-12">
           {founder.photo && (
@@ -38,18 +37,18 @@ export default async function StudioProfilePage() {
         </Section>
       )}
       {settings.stats?.length ? <ProofStats stats={settings.stats} /> : null}
-      <Values tone="light" />
-      <ClientMarquee clients={settings.clients ?? []} tone="dark" />
-      <ProcessSteps title="How we work" tone="light" />
-      <Testimonials testimonials={testimonials} tone="dark" />
+      <Values title={titles.values} values={settings.values} tone="light" />
+      <ClientMarquee title={titles.clients} clients={settings.clients ?? []} tone="dark" />
+      <ProcessSteps title={titles.studioProcess} steps={settings.process} tone="light" />
+      <Testimonials title={titles.testimonials} testimonials={testimonials} tone="dark" />
       {settings.areasServed?.length ? (
         <Section tone="light" labelledBy="areas-title" className="mt-16">
-          <h2 id="areas-title" className="text-3xl">Where we work</h2>
+          <h2 id="areas-title" className="text-3xl">{titles.areas}</h2>
           <p className="mt-4 text-lg text-shadow">{settings.areasServed.join(", ")}.</p>
-          <p className="mt-2 text-shadow">Based in {base}; site visits across {visitArea}.</p>
+          <p className="mt-2 text-shadow">Based in {base}; site visits across {settings.serviceRegion}.</p>
         </Section>
       ) : null}
-      <div className="tone-light"><CtaBand title="Ready to walk your site?" settings={settings} context={{ from: "/studio-profile" }} /></div>
+      <div className="tone-light"><CtaBand title={page?.ctaTitle ?? ""} settings={settings} context={{ from: "/studio-profile" }} /></div>
     </main>
   );
 }
