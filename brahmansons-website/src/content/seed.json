@@ -1062,12 +1062,12 @@
     {
       "_id": "page-work-home",
       "route": "work-home",
-      "heading": "Homes and private residences",
+      "heading": "Residential spaces",
       "seo": {
-        "title": "Luxury Home & Villa Interiors Delhi NCR | Braham & Sons",
+        "title": "Residential Interiors & Villa Design NCR | Braham & Sons",
         "description": "Bespoke apartment, builder floor and villa interiors in Greater Noida, Gurgaon and Delhi. Crafted joinery and turnkey handover. Request a consultation."
       },
-      "intro": "Homes designed and built across Delhi NCR.",
+      "intro": "Apartments, villas and private residences designed and built across Delhi NCR.",
       "ctaTitle": "Planning a commercial or residential space?"
     },
     {
@@ -1084,13 +1084,13 @@
     {
       "_id": "page-work-retail",
       "route": "work-retail",
-      "heading": "Retail stores and showrooms",
+      "heading": "Institutional spaces",
       "seo": {
-        "title": "Retail & Showroom Interior Design NCR | Braham & Sons",
-        "description": "Retail store and showroom interior design across Noida, Greater Noida and Delhi NCR. Custom display joinery, lighting and fit-outs. Book a site visit.",
+        "title": "Institutional Interior Design NCR | Braham & Sons",
+        "description": "Hospital, clinic, school and institutional interiors across Noida, Greater Noida and Delhi NCR, planned for daily use and built by one team. Book a site visit.",
         "noIndex": true
       },
-      "intro": "Retail designed and built across Delhi NCR.",
+      "intro": "Hospitals, clinics, schools and other institutional spaces designed and built across Delhi NCR.",
       "ctaTitle": "Planning a commercial or residential space?"
     },
     {
