@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ContentImage } from "@/components/content-image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Hero } from "@/components/site/hero";
+import { ContentImage } from "@/components/content-image";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ClientMarquee } from "@/components/site/client-marquee";
 import { ScrollStory } from "@/components/site/scroll-story";
@@ -21,11 +21,11 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const [settings, projects, services, testimonials] = await Promise.all([getSiteSettings(), getProjectsByTypology(), getServices(), getTestimonials()]);
-  const { hero: heroProject, story: storyProjects, work } = getHomeProjectSections(projects);
+  const { heroReel, story: storyProjects, work } = getHomeProjectSections(projects);
   return (
     <>
       <main id="main">
-      <Hero settings={settings} image={heroProject?.cover} />
+      <Hero settings={settings} slides={heroReel.map((project) => ({ image: project.cover!, title: project.title, slug: project.slug, typology: project.typology }))} />
       <ClientMarquee clients={settings.clients ?? []} />
       <ScrollStory projects={storyProjects} />
 

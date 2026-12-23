@@ -31,4 +31,14 @@ describe("getHomeProjectSections", () => {
     const photos = [sections.hero, ...sections.story].map((project) => project?.cover?.url).filter(Boolean);
     expect(new Set(photos).size).toBe(photos.length);
   });
+
+  it("builds a reel with the hero first, ordered featured projects and distinct covers", () => {
+    const candidates = projects.map((project, index) => ({ ...project, featured: index === 2 || index === 6, ...(index === 6 ? { order: 1 } : {}) }));
+    candidates[2] = { ...candidates[2], cover: candidates[4].cover };
+    const reel = getHomeProjectSections(candidates).heroReel;
+    expect(reel[0]?.slug).toBe("coworking-office-interior");
+    expect(reel.map((project) => project.slug)).toContain("project-6");
+    expect(reel).toHaveLength(2);
+    expect(new Set(reel.map((project) => project.cover?.url)).size).toBe(reel.length);
+  });
 });

@@ -23,7 +23,8 @@ const project = (id: string): Project => ({ _id: id, title: id, slug: id, typolo
 
 describe("home sections", () => {
   it("renders the hero headline and both actions", () => {
-    render(<Hero settings={settings} image={project("hero").cover}/>);
+    const heroProject = project("hero");
+    render(<Hero settings={settings} slides={[{ image: heroProject.cover!, slug: heroProject.slug, title: heroProject.title, typology: heroProject.typology }]}/>);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Offices, cafés and homes, designed and built by one team.");
     expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
     expect(screen.getByRole("link", { name: /Call \+91/ })).toHaveAttribute("href", "tel:+918920372862");
