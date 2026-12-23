@@ -413,7 +413,7 @@
 .story-copy { max-width: 38rem; }
 .story-title { font-size: clamp(2rem, 4vw, 4rem); line-height: 1; }
 .story-body { margin-top: 1rem; color: var(--color-shadow); }
-.story-visual { position: relative; min-height: 18rem; aspect-ratio: 4 / 3; overflow: hidden; }
+.story-visual { position: relative; width: 100%; min-height: 18rem; aspect-ratio: 4 / 3; overflow: hidden; }
 .story-visual img { object-fit: cover; }
 .story-image-caption { position: absolute; right: 1rem; bottom: .75rem; color: var(--color-makrana); font-size: .7rem; text-shadow: 0 1px 8px var(--color-obsidian); }
 .story-motion-ready .story-copy, .story-motion-ready .story-visual { opacity: 0; transform: translateY(1.5rem); transition: opacity 600ms ease, transform 600ms ease; }

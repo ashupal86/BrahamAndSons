@@ -42,7 +42,7 @@ export default async function StudioProfilePage() {
       <ProcessSteps title={titles.studioProcess} steps={settings.process} tone="light" />
       <Testimonials title={titles.testimonials} testimonials={testimonials} tone="dark" />
       {settings.areasServed?.length ? (
-        <Section tone="light" labelledBy="areas-title" className="mt-16">
+        <Section tone={testimonials.length ? "light" : "dark"} labelledBy="areas-title" className="mt-16">
           <h2 id="areas-title" className="text-3xl">{titles.areas}</h2>
           <p className="mt-4 text-lg text-shadow">{settings.areasServed.join(", ")}.</p>
           <p className="mt-2 text-shadow">Based in {base}; site visits across {settings.serviceRegion}.</p>

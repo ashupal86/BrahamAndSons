@@ -21,7 +21,7 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
             <NewsletterForm tone="dark" />
           </div>
         </div>
-        <div className="md:col-span-2 md:col-start-7">
+        <div className="md:col-span-2 md:col-start-6">
           <h2 className="font-sans text-sm font-medium text-stone">Studio</h2>
           <ul className="mt-4 space-y-2">
             {navLinks.map((link) => (
@@ -41,14 +41,15 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
             ))}
           </ul>
         </div>
-        <div className="md:col-span-2">
+        <div className="md:col-span-3">
           <h2 className="font-sans text-sm font-medium text-stone">Contact</h2>
           <address className="mt-4 space-y-2 not-italic">
             <NorthArrow className="mb-3 text-teak-light"/>
             <p>{[address.street, address.locality, address.city].filter(Boolean).join(", ")}</p>
             <p><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:underline">{settings.phone}</a></p>
             {settings.phoneAlt && <p><a href={`tel:${settings.phoneAlt.replace(/\s/g, "")}`} className="hover:underline">{settings.phoneAlt}</a></p>}
-            <p><a href={`mailto:${settings.email}`} className="break-all hover:underline">{settings.email}</a></p>
+            <p><a href={`mailto:${settings.email}`} className="break-words hover:underline">{settings.email}</a></p>
+            {settings.socials?.map((social) => <p key={social.url}><a href={social.url} target="_blank" rel="noreferrer" className="hover:underline">{social.platform}</a></p>)}
           </address>
         </div>
       </div>
