@@ -5,6 +5,7 @@
     "tagline": "High-performance commercial spaces and luxury interiors",
     "intro": "We specialize in large-scale commercial developments and high-end luxury interior projects. Our approach combines structural integrity with aesthetic finesse.",
     "phone": "+91 89203 72862",
+    "phoneAlt": "+91 80769 58212",
     "whatsapp": "+918920372862",
     "email": "info@brahamandsons.com",
     "address": {
@@ -56,15 +57,6 @@
     },
     "clients": [
       {
-        "name": "DLF",
-        "logo": {
-          "url": "/media/clients/dlf.webp",
-          "width": 411,
-          "height": 144,
-          "alt": "DLF"
-        }
-      },
-      {
         "name": "Tata",
         "logo": {
           "url": "/media/clients/tata.webp",
@@ -74,13 +66,19 @@
         }
       },
       {
-        "name": "Bikanerwala",
-        "logo": {
-          "url": "/media/clients/bikanerwala.webp",
-          "width": 382,
-          "height": 132,
-          "alt": "Bikanerwala"
-        }
+        "name": "Regus"
+      },
+      {
+        "name": "CoWorkZen"
+      },
+      {
+        "name": "Numed Hospital"
+      },
+      {
+        "name": "Mores"
+      },
+      {
+        "name": "HQ"
       }
     ],
     "defaultSeo": {

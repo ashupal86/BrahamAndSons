@@ -44,6 +44,7 @@ const docs = [
     tagline: s.tagline,
     intro: s.intro,
     phone: s.phone,
+    phoneAlt: s.phoneAlt,
     whatsapp: s.whatsapp,
     email: s.email,
     titleTemplate: s.titleTemplate,

@@ -47,6 +47,7 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
             <NorthArrow className="mb-3 text-teak-light"/>
             <p>{[address.street, address.locality, address.city].filter(Boolean).join(", ")}</p>
             <p><a href={`tel:${settings.phone.replace(/\s/g, "")}`} className="hover:underline">{settings.phone}</a></p>
+            {settings.phoneAlt && <p><a href={`tel:${settings.phoneAlt.replace(/\s/g, "")}`} className="hover:underline">{settings.phoneAlt}</a></p>}
             <p><a href={`mailto:${settings.email}`} className="break-all hover:underline">{settings.email}</a></p>
           </address>
         </div>

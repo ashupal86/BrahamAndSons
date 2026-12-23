@@ -49,6 +49,7 @@ export type SiteSettings = {
   tagline?: string;
   intro?: string;
   phone: string;
+  phoneAlt?: string;
   whatsapp: string;
   email: string;
   address: { street?: string; locality?: string; city: string; region?: string; postalCode?: string; country: string };
