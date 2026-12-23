@@ -34,6 +34,8 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
         const gsap = gsapModule.default;
         const ScrollTrigger = scrollTriggerModule.ScrollTrigger;
         gsap.registerPlugin(ScrollTrigger);
+        // Mobile address bars resize the viewport while scrolling; do not re-measure the pin on that.
+        ScrollTrigger.config({ ignoreMobileResize: true });
         const context = gsap.context(() => {
           const carousel = rootRef.current?.querySelector<HTMLElement>(".work-index-carousel");
           const currentTrack = trackRef.current;
@@ -114,7 +116,7 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
         const isExpanded = expanded === index;
         const photo = <ContentImage image={project.cover!} fill sizes="(min-width:1024px) 65vw, 80vw" loading={index < 2 ? "eager" : "lazy"} />;
         return <article key={project._id} data-index={index} className={`work-index-card${isExpanded ? " is-expanded" : ""}`}>
-          <button type="button" className="work-index-photo" aria-expanded={isExpanded} aria-label={isExpanded ? `View ${project.title}` : `Expand ${project.title}`} onClick={() => { if (isExpanded) router.push(`/work/project/${project.slug}`); else { setExpanded(index); document.querySelector<HTMLElement>(`[data-index="${index}"]`)?.scrollIntoView?.({ behavior: "smooth", block: "nearest", inline: "center" }); } }}>{photo}</button>
+          <button type="button" className="work-index-photo" aria-expanded={isExpanded} aria-label={isExpanded ? `View ${project.title}` : `Expand ${project.title}`} onClick={() => { if (isExpanded) router.push(`/work/project/${project.slug}`); else { setExpanded(index); if (!rootRef.current?.classList.contains("is-enhanced")) document.querySelector<HTMLElement>(`[data-index="${index}"]`)?.scrollIntoView?.({ behavior: "smooth", block: "nearest", inline: "center" }); } }}>{photo}</button>
           <noscript><Link className="work-index-noscript-link" href={`/work/project/${project.slug}`}>{project.title}</Link></noscript>
           <div className="work-index-details" aria-hidden={!isExpanded}><h3>{project.title}</h3><p>{typologyLabels[project.typology]} <span aria-hidden="true">·</span> {project.city}</p>{project.scope && <p>{scopeLabels[project.scope]}</p>}<p>{images.length} {images.length === 1 ? "photo" : "photos"}</p><Link tabIndex={isExpanded ? 0 : -1} href={`/work/project/${project.slug}`}>View project <span aria-hidden="true">↗</span></Link></div>
         </article>;
