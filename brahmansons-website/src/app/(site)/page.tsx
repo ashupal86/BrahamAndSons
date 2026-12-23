@@ -1,5 +1,4 @@
-import { Suspense } from "react";
-import { EnquiryForm } from "@/components/enquiry-form";
+import { ContactBlock } from "@/components/site/contact-block";
 import { Hero } from "@/components/site/hero";
 import { Section } from "@/components/site/section";
 import { HOME_SECTION_TONES } from "@/lib/home-section-tones";
@@ -35,7 +34,7 @@ export default async function HomePage() {
 
       <Testimonials title={titles.testimonials} testimonials={testimonials} tone={HOME_SECTION_TONES[4]} />
 
-      <Section id="enquiry" tone={HOME_SECTION_TONES[5]} labelledBy="home-enquiry-title" contentClassName="max-w-2xl"><div><SectionHeading id="home-enquiry-title" title={titles.enquiry}/><div className="mt-6"><Suspense fallback={<div className="h-[520px]" aria-hidden />}><EnquiryForm sourcePath="/" /></Suspense></div></div></Section>
+      <section aria-labelledby="contact-title"><ContactBlock settings={settings} heading={titles.enquiry} intro="Share your site and what you are planning. We reply within one working day." form={{ sourcePath: "/" }} /></section>
       </main>
     </>
   );
