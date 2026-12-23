@@ -1,1 +1,17 @@
+# Local tooling output
 graphify-out/
+scripts-overnight/
+
+# Client raw material (brochures, phone photos, originals). Keep locally; web-ready copies go to
+# brahmansons-website/public/media via `npm run import:projects`, or into Sanity.
+client-assets/
+*.pdf
+
+# Generated review artefacts (regenerate when needed)
+docs/design/prototype/
+docs/audit/lighthouse/
+
+# Secrets
+.env
+.env.*
+!.env.example
