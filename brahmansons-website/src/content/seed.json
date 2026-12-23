@@ -219,7 +219,12 @@
         "alt": "Bedroom with a charcoal feature wall, timber wardrobes and a recessed ceiling with a fan"
       },
       "featured": true,
-      "order": 1
+      "order": 1,
+      "seo": {
+        "title": "3BHK Apartment Interior in Delhi",
+        "description": "A 3BHK apartment in Delhi with panelled bedroom walls, false ceilings and built-in wardrobes, designed and built by Braham & Sons. Ask for a quote.",
+        "focusKeyword": "3bhk interior design delhi"
+      }
     },
     {
       "_id": "project-luxury-living-room",
@@ -237,7 +242,12 @@
         "alt": "Villa bedroom with stone-textured headboard wall, dark drapes and timber wardrobes"
       },
       "featured": true,
-      "order": 2
+      "order": 2,
+      "seo": {
+        "title": "Luxury Bedroom & Living Interior, Gurgaon",
+        "description": "A luxury Gurgaon home interior with a feature wall, layered lighting and custom furniture, designed and built by Braham & Sons. Ask for a quote today.",
+        "focusKeyword": "luxury home interior gurgaon"
+      }
     },
     {
       "_id": "project-corporate-office-workspace",
@@ -256,7 +266,12 @@
       },
       "featured": true,
       "order": 3,
-      "areaSqft": 5000
+      "areaSqft": 5000,
+      "seo": {
+        "title": "5,000 sq ft Corporate Office in Noida",
+        "description": "A 5,000 sq ft corporate office in Noida with a lounge, timber slat walls and open workstations, designed and built by Braham & Sons. Ask for a quote.",
+        "focusKeyword": "corporate office interior design noida"
+      }
     },
     {
       "_id": "project-modern-office-interior",
@@ -274,7 +289,12 @@
         "alt": "Conference room with a white oval table, grey chairs, timber slat wall and a wall-mounted screen"
       },
       "featured": true,
-      "order": 4
+      "order": 4,
+      "seo": {
+        "title": "Modern Office Interior Design in Delhi",
+        "description": "A modern Delhi office with a boardroom, workstations and acoustic finishes, designed and built by Braham & Sons. Ask for a quote for a similar space.",
+        "focusKeyword": "modern office interior delhi"
+      }
     },
     {
       "_id": "project-cafe-interior-design",
@@ -292,7 +312,12 @@
         "alt": "Coffee shop with a timber counter, chalkboard menus, pendant lights and bar stools"
       },
       "featured": true,
-      "order": 5
+      "order": 5,
+      "seo": {
+        "title": "Café Interior Design in Delhi",
+        "description": "A Delhi café with chalkboard menu walls, pendant lights and a timber counter, designed and built by Braham & Sons. Ask for a quote for your café.",
+        "focusKeyword": "cafe interior design delhi"
+      }
     },
     {
       "_id": "project-restaurant-interior",
@@ -310,7 +335,12 @@
         "alt": "Rooftop restaurant under a glass roof with rattan pendant lights, hanging plants and timber tables"
       },
       "featured": true,
-      "order": 6
+      "order": 6,
+      "seo": {
+        "title": "Restaurant Interior Design in Gurgaon",
+        "description": "A Gurgaon restaurant with lantern-lit open-air seating, planned for service flow and lighting, designed and built by Braham & Sons. Ask for a quote.",
+        "focusKeyword": "restaurant interior design gurgaon"
+      }
     },
     {
       "_id": "project-coworking-office-interior",
@@ -402,7 +432,12 @@
           "alt": "Glass office corridor with blue slatted wall, potted plants and views into workspaces"
         }
       ],
-      "order": 7
+      "order": 7,
+      "seo": {
+        "title": "CoWorkZen Coworking Interior, Delhi NCR",
+        "description": "Coworking interiors for CoWorkZen: a blue slat reception, open workstations, training and meeting rooms, designed and built by Braham & Sons in Delhi NCR.",
+        "focusKeyword": "coworking space interior design"
+      }
     },
     {
       "_id": "project-bhutani-alphathum-workspace",
@@ -522,7 +557,12 @@
           ]
         }
       ],
-      "order": 8
+      "order": 8,
+      "seo": {
+        "title": "Office Interior at Bhutani Alphathum, Noida",
+        "description": "A commercial office at Bhutani Alphathum, Sector 90, Noida: reception lounge, meeting rooms, cabins and workstations, designed and built by Braham & Sons.",
+        "focusKeyword": "office interior bhutani alphathum noida"
+      }
     },
     {
       "_id": "project-classical-villa-facade",
@@ -579,7 +619,12 @@
           ]
         }
       ],
-      "order": 9
+      "order": 9,
+      "seo": {
+        "title": "Classical Villa Elevation Design, Delhi NCR",
+        "description": "A classical villa front with arches, columns, wrought-iron railings and a carved gate, designed by Braham & Sons for a home in Delhi NCR.",
+        "focusKeyword": "villa elevation design"
+      }
     },
     {
       "_id": "project-courtyard-living-room",
@@ -614,7 +659,12 @@
           ]
         }
       ],
-      "order": 10
+      "order": 10,
+      "seo": {
+        "title": "Courtyard Living Room Design, Delhi NCR",
+        "description": "A living room opening onto a courtyard, with a curved TV wall and timber finishes, designed by Braham & Sons for a home in Delhi NCR.",
+        "focusKeyword": "living room interior design"
+      }
     },
     {
       "_id": "project-modern-residence-facade",
@@ -657,7 +707,12 @@
           ]
         }
       ],
-      "order": 11
+      "order": 11,
+      "seo": {
+        "title": "Modern House Front Elevation, Delhi NCR",
+        "description": "A modern three-storey house front with timber fins, glass balconies and warm lighting, designed by Braham & Sons for a home in Delhi NCR.",
+        "focusKeyword": "modern house front elevation design"
+      }
     },
     {
       "_id": "project-terracotta-jali-residence",
@@ -742,7 +797,12 @@
           ]
         }
       ],
-      "order": 12
+      "order": 12,
+      "seo": {
+        "title": "Home Interior with Terracotta Jali, NCR",
+        "description": "A home with a terracotta jali living room, modular kitchen, puja niche, bedrooms and a terrace swing, designed by Braham & Sons in Delhi NCR.",
+        "focusKeyword": "home interior design delhi ncr"
+      }
     },
     {
       "_id": "project-timber-jali-office",
@@ -820,7 +880,12 @@
           ]
         }
       ],
-      "order": 13
+      "order": 13,
+      "seo": {
+        "title": "Office with Timber & Jali Design, Delhi NCR",
+        "description": "An office with a timber jali entrance, lounge, conference room, director's cabin and pantry, designed by Braham & Sons for a client in Delhi NCR.",
+        "focusKeyword": "modern office interior design delhi"
+      }
     },
     {
       "_id": "project-contemporary-home-interiors",
@@ -982,7 +1047,12 @@
           ]
         }
       ],
-      "order": 14
+      "order": 14,
+      "seo": {
+        "title": "Home Interior Design Ideas: 3D Concepts",
+        "description": "3D design concepts for homes: open living rooms, warm wood kitchens, bedrooms, mandirs and walk-in closets, by Braham & Sons for clients in Delhi NCR.",
+        "focusKeyword": "home interior design ideas"
+      }
     },
     {
       "_id": "project-chicago-pizza-cafe",
@@ -1046,7 +1116,12 @@
           ]
         }
       ],
-      "order": 15
+      "order": 15,
+      "seo": {
+        "title": "Chicago Pizza Café Interior, Delhi NCR",
+        "description": "Chicago Pizza café interiors: an illuminated storefront, a lantern and creeper canopy, a mural wall and a red arched counter, by Braham & Sons in Delhi NCR.",
+        "focusKeyword": "pizza cafe interior design"
+      }
     }
   ],
   "services": [
