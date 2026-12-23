@@ -36,7 +36,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const next = nextProject(projects, project._id);
   const location = [project.address, project.city, project.country].filter(Boolean).join(", ");
   const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`;
-  const quoteHref = `/contact?type=${encodeURIComponent(project.typology)}#enquiry`;
 
   return (
     <main id="main">
@@ -61,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </article>
 
       {next && <Section tone="light" labelledBy="next-project-title" className="mt-12 md:mt-16"><h2 id="next-project-title" className="mb-5 text-sm text-shadow">Next project</h2><Link href={`/work/project/${next.slug}`} className="grid overflow-hidden border border-obsidian/20 focus-visible:outline-offset-4 md:grid-cols-2"><div className="relative aspect-[4/3] bg-limewash md:aspect-[16/8]">{next.cover && <ContentImage image={next.cover} fill sizes="(max-width: 768px) 100vw, 50vw" />}</div><div className="flex flex-col justify-center p-6 md:p-10"><p className="text-sm text-teak">{typologyLabels[next.typology]}</p><h3 className="mt-3 text-3xl md:text-4xl">{next.title}</h3><p className="mt-5 text-sm text-teak underline underline-offset-4">View project</p></div></Link></Section>}
-      <div className="tone-light"><CtaBand title="Planning a space like this?" settings={settings} primaryHref={quoteHref} /></div>
+      <div className="tone-light"><CtaBand title="Planning a space like this?" settings={settings} context={{ type: project.typology, project: project.slug, from: `/work/project/${project.slug}` }} /></div>
     </main>
   );
 }

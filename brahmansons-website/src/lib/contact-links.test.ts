@@ -1,4 +1,4 @@
-import { contactLinks } from "./contact-links";
+import { contactHref, contactLinks } from "./contact-links";
 import type { SiteSettings } from "./sanity/types";
 
 const settings = {
@@ -14,4 +14,12 @@ it("builds protocol-safe direct contact links and an encoded directions URL", ()
   expect(links.email).toBe("mailto:hello@example.com");
   expect(links.whatsapp).toBe("https://wa.me/918920372862");
   expect(links.directions).toBe(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Block A, Greater Noida, India")}`);
+});
+
+describe("contactHref", () => {
+  it("adds only supplied context before the enquiry anchor", () => {
+    expect(contactHref({ type: "office", project: "oak-house", from: "/work/project/oak-house" })).toBe("/contact?type=office&project=oak-house&from=%2Fwork%2Fproject%2Foak-house#enquiry");
+    expect(contactHref({ from: "/" })).toBe("/contact?from=%2F#enquiry");
+    expect(contactHref()).toBe("/contact#enquiry");
+  });
 });

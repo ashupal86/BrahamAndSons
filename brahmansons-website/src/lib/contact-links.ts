@@ -10,3 +10,12 @@ export function contactLinks(settings: SiteSettings) {
     directions: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
   };
 }
+
+export function contactHref({ type, project, from }: { type?: string; project?: string; from?: string } = {}) {
+  const params = new URLSearchParams();
+  if (type) params.set("type", type === "commercial-building" ? "office" : type);
+  if (project) params.set("project", project);
+  if (from) params.set("from", from);
+  const query = params.toString();
+  return `/contact${query ? `?${query}` : ""}#enquiry`;
+}

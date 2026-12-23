@@ -16,7 +16,7 @@ export default async function WorkPage() {
     <main id="main">
       <PageHeader title={page?.heading || "Selected work across Delhi NCR"} intro={page?.intro || "Homes, offices, cafés and commercial spaces designed and built by our studio."} />
       <Section tone="light"><ProjectList /></Section>
-      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} /></div>
+      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} context={{ from: "/work" }} /></div>
     </main>
   );
 }

@@ -49,7 +49,7 @@ export default async function StudioProfilePage() {
           <p className="mt-2 text-shadow">Based in {base}; site visits across {visitArea}.</p>
         </Section>
       ) : null}
-      <div className="tone-light"><CtaBand title="Ready to walk your site?" settings={settings} /></div>
+      <div className="tone-light"><CtaBand title="Ready to walk your site?" settings={settings} context={{ from: "/studio-profile" }} /></div>
     </main>
   );
 }

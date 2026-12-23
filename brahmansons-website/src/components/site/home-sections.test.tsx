@@ -83,7 +83,7 @@ describe("home sections", () => {
   it("renders the CTA band with one primary action and a quiet phone link", () => {
     render(<CtaBand title="Have a site and a deadline?" settings={settings}/>);
     expect(screen.getByRole("heading", { name: "Have a site and a deadline?" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact#enquiry");
+    expect(screen.getByRole("link", { name: "Get a free quote" })).toHaveAttribute("href", "/contact?from=%2F#enquiry");
     expect(screen.getByRole("link", { name: settings.phone })).toHaveAttribute("href", "tel:+918920372862");
     expect(screen.getAllByRole("link")).toHaveLength(2);
   });
@@ -95,7 +95,8 @@ describe("home sections", () => {
   });
 
   it("preselects site visit enquiries from the query value", () => {
-    render(<EnquiryFormClient startedAt="started" whatsapp="918920372862" projectType="site-visit"/>);
-    expect(screen.getByRole("combobox", { name: "Project type" })).toHaveValue("site-visit");
+    render(<EnquiryFormClient startedAt="started" whatsapp="918920372862" phone="+91 89203 72862" projectType="site-visit"/>);
+    expect(screen.getByText("Step 1 of 3")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Site visit only/ })).toHaveAttribute("aria-pressed", "true");
   });
 });

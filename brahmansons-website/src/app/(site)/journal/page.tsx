@@ -66,7 +66,7 @@ export default async function JournalPage() {
         </div>
         <Link href="/work" className="mt-8 inline-block text-teak underline underline-offset-4">See all projects</Link>
       </section>
-      <div className="tone-light"><CtaBand title="Have a site and a deadline?" settings={settings} /></div>
+      <div className="tone-light"><CtaBand title="Have a site and a deadline?" settings={settings} context={{ from: "/journal" }} /></div>
     </main>
   );
 }

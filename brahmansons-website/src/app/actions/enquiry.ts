@@ -2,7 +2,6 @@
 import { headers } from "next/headers";
 import { Resend } from "resend";
 import { verifyStartedAt } from "@/lib/security/signed-time";
-import { startNewsletter } from "@/lib/newsletter/send-confirmation";
 import { getSiteSettings } from "@/lib/sanity/fetch";
 import { enquirySchema } from "@/lib/enquiry/schema";
 export type EnquiryState = { ok: boolean; message?: string; errors?: Record<string, string>; startedAt?: string };
@@ -22,9 +21,9 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
   if (recent.length >= 5) return { ok: false, message: await failureMessage() };
   recent.push(now); attempts.set(ip, recent);
   const parsed = enquirySchema.safeParse({
-    name: formData.get("name"), phone: formData.get("phone"), email: formData.get("email") || "",
-    projectType: formData.get("projectType"), city: formData.get("city"), budget: formData.get("budget"),
-    message: formData.get("message") || "", newsletterOptIn: formData.get("newsletterOptIn") === "on",
+    name: formData.get("name"), phone: formData.get("phone"),
+    projectType: formData.get("projectType"), city: formData.get("city") === "Other" ? formData.get("cityOther") : formData.get("city"),
+    sourcePath: formData.get("sourcePath") || "", projectSlug: formData.get("projectSlug") || "",
   });
   if (!parsed.success) {
     return { ok: false, errors: Object.fromEntries(parsed.error.issues.map(issue => [String(issue.path[0]), issue.message])) };
@@ -32,12 +31,9 @@ export async function submitEnquiry(_previous: EnquiryState, formData: FormData)
   if (!process.env.RESEND_API_KEY || !process.env.LEADS_TO_EMAIL || !process.env.EMAIL_FROM) return { ok: false, message: await failureMessage() };
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const { name, phone, email, ...details } = parsed.data;
-    const result = await resend.emails.send({ from: process.env.EMAIL_FROM, to: process.env.LEADS_TO_EMAIL, ...(email ? { replyTo: email } : {}), subject: `Website enquiry from ${name}`, text: [`Name: ${name}`, `Phone: ${phone}`, `Email: ${email || "Not provided"}`, ...Object.entries(details).map(([key, value]) => `${key}: ${value}`)].join("\n") });
+    const { name, phone, ...details } = parsed.data;
+    const result = await resend.emails.send({ from: process.env.EMAIL_FROM, to: process.env.LEADS_TO_EMAIL, subject: `Website enquiry from ${name}`, text: [`Name: ${name}`, `Phone: ${phone}`, `Type: ${details.projectType}`, `City: ${details.city}`, `From: ${details.sourcePath || "Unknown"}`, ...(details.projectSlug ? [`Project: ${details.projectSlug}`] : [])].join("\n") });
     if (result.error) return { ok: false, message: await failureMessage() };
-    if (parsed.data.newsletterOptIn && email) {
-      try { await startNewsletter(email); } catch { /* The enquiry is delivered independently of newsletter confirmation. */ }
-    }
     return { ok: true };
   } catch {
     return { ok: false, message: await failureMessage() };

@@ -32,7 +32,7 @@ export default async function TypologyPage({ params }: { params: Promise<{ typol
       <div className="container-page">
         <Section tone="light"><ProjectList typology={item.value as Typology} /></Section>
       </div>
-      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} /></div>
+      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} context={{ type: item.value }} /></div>
     </main>
   );
 }
