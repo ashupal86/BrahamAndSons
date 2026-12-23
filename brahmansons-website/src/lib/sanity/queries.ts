@@ -13,7 +13,7 @@ const body = `body[]{..., _type == "image" => ${picture}}`;
 const seo = `seo{..., ogImage${picture}}`;
 
 export const siteSettingsQuery = defineQuery(
-  `*[_type == "siteSettings" && _id == "siteSettings"][0]{..., founder{..., photo${picture}}, clients[]{..., logo${picture}}, defaultSeo{..., ogImage${picture}}}`,
+  `*[_type == "siteSettings" && _id == "siteSettings"][0]{..., founder{..., photo${picture}}, clients[]{..., logo${picture}}, "homeProjectSlugs": homeProjects[]->slug.current, defaultSeo{..., ogImage${picture}}}`,
 );
 export const pageSettingsQuery = defineQuery(`*[_type == "pageSettings" && route == $route][0]{..., ${seo}}`);
 export const allPageSettingsQuery = defineQuery(`*[_type == "pageSettings"]{..., ${seo}}`);

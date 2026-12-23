@@ -72,7 +72,8 @@ export type SiteSettings = {
   /** Rotating words after `heroLead` ("Interiors for offices…"). */
   heroWords: string[];
   /** Slug of the project that opens the hero reel; first project when unset. */
-  heroProject?: string;
+  /** Slugs of the projects picked for the home "Our work" carousel, in order (max 5). */
+  homeProjectSlugs?: string[];
   ctaLabel: string;
   ctaLabelShort: string;
   whatsappMessage: string;

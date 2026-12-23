@@ -19,7 +19,7 @@ export async function generateMetadata() {
 
 export default async function HomePage() {
   const [settings, projects, testimonials] = await Promise.all([getSiteSettings(), getProjectsByTypology(), getTestimonials()]);
-  const { story: storyProjects, work } = getHomeProjectSections(projects);
+  const { story: storyProjects, work } = getHomeProjectSections(projects, settings.homeProjectSlugs);
   const titles = settings.sectionTitles;
   return (
     <>

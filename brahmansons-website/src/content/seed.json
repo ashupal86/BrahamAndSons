@@ -128,7 +128,6 @@
       "homes",
       "institutions"
     ],
-    "heroProject": "coworking-office-interior",
     "ctaLabel": "Get a free quote",
     "ctaLabelShort": "Get quote",
     "whatsappMessage": "Hello, I'd like to discuss a project.",
@@ -200,6 +199,13 @@
         "platform": "Instagram",
         "url": "https://www.instagram.com/brahamandsons"
       }
+    ],
+    "homeProjectSlugs": [
+      "bhutani-alphathum-workspace",
+      "coworking-office-interior",
+      "chicago-pizza-cafe",
+      "corporate-office-workspace",
+      "restaurant-interior"
     ]
   },
   "projects": [

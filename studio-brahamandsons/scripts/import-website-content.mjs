@@ -78,7 +78,7 @@ const docs = only ? projectDocs : [
     heroHeadline: s.heroHeadline,
     heroLead: s.heroLead,
     heroWords: s.heroWords,
-    heroProject: s.heroProject,
+    homeProjects: (s.homeProjectSlugs ?? []).map((slug, i) => ({ _type: "reference", _ref: `project-${slug}`, _key: key(i) })),
     ctaLabel: s.ctaLabel,
     ctaLabelShort: s.ctaLabelShort,
     whatsappMessage: s.whatsappMessage,

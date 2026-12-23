@@ -12,16 +12,16 @@ const projects = Array.from({ length: 8 }, (_, index) => ({
 })) satisfies Project[];
 
 describe("getHomeProjectSections", () => {
-  it("lists every project with a cover in the work carousel", () => {
-    const withoutCover = { ...projects[7], _id: "no-cover", cover: undefined };
-    const sections = getHomeProjectSections([...projects, withoutCover]);
-    expect(sections.work.map((project) => project._id)).toEqual(projects.map((project) => project._id));
+  it("shows the projects picked in the CMS, in their order, up to five", () => {
+    const picks = ["project-4", "missing", "project-1", "project-0", "project-2", "project-3", "project-5"];
+    expect(getHomeProjectSections(projects, picks).work.map((project) => project.slug)).toEqual(["project-4", "project-1", "project-0", "project-2", "project-3"]);
   });
 
-  it("shows built projects before 3D concepts in the work carousel, keeping their order", () => {
+  it("falls back to five projects with covers, built before concepts", () => {
     const concept = { ...projects[0], concept: true };
-    const sections = getHomeProjectSections([concept, projects[1], projects[2]]);
-    expect(sections.work.map((project) => project._id)).toEqual(["project-1", "project-2", "project-0"]);
+    const withoutCover = { ...projects[7], _id: "no-cover", cover: undefined };
+    const sections = getHomeProjectSections([concept, ...projects.slice(1, 7), withoutCover]);
+    expect(sections.work.map((project) => project._id)).toEqual(["project-1", "project-2", "project-3", "project-4", "project-5"]);
   });
 
   it("tells the story with three built projects whose photos differ", () => {
