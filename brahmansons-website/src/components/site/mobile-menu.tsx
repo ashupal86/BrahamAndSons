@@ -10,7 +10,7 @@ export function MobileMenu({ name, phone }: { name: string; phone: string }) {
   const [open, setOpen] = useState(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="inline-flex size-11 items-center justify-center md:hidden" aria-label="Open menu">
+      <SheetTrigger className="inline-flex size-11 items-center justify-center lg:hidden" aria-label="Open menu">
         <Menu className="size-6" aria-hidden />
       </SheetTrigger>
       <SheetContent side="right" className="w-full bg-makrana p-6 sm:max-w-sm">
