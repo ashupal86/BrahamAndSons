@@ -347,7 +347,6 @@
       "title": "Coworking Office Interior",
       "slug": "coworking-office-interior",
       "typology": "office",
-      "city": "Delhi NCR",
       "summary": "Reception, open workstations, cabins and meeting rooms for a coworking operator, designed to balance aesthetics, comfort and productivity.",
       "body": [
         {
@@ -437,7 +436,8 @@
         "title": "CoWorkZen Coworking Interior, Delhi NCR",
         "description": "Coworking interiors for CoWorkZen: a blue slat reception, open workstations, training and meeting rooms, designed and built by Braham & Sons in Delhi NCR.",
         "focusKeyword": "coworking space interior design"
-      }
+      },
+      "brief": "Coworking interiors for CoWorkZen"
     },
     {
       "_id": "project-bhutani-alphathum-workspace",
@@ -564,7 +564,6 @@
       "title": "Classical Villa Facade",
       "slug": "classical-villa-facade",
       "typology": "home",
-      "city": "Delhi NCR",
       "summary": "A two-storey white villa in a classical idiom: arched porticos, columns, wrought-iron balustrades and a crested entrance gate, lit by wall lanterns.",
       "brief": "Residential exterior design, 3D visualisation",
       "featured": false,
@@ -621,7 +620,6 @@
       "title": "Courtyard Living Room",
       "slug": "courtyard-living-room",
       "typology": "home",
-      "city": "Delhi NCR",
       "summary": "A warm living room with a curved timber and stone TV wall, mustard seating and a view through to a planted courtyard.",
       "brief": "Living room design, 3D visualisation",
       "featured": false,
@@ -656,7 +654,6 @@
       "title": "Modern Residence Facade",
       "slug": "modern-residence-facade",
       "typology": "home",
-      "city": "Delhi NCR",
       "summary": "A contemporary three-storey residence facade with vertical timber fins, curved glass balconies and warm wall-washer lighting.",
       "brief": "Residential exterior design, 3D visualisation",
       "featured": false,
@@ -699,7 +696,6 @@
       "title": "Terracotta Jali Residence",
       "slug": "terracotta-jali-residence",
       "typology": "home",
-      "city": "Delhi NCR",
       "summary": "A home interior built around a terracotta jali screen and navy walls, carried through the living room, dining, modular kitchen, puja niche, bedrooms and a terrace seating corner.",
       "brief": "Home interior design, 3D visualisation",
       "featured": false,
@@ -784,7 +780,6 @@
       "title": "Timber and Jali Office",
       "slug": "timber-jali-office",
       "typology": "office",
-      "city": "Delhi NCR",
       "summary": "An office interior in dark timber, brick jali and glass: a glazed entrance, lounge, conference and meeting rooms with bold artwork, a director's cabin and a pantry.",
       "brief": "Office interior design, 3D visualisation",
       "featured": false,
@@ -862,7 +857,6 @@
       "title": "Home Interior Concepts",
       "slug": "contemporary-home-interiors",
       "typology": "home",
-      "city": "Delhi NCR",
       "summary": "3D design concepts for homes: living rooms, kitchens, bedrooms, mandirs and walk-in closets. These are visualisations, not photographs of finished sites.",
       "brief": "3D design concepts",
       "featured": false,
@@ -1017,14 +1011,14 @@
           ]
         }
       ],
-      "order": 14
+      "order": 14,
+      "concept": true
     },
     {
       "_id": "project-chicago-pizza-cafe",
       "title": "Chicago Pizza Café",
       "slug": "chicago-pizza-cafe",
       "typology": "hospitality",
-      "city": "Delhi NCR",
       "summary": "A quick-service pizza café for Chicago Pizza: a storefront with an illuminated slice sign, a dining hall under a canopy of lanterns and creepers, a painted mural wall, and a service counter framed by a patterned red arch.",
       "brief": "Café interior design and build",
       "featured": false,
@@ -1088,7 +1082,6 @@
       "title": "Warm Contemporary Apartment",
       "slug": "warm-contemporary-apartment",
       "typology": "home",
-      "city": "Delhi NCR",
       "summary": "A 3D design for an apartment in warm neutrals and walnut: a drawing room opening onto the balcony, an arched open kitchen with a breakfast counter, a dining room with lit arched niches, and a mandir framed in timber shelving.",
       "brief": "3D design visualisation",
       "featured": false,
@@ -1144,7 +1137,8 @@
         "title": "Warm Contemporary Apartment Design, NCR",
         "description": "A 3D apartment design in warm neutrals and walnut: drawing room, arched open kitchen, dining room with lit niches and a timber mandir, by Braham & Sons.",
         "focusKeyword": "apartment interior design ideas"
-      }
+      },
+      "concept": true
     }
   ],
   "services": [

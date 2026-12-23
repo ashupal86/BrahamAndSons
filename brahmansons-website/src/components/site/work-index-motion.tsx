@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ContentImage } from "@/components/content-image";
-import { typologyLabels } from "@/lib/content/labels";
+import { typologyLabels, projectPlace } from "@/lib/content/labels";
 import type { Picture, Project, Scope } from "@/lib/sanity/types";
 
 type Entry = { project: Project; images: Picture[] };
@@ -118,7 +118,7 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
         return <article key={project._id} data-index={index} className={`work-index-card${isExpanded ? " is-expanded" : ""}`}>
           <button type="button" className="work-index-photo" aria-expanded={isExpanded} aria-label={isExpanded ? `View ${project.title}` : `Expand ${project.title}`} onClick={() => { if (isExpanded) router.push(`/work/project/${project.slug}`); else { setExpanded(index); if (!rootRef.current?.classList.contains("is-enhanced")) document.querySelector<HTMLElement>(`[data-index="${index}"]`)?.scrollIntoView?.({ behavior: "smooth", block: "nearest", inline: "center" }); } }}>{photo}</button>
           <noscript><Link className="work-index-noscript-link" href={`/work/project/${project.slug}`}>{project.title}</Link></noscript>
-          <div className="work-index-details" aria-hidden={!isExpanded}><h3>{project.title}</h3><p>{typologyLabels[project.typology]} <span aria-hidden="true">·</span> {project.city}</p>{project.scope && <p>{scopeLabels[project.scope]}</p>}<p>{images.length} {images.length === 1 ? "photo" : "photos"}</p><Link tabIndex={isExpanded ? 0 : -1} href={`/work/project/${project.slug}`}>View project <span aria-hidden="true">↗</span></Link></div>
+          <div className="work-index-details" aria-hidden={!isExpanded}><h3>{project.title}</h3><p>{[typologyLabels[project.typology], projectPlace(project)?.value].filter(Boolean).join(" · ")}</p>{project.scope && <p>{scopeLabels[project.scope]}</p>}<p>{images.length} {images.length === 1 ? "photo" : "photos"}</p><Link tabIndex={isExpanded ? 0 : -1} href={`/work/project/${project.slug}`}>View project <span aria-hidden="true">↗</span></Link></div>
         </article>;
       })}
     </div></div>

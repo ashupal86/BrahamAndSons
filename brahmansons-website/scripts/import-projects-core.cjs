@@ -3,7 +3,7 @@ const TYPOLOGIES = new Set(["home", "office", "hospitality", "retail", "commerci
 function validateProject(data, folderSlug, files) {
   const errors = [];
   if (!data || typeof data !== "object" || Array.isArray(data)) return ["project.json must contain a JSON object"];
-  for (const field of ["title", "typology", "city", "summary"]) {
+  for (const field of ["title", "typology", "summary"]) {
     if (typeof data[field] !== "string" || !data[field].trim()) errors.push(`${field} is required`);
   }
   if (!TYPOLOGIES.has(data.typology)) errors.push(`typology must be one of: ${[...TYPOLOGIES].join(", ")}`);

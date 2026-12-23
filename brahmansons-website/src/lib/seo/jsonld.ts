@@ -9,7 +9,7 @@ export function businessJsonLd(settings: SiteSettings | null) {
 }
 export function projectJsonLd(project: Project) {
   const url = `${baseUrl}/work/project/${project.slug}`;
-  return { "@context": "https://schema.org", "@graph": [{ "@type": "CreativeWork", name: project.title, description: project.summary, url, ...(project.year ? { dateCreated: String(project.year) } : {}), locationCreated: { "@type": "Place", name: project.city }, ...(project.cover ? { image: absoluteImageUrl(project.cover.url) } : {}) }, breadcrumbJsonLd([{ name: "Home", url: baseUrl }, { name: "Work", url: `${baseUrl}/work` }, { name: project.title, url }]) ] };
+  return { "@context": "https://schema.org", "@graph": [{ "@type": "CreativeWork", name: project.title, description: project.summary, url, ...(project.year ? { dateCreated: String(project.year) } : {}), ...(project.city && !project.concept ? { locationCreated: { "@type": "Place", name: project.city } } : {}), ...(project.cover ? { image: absoluteImageUrl(project.cover.url) } : {}) }, breadcrumbJsonLd([{ name: "Home", url: baseUrl }, { name: "Work", url: `${baseUrl}/work` }, { name: project.title, url }]) ] };
 }
 export function postJsonLd(post: Post) {
   const url = `${baseUrl}/journal/${post.slug}`;

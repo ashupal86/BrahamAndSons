@@ -25,7 +25,10 @@ export type Project = {
   title: string;
   slug: string;
   typology: Typology;
-  city: string;
+  /** Omitted when the site location is not known. */
+  city?: string;
+  /** A 3D design concept, not a built site: shown as such and never given a location. */
+  concept?: boolean;
   country?: string;
   address?: string;
   brochure?: { url: string; size?: number };

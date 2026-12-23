@@ -1,11 +1,13 @@
 import type { Project } from "@/lib/sanity/types";
-import { formatNumber, scopeLabels, typologyLabels } from "@/lib/content/labels";
+import { formatNumber, projectPlace, scopeLabels, typologyLabels } from "@/lib/content/labels";
 import { cn } from "@/lib/utils";
 
 /** The project facts, set like the title block of a drawing sheet. Only rows with real values render. */
 export function TitleBlock({ project, compact = false, className }: { project: Project; compact?: boolean; className?: string }) {
+  const place = projectPlace(project);
+  const placeRow: [string, string][] = place ? [[place.label, place.value]] : [];
   const rows: [string, string][] = [
-    ["Location", [project.city, project.country].filter(Boolean).join(", ")],
+    ...placeRow,
     ["Typology", typologyLabels[project.typology]],
     ...(project.scope ? [["Scope", scopeLabels[project.scope]] as [string, string]] : []),
     ...(project.areaSqft ? [["Area", `${formatNumber(project.areaSqft)} sq ft`] as [string, string]] : []),
@@ -14,7 +16,7 @@ export function TitleBlock({ project, compact = false, className }: { project: P
 
   if (compact) {
     const compactRows: [string, string][] = [
-      ["Location", [project.city, project.country].filter(Boolean).join(", ")],
+      ...placeRow,
       ["Type / scale", `${typologyLabels[project.typology]}${project.areaSqft ? ` · ${formatNumber(project.areaSqft)} sq ft` : ""}`],
     ];
     return (

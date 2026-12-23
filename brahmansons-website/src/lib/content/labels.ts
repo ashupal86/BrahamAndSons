@@ -1,4 +1,4 @@
-import type { Scope, Typology } from "@/lib/sanity/types";
+import type { Project, Scope, Typology } from "@/lib/sanity/types";
 
 export const typologyLabels: Record<Typology, string> = {
   home: "Residential",
@@ -13,6 +13,17 @@ export const scopeLabels: Record<Scope, string> = {
   "design-build": "Design & build",
   consultancy: "Consultancy",
 };
+
+/** What fills the "location" slot: the city when known, "3D design concept" for renders, otherwise the brief. */
+export function projectPlace(project: Pick<Project, "city" | "country" | "concept" | "brief">): { label: string; value: string } | null {
+  if (project.concept) return { label: "Status", value: "3D design concept" };
+  if (project.city) return { label: "Location", value: [project.city, project.country].filter(Boolean).join(", ") };
+  if (project.brief) return { label: "Brief", value: project.brief };
+  return null;
+}
+
+/** Whether the project has a real site that can be found on a map. */
+export const hasSiteLocation = (project: Pick<Project, "city" | "concept">) => Boolean(project.city && !project.concept);
 
 const inr = new Intl.NumberFormat("en-IN");
 export const formatNumber = (value: number, compact = false) => {
