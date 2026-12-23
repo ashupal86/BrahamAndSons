@@ -66,19 +66,49 @@
         }
       },
       {
-        "name": "Regus"
+        "name": "Regus",
+        "logo": {
+          "url": "/media/clients/regus.webp",
+          "width": 282,
+          "height": 144,
+          "alt": "Regus logo"
+        }
       },
       {
-        "name": "CoWorkZen"
+        "name": "CoWorkZen",
+        "logo": {
+          "url": "/media/clients/coworkzen.webp",
+          "width": 1112,
+          "height": 144,
+          "alt": "CoWorkZen logo"
+        }
       },
       {
-        "name": "Numed Hospital"
+        "name": "Numed Hospital",
+        "logo": {
+          "url": "/media/clients/numed.webp",
+          "width": 468,
+          "height": 144,
+          "alt": "Numed Hospital logo"
+        }
       },
       {
-        "name": "Mores"
+        "name": "Mores",
+        "logo": {
+          "url": "/media/clients/mores.webp",
+          "width": 481,
+          "height": 144,
+          "alt": "Mores logo"
+        }
       },
       {
-        "name": "HQ"
+        "name": "HQ",
+        "logo": {
+          "url": "/media/clients/hq.webp",
+          "width": 280,
+          "height": 144,
+          "alt": "HQ logo"
+        }
       }
     ],
     "defaultSeo": {
@@ -164,7 +194,13 @@
       "enquiry": "Tell us about your space",
       "areas": "Where we work",
       "projectCta": "Planning a space like this?"
-    }
+    },
+    "socials": [
+      {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/brahamandsons"
+      }
+    ]
   },
   "projects": [
     {
@@ -785,6 +821,176 @@
         }
       ],
       "order": 13
+    },
+    {
+      "_id": "project-contemporary-home-interiors",
+      "title": "Home Interior Concepts",
+      "slug": "contemporary-home-interiors",
+      "typology": "home",
+      "city": "Delhi NCR",
+      "summary": "3D design concepts for homes: double-height and everyday living rooms, oak and marble kitchens, puja rooms in timber and marble, bedrooms, walk-in wardrobes and washrooms. These are visualisations, not photographs of finished sites.",
+      "brief": "3D design concepts",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/contemporary-home-interiors/living-room-double-height.webp",
+        "width": 1210,
+        "height": 681,
+        "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJYwCdAB4Sh1UmyM/ZamAA/ZNoPvg4zk1wp7w1xb5HT0WgXvHN9MKee6loLtcBBedax5C4kmNdztepA4Dhm2cKAcWpvmOHzNK7yVFugeZywAAA",
+        "alt": "Double-height living room with a fireplace wall, full-height windows, a timber ceiling and a library mezzanine"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/contemporary-home-interiors/living-room-curved-sofa.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoUAA8APxFysFAsJqSisAgBgCIJYwCw7CK2/iUDDiXswJ4A/eCOh+QHXiL8avUEON6UZA3hEY9yIjp1G7aC/xRkP0jNDxNguauDtiHQVR8icq4hL3zFuAmRsAgAAA==",
+          "alt": "Living room with a curved cream sofa, arched niche shelving, rattan chairs and tall black-framed windows"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/living-room-walnut-wall.webp",
+          "width": 1152,
+          "height": 864,
+          "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUAA8APxFysFAsJqSisAgBgCIJYwCdABhifN6i99cPWn6gAPzKLuQW0fZrgq2rurj+/8MFaQpDanfG5vl0J9ltDzpzZ6GOS9FIrr6ZrAUApACywvBTge7UkvCRLvxch8DlmpQAAAA=",
+          "alt": "Living room with a cream sectional sofa, a walnut wall unit with lit shelves and a leather armchair"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/living-room-grey-sectional.webp",
+          "width": 672,
+          "height": 378,
+          "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUAAsAPxFysFAsJqSisAgBgCIJZQAAQts5LunzY3MUDb9AAOJFcNvG4Yv7Py9ZH0EkVqQGpN5YISxUMKd9TeZc203wE39JsKApBhpvckkpy/nv5k0P48RepXBHGxOJe+2UAkgAAAA=",
+          "alt": "Living room with a grey sectional sofa, a black wall unit with lit shelves and garden views"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/kitchen-fluted-island.webp",
+          "width": 1152,
+          "height": 814,
+          "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoUAA4APxFysFAsJqSisAgBgCIJQBOmUAA+6ug1QZb7r9PE6AD+R8CgBv80ioPxycKim2C45QS/hqqQAsM64YIiBazzqnnnehxpR5dLR24dx1ecm4BV85bnxU0M1Ezidu4AAA==",
+          "alt": "Kitchen with a fluted breakfast island, bar stools, arched open shelves and black-framed arched windows"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/kitchen-marble-island.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUAA8APxFysFAsJqSisAgBgCIJZQDE2CKUb3E4V6UDdY6AAPv9EFQxlUNem7e3ggm7z3RZzjBlG2DiuV/zGgS23PI4ry31YgE/nhxHR6/cXFqF9iSBUhDueLhnYAAA",
+          "alt": "Kitchen with a white marble island, bar stools, dark cabinetry and floor-to-ceiling windows"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/kitchen-oak-u-shaped.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwBACdASoUAA8APxFysFAsJqSisAgBgCIJQBOmUABtMBAJ14/8ck5iKgAA/tBq3B+h7IRvKvl8sKWpn/5gbhVB4Ga0RVE/1UcZjtzsBynyee1w995S7E+1ax7C305XQAA=",
+          "alt": "U-shaped oak kitchen with built-in ovens, open shelves and a window over the sink"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/kitchen-oak-l-shaped.webp",
+          "width": 576,
+          "height": 432,
+          "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoUAA8APxFysFAsJqSisAgBgCIJQBUehHtw7pjH+68jcCAA/Zyoj9JrrRqQJCg6t7KCg0D9Mqeh4Uhs+oV0Xl+J3r8TGxvqFKN17iVpyTWFEVe2HoWEU22h3KAAAA==",
+          "alt": "L-shaped kitchen with oak lower cabinets, dark tall units and a window over the counter"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/puja-room-carved-timber.webp",
+          "width": 1210,
+          "height": 681,
+          "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoUAAsAPxFysFCsJqSisAgBgCIJYgCdLwABUrfRyGWg45xAAP5aEHmrR075jNUo0RsAwuqq6Weh6SWk9SVk+IPWiOb6BYQ3cO0Me84D/jJuD+luXLS2xXWn3eqGaDVKtsNXzWtgZwRUAA==",
+          "alt": "Puja room with a carved timber surround, jali panels, brass idols and a red rug"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/puja-room-marble-arch.webp",
+          "width": 1210,
+          "height": 681,
+          "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJQBOgBECG6U16usyAAMyQnfJp8HOzs5NiVA3WoEpY7C5uTnKZdAQRyE5ytNTUQ0XqgTdhvjyADvv8ro3WPweBh52eLuZuCNZXSgzgAAA=",
+          "alt": "Puja room with a marble backdrop, an arched timber frame, jali screens and floor cushions"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/puja-corner-hill-view.webp",
+          "width": 672,
+          "height": 378,
+          "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJYgC06A273SwRGaoAAM4PLsGm/5CweshomFq0okboW3qoPbrcmoTP7L38+dZNqcxpCz+DHixS90MoJpheD8MW7VL8/ux1WZiImO3t+4tPDzHLKMAAAA==",
+          "alt": "Puja corner in a marble arch beside a glass wall overlooking the hills"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/bedroom-linen.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoUAA8APxFysFAsJqSisAgBgCIJQBWABAx4BDic2eKDQcLxQADiUJHs/4m1+ZH+DUFjvkW/KHotVtBvG4humMmUnNj3Z3EidaNMV/hrgbQygCSkbLz8JI9+L1AuFNeg4pbqeknz6WLQhv/wgTQgg07AwAA=",
+          "alt": "Bedroom with an upholstered bed, linen curtains, a reading chair and a textured feature wall"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/bedroom-dark-panelled.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAA8APxFysFAsJqSisAgBgCIJYwAAVDkij313nmEHWADhH1JchZr4G8FResC9LKp5NN9mZDgz7v2jdas58ai77gVCwBiobM7Fq5nILux/J965qdFNjqD+xuc+qyRH4a8QXdGiYta2UE90AAA=",
+          "alt": "Bedroom with a dark panelled headboard wall, cove lighting and a black leather chair"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/walk-in-wardrobe-glass-island.webp",
+          "width": 1210,
+          "height": 681,
+          "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoUAAsAPxFysFAsJqSisAgBgCIJQBOgA/LsK5pN9SPaUTAA4lZojWcEBmg1SDe5nkdZRTog/9tCicaw93V2qVjPm3rvwpLlHoT+YLClY1P7hrrAFgYrIYkmcUOPMSm6iBfKFhiszF6av5CgAAA=",
+          "alt": "Walk-in wardrobe with a glass-topped island, timber shelving and a full-height window"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/walk-in-wardrobe-oak.webp",
+          "width": 941,
+          "height": 530,
+          "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoUAAsAPxFysFAsJqSisAgBgCIJYgCdMoAB7bR497FpkdPgAAD7a7RNou2g2YvmAd3PStpqC2ddmrsC+S9yDgQtunqDGjVoXN7uwC+EslWmz9Arb0YBqJxr4Fo/p8GgKsTlgroS/D4U8VzPelDimVx6M5VAAA==",
+          "alt": "Walk-in wardrobe with oak open shelving, hanging rails and a central island with drawers"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/walk-in-wardrobe-lit-shelves.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoUAA8APxFysFAsJqSisAgBgCIJQBOmUABspX3lz2iXVoc5nXwAAP6CrDviSFPPv2FNZXLSCqS6gJ0q9pff3NMAqeybhQEYlJfCOAfUl9bB7d/kY0rXzMTdx8sEWtf12suMDqlkq7qRCStQIaqeT24u4rjAAA==",
+          "alt": "Narrow walk-in wardrobe with lit timber shelving on both sides and an island bench"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/washroom-arched-mirrors.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoUAA8APxFwsFAsJiSisAgBgCIJQBOmUABsxWU0fg2+VgAA3b4iySMSLcsV65eyqdg5JMUwChZGvGmE4imiuMgpSedKDe/+0wgD3yNcg6wcDuOZ9lyXDTWZYAA=",
+          "alt": "Washroom with twin arched lit mirrors, a timber vanity, a freestanding tub and a glass shower"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/washroom-navy-vanity.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoUAA8APxFysFAsJqSisAgBgCIJZQCo9BwhPLr3gTEHbERbgAD8sJO5SQ6DsV0c0bNIS/wwtFNJ27JN+FNvBM0iOF0Ry6yR47CV/foJu6YKCle4AAA=",
+          "alt": "Washroom with a navy double vanity, brass mirrors, a clawfoot tub and a tiled shower"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/washroom-stone-basins.webp",
+          "width": 692,
+          "height": 519,
+          "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoUAA8APxFysFAsJqSisAgBgCIJQBOgBFj2zEqTts748Nf3RjhgAPeBENleMkgZg1YaScs1dB6dybksb3k7eKtrdJcoIN+q7w31PirR1JCJI6carMj9eTX5UhYCzBLAA3qdGPIAAAA=",
+          "alt": "Washroom with a round lit mirror, stone basins on a timber counter, a black tub and a garden view"
+        },
+        {
+          "url": "/media/work/contemporary-home-interiors/washroom-compact.webp",
+          "width": 605,
+          "height": 807,
+          "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoUABsAPxF2sVAsJ6SisAgBgCIJZQC7ACKcm+vcwyiMbPOeGbDmQ7cVAAD3g6QK+g8I8tbnGOZQcX//dXaS+k2lqhRzpOwyNorD4dcG9p2BCUHSEY+coAHnvZnrST+3vGcdSXx5t9wwIFcuU6Ri98hUBODrbowDmDnBfy3HMQ+RWQAA",
+          "alt": "Compact washroom with a floating oak vanity, an oval mirror and a glass shower"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A collection of home interiors: double-height and everyday living rooms, oak and marble kitchens, puja rooms in timber and marble, bedrooms, walk-in wardrobes and washrooms.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 14,
+      "scope": "design"
     }
   ],
   "services": [
@@ -819,26 +1025,7 @@
       "order": 4
     }
   ],
-  "testimonials": [
-    {
-      "_id": "testimonial-dlf",
-      "quote": "Braham & Sons delivered exceptional quality and precision in our commercial project. Highly professional team.",
-      "name": "DLF Project Team",
-      "role": "Commercial client"
-    },
-    {
-      "_id": "testimonial-tata",
-      "quote": "Outstanding interior design and execution. The attention to detail was beyond expectations.",
-      "name": "Tata Interiors Division",
-      "role": "Corporate client"
-    },
-    {
-      "_id": "testimonial-bikanerwala",
-      "quote": "They transformed our restaurant space beautifully. Elegant, functional, and delivered on time.",
-      "name": "Bikanerwala Management",
-      "role": "Hospitality client"
-    }
-  ],
+  "testimonials": [],
   "posts": [],
   "pages": [
     {
