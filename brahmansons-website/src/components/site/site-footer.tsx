@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { NewsletterForm } from "@/components/newsletter-form";
 import type { Service, SiteSettings } from "@/lib/sanity/types";
 import { navLinks } from "./nav-links";
 import { NorthArrow } from "@/components/graphics/drafting";
+import { FullLogo } from "./brand-logos";
 
 async function currentYear() {
   "use cache";
@@ -13,10 +13,10 @@ async function currentYear() {
 export async function SiteFooter({ settings, services }: { settings: SiteSettings; services: Service[] }) {
   const { address } = settings;
   return (
-    <footer className="bg-obsidian text-makrana">
+    <footer className="tone-dark border-t border-[color-mix(in_srgb,var(--color-makrana)_10%,transparent)]">
       <div className="container-page grid gap-10 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-4">
-          <Link href="/" aria-label="Braham & Sons"><Image src="/brand/logo-full-light.png" alt="Braham & Sons — Design. We build. We deliver." width={360} height={110} className="h-auto w-52" /></Link>
+          <Link href="/" aria-label="Braham & Sons"><FullLogo className="h-auto w-52" /></Link>
           <div className="mt-6 max-w-md [&_label]:text-stone">
             <NewsletterForm tone="dark" />
           </div>

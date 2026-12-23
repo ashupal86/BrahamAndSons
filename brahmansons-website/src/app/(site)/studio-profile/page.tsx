@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContentImage } from "@/components/content-image";
 import { CtaBand } from "@/components/site/cta-band";
 import { PageHeader } from "@/components/site/page-header";
+import { Section } from "@/components/site/section";
 import { ClientMarquee } from "@/components/site/client-marquee";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { ProofStats } from "@/components/site/hero";
@@ -27,7 +28,7 @@ export default async function StudioProfilePage() {
     <main id="main">
       <PageHeader title="The studio" intro={settings.intro} />
       {founder && (
-        <section aria-labelledby="founder-title" className="container-page grid gap-10 md:grid-cols-12">
+        <Section tone="light" labelledBy="founder-title" contentClassName="grid gap-10 md:grid-cols-12">
           {founder.photo && (
             <div className="relative aspect-[4/5] overflow-hidden md:col-span-5">
               <ContentImage image={founder.photo} fill preload sizes="(max-width: 768px) 100vw, 40vw" />
@@ -38,21 +39,21 @@ export default async function StudioProfilePage() {
             <p className="mt-1 text-shadow">{founder.role}</p>
             <p className="mt-8 text-lg leading-relaxed md:text-xl">{founder.bio}</p>
           </div>
-        </section>
+        </Section>
       )}
       {settings.stats?.length ? <ProofStats stats={settings.stats} /> : null}
-      <Values />
-      <ClientMarquee clients={settings.clients ?? []} />
-      <ProcessSteps title="How we work" />
-      <Testimonials testimonials={testimonials} />
+      <Values tone="light" />
+      <ClientMarquee clients={settings.clients ?? []} tone="dark" />
+      <ProcessSteps title="How we work" tone="light" />
+      <Testimonials testimonials={testimonials} tone="dark" />
       {settings.areasServed?.length ? (
-        <section aria-labelledby="areas-title" className="container-page mt-16">
+        <Section tone="light" labelledBy="areas-title" className="mt-16">
           <h2 id="areas-title" className="text-3xl">Where we work</h2>
           <p className="mt-4 text-lg text-shadow">{settings.areasServed.join(", ")}.</p>
           <p className="mt-2 text-shadow">Based in {base}; site visits across {visitArea}.</p>
-        </section>
+        </Section>
       ) : null}
-      <div className="mt-16"><CtaBand title="Ready to walk your site?" settings={settings} /></div>
+      <div className="tone-light"><CtaBand title="Ready to walk your site?" settings={settings} /></div>
     </main>
   );
 }

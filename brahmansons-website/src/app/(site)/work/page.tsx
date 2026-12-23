@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ProjectList } from "@/components/project-list";
 import { PageHeader } from "@/components/site/page-header";
+import { Section } from "@/components/site/section";
 import { routeMetadata } from "@/lib/seo/metadata";
 import { getSiteSettings } from "@/lib/sanity/fetch";
 import { CtaBand } from "@/components/site/cta-band";
@@ -18,10 +19,8 @@ export default async function WorkPage() {
   return (
     <main id="main">
       <PageHeader title="Selected work across Delhi NCR" intro="Homes, offices, cafés and commercial spaces designed and built by our studio." />
-      <div className="container-page">
-        <ProjectList />
-      </div>
-      <div className="mt-16 md:mt-24"><CtaBand title="Planning a commercial or residential space?" settings={settings} /></div>
+      <Section tone="light"><ProjectList /></Section>
+      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} /></div>
     </main>
   );
 }

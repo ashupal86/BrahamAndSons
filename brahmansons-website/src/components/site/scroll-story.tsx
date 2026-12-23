@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ContentImage } from "@/components/content-image";
 import type { Project } from "@/lib/sanity/types";
 import { ScrollStoryMotion } from "./scroll-story-motion";
+import { Section } from "./section";
 
 const beats = [
   ["Design", "Every square foot is planned around workflow, natural light, and material longevity before a single wall is raised."],
@@ -9,13 +10,13 @@ const beats = [
   ["Deliver", "Fixed timelines, transparent billing and a turnkey handover, ready for your team on day one."],
 ];
 
-export function ScrollStory({ projects }: { projects: Project[] }) {
+export function ScrollStory({ projects, tone = "dark" }: { projects: Project[]; tone?: "light" | "dark" }) {
   const frames = projects.filter((project) => project.cover).slice(0, beats.length);
   if (!frames.length) return null;
   const total = String(frames.length).padStart(2, "0");
 
   return (
-    <section aria-labelledby="story-title" className="container-page border-t border-border py-12 md:py-20">
+    <Section tone={tone} labelledBy="story-title">
       <h2 id="story-title" className="mb-8 text-3xl md:mb-12 md:whitespace-nowrap md:text-5xl">We design. We build. We deliver.</h2>
       <ScrollStoryMotion count={frames.length}>
         <div className="story-stage">
@@ -50,6 +51,6 @@ export function ScrollStory({ projects }: { projects: Project[] }) {
           </nav>
         </div>
       </ScrollStoryMotion>
-    </section>
+    </Section>
   );
 }

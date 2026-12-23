@@ -178,6 +178,10 @@
 
 /* Long-form text (journal, privacy, project stories): serif headings, measured line length. */
 @layer components {
+  .tone-light { --line: var(--color-obsidian); --tone-bg: var(--color-makrana); --tone-fg: var(--color-obsidian); --tone-muted: var(--color-shadow); --tone-accent: var(--color-teak); --tone-border: color-mix(in srgb, var(--color-obsidian) 12%, transparent); --tone-focus: var(--color-obsidian); background: var(--tone-bg); color: var(--tone-fg); }
+  .tone-dark { --line: var(--color-makrana); --tone-bg: var(--color-obsidian); --tone-fg: var(--color-makrana); --tone-muted: var(--color-stone); --tone-accent: var(--color-teak-light); --tone-border: color-mix(in srgb, var(--color-makrana) 15%, transparent); --tone-focus: var(--color-makrana); background: var(--tone-bg); color: var(--tone-fg); }
+  .btn-primary { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; background: var(--tone-fg); padding-inline: 1.5rem; color: var(--tone-bg); }
+  .btn-secondary { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; border: 1px solid var(--tone-border); padding-inline: 1.5rem; color: var(--tone-fg); }
   .prose-b { max-width: 68ch; font-size: 18px; line-height: 1.6; }
   .prose-b > * + * { margin-top: 1.25em; }
   .prose-b h1 { font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.02; }
@@ -374,3 +378,17 @@ html[data-splash="skip"] .splash { pointer-events: none; animation: splash-skip 
 @keyframes splash-skip-fade { to { opacity: 0; } }
 @media (max-width: 639px) { .splash-skyline { width: 120px; } .splash-wordmark { width: 160px; } }
 @media (prefers-reduced-motion: reduce) { .splash { display: none !important; } }
+
+.tone-light .text-shadow, .tone-dark .text-shadow { color: var(--tone-muted); }
+.tone-light .text-teak, .tone-dark .text-teak { color: var(--tone-accent); }
+.tone-light .border-border, .tone-dark .border-border { border-color: var(--tone-border); }
+.tone-dark .prose-b a { color: var(--tone-accent); }
+.tone-light .architectural-drawing, .tone-dark .architectural-drawing,
+.tone-light .dimension-line, .tone-dark .dimension-line { color: var(--line); }
+.tone-light .dimension-line > span, .tone-dark .dimension-line > span { background: var(--tone-bg); }
+.tone-light .drafting-grid {
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--line) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--line) 5%, transparent) 1px, transparent 1px), linear-gradient(to right, color-mix(in srgb, var(--line) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--line) 5%, transparent) 1px, transparent 1px);
+}
+.tone-light :focus-visible, .tone-dark :focus-visible { outline: 2px solid var(--tone-focus); outline-offset: 3px; }
+.site-logo-mark { width: 56px; }
+@media (min-width: 768px) { .site-logo-mark { width: 64px; } }

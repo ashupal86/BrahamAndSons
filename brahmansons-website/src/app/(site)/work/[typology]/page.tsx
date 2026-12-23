@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProjectList, typologyLinks } from "@/components/project-list";
 import { PageHeader } from "@/components/site/page-header";
+import { Section } from "@/components/site/section";
 import type { Typology } from "@/lib/sanity/types";
 import { routeMetadata } from "@/lib/seo/metadata";
 import { getSiteSettings } from "@/lib/sanity/fetch";
@@ -28,9 +29,9 @@ export default async function TypologyPage({ params }: { params: Promise<{ typol
     <main id="main">
       <PageHeader title={item.title} intro={`${item.title} designed and built across Delhi NCR.`} />
       <div className="container-page">
-        <ProjectList typology={item.value as Typology} />
+        <Section tone="light"><ProjectList typology={item.value as Typology} /></Section>
       </div>
-      <div className="mt-16 md:mt-24"><CtaBand title="Planning a commercial or residential space?" settings={settings} /></div>
+      <div className="tone-light"><CtaBand title="Planning a commercial or residential space?" settings={settings} /></div>
     </main>
   );
 }

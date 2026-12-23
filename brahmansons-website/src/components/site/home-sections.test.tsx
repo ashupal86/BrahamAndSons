@@ -6,6 +6,8 @@ import { ScrollStory } from "./scroll-story";
 import { CtaBand } from "./cta-band";
 import { ProcessSteps } from "./process-steps";
 import { EnquiryFormClient } from "@/components/enquiry-form-client";
+import { Section } from "./section";
+import { HOME_SECTION_TONES } from "@/lib/home-section-tones";
 
 jest.mock("@/app/actions/enquiry", () => ({ submitEnquiry: jest.fn() }));
 
@@ -22,6 +24,13 @@ const settings = {
 const project = (id: string): Project => ({ _id: id, title: id, slug: id, typology: "office", city: "Noida", summary: "Summary", cover: { url: `/${id}.webp`, width: 800, height: 600, alt: `${id} photo` } });
 
 describe("home sections", () => {
+  it("provides the alternating home tone order and renders a tone wrapper", () => {
+    expect(HOME_SECTION_TONES).toEqual(["dark", "light", "dark", "light", "dark", "light", "dark", "light", "dark", "light"]);
+    const { container } = render(<Section tone="dark"><h2>Dark section</h2></Section>);
+    expect(container.querySelector("section")).toHaveClass("tone-dark");
+    expect(container.querySelector("section > .container-page")).toBeInTheDocument();
+  });
+
   it("renders the hero headline and both actions", () => {
     const heroProject = project("hero");
     render(<Hero settings={settings} slides={[{ image: heroProject.cover!, slug: heroProject.slug, title: heroProject.title, typology: heroProject.typology }]} names={["offices", "coworking spaces", "cafés & restaurants", "homes"]}/>);

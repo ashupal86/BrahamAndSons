@@ -1,6 +1,6 @@
 import type { ReactElement, SVGProps } from "react";
 
-const common = { viewBox: "0 0 120 120", fill: "none", stroke: "currentColor", strokeWidth: 1.25, vectorEffect: "non-scaling-stroke" as const, strokeLinecap: "square" as const, "aria-hidden": true as const, focusable: false as const };
+const common = { viewBox: "0 0 120 120", fill: "none", stroke: "var(--line, currentColor)", strokeWidth: 1.25, vectorEffect: "non-scaling-stroke" as const, strokeLinecap: "square" as const, "aria-hidden": true as const, focusable: false as const };
 function Drawing({ children, ...props }: SVGProps<SVGSVGElement>) { return <svg {...common} {...props} className={`architectural-drawing ${props.className ?? ""}`}>{children}</svg>; }
 function Lines({ d }: { d: string[] }) { return <>{d.map((line, i) => <path key={i} pathLength="1" d={line} />)}</>; }
 

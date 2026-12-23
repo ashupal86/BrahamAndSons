@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -111,14 +111,14 @@ export function EnquiryFormClient({ startedAt, whatsapp, projectType }: { starte
       </div>
       <input type="hidden" name="startedAt" value={startedAt} />
       <div className="flex flex-wrap items-center gap-4 md:col-span-2">
-        <Button type="submit" size="xl" disabled={pending}>
+        <Button type="submit" size="xl" className="btn-primary" disabled={pending}>
           {pending ? "Sending…" : "Send enquiry"}
         </Button>
         <a
           href={`https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent("Hello, I'd like to discuss a project.")}`}
           target="_blank"
           rel="noreferrer"
-          className={cn(buttonVariants({ variant: "outline", size: "xl" }), "bg-transparent")}
+          className="btn-secondary min-h-12 bg-transparent"
         >
           Message us on WhatsApp
         </a>
