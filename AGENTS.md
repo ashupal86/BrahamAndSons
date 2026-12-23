@@ -25,6 +25,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`; 
 ├── sanity-setup.md       how to connect Sanity
 ├── docs/                 audits, design specs, SEO plan, brand trace data (markdown)
 ├── client-assets/        git-ignored: client brochures, phone photos, originals (local only)
+├── studio-brahamandsons/ standalone Sanity Studio (project o88u8n5h, dataset production) — `npm run dev`, `npm run deploy`, `npm run import:website`
 └── brahmansons-website/  the Next.js app — run all npm commands here
     └── src/app, src/components/ui (shadcn + Aceternity), src/lib
 ```
@@ -34,7 +35,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`; 
 - Next.js 16 (App Router, `cacheComponents`, Turbopack), React 19, TypeScript strict
 - Tailwind CSS 4, shadcn (base-ui), Aceternity registry (`@aceternity`), `motion`, `lucide-react`, GSAP + ScrollTrigger (scroll story), MUI only for the project gallery (`ImageList`, never on the home page)
 - Jest 30 + Testing Library (jsdom)
-- CMS: **Sanity** (decided 2026-12-18). Without Sanity env vars, content comes from `src/content/seed.json` (the original site's real content) via `src/lib/sanity/fetch.ts`; `npm run sanity:seed` imports that file into Sanity. Local media lives in `public/media/` (`/images/*` is a legacy redirect). Studio embedded at `/studio`; images via Sanity's CDN (`@sanity/image-url`, AVIF/WebP, LQIP, hotspot crop).
+- CMS: **Sanity** (decided 2026-12-18). Without Sanity env vars, content comes from `src/content/seed.json` (the original site's real content) via `src/lib/sanity/fetch.ts`; `npm run import:website` (in `studio-brahamandsons/`) imports that file into Sanity. Local media lives in `public/media/` (`/images/*` is a legacy redirect). Standalone Studio deployed at https://brahamandsons.sanity.studio (schema lives in `studio-brahamandsons/schemaTypes`); images via Sanity's CDN (`@sanity/image-url`, AVIF/WebP, LQIP, hotspot crop).
 
 ## Commands (run in `brahmansons-website/`)
 
