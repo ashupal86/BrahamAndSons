@@ -32,7 +32,7 @@ export function ContentImage({
     loading,
     placeholder: image.lqip ? ("blur" as const) : ("empty" as const),
     blurDataURL: image.lqip,
-    className: cn("object-cover", className),
+    className: cn("object-cover bg-stone/20", className),
   };
   return fill ? <Image {...shared} alt={image.alt} fill /> : <Image {...shared} alt={image.alt} width={image.width} height={image.height} />;
 }
