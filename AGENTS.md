@@ -13,7 +13,7 @@ Goals, in priority order:
 3. **SEO** — real per-project pages, metadata, structured data, sitemap, robots. The current site has none of these.
 4. **Redesign** — follow `DESIGN.md`. No UI code before the design for that screen is agreed.
 
-Audit of the current site: `docs/audit/current-site-audit.md` (Lighthouse reports alongside it).
+Audit of the current site: `docs/audit/current-site-audit.md` (Lighthouse HTML reports are local only, git-ignored).
 Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`; v2 reference-site research: `docs/audit/design-research-v2-references.md`.
 
 ## Layout
@@ -22,7 +22,9 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`; 
 /                         repo root (git root)
 ├── AGENTS.md             this file (CLAUDE.md imports it)
 ├── DESIGN.md             design system: palette, type, layout, components, motion
-├── docs/audit/           current-site audit + Lighthouse HTML reports
+├── sanity-setup.md       how to connect Sanity
+├── docs/                 audits, design specs, SEO plan, brand trace data (markdown)
+├── client-assets/        git-ignored: client brochures, phone photos, originals (local only)
 └── brahmansons-website/  the Next.js app — run all npm commands here
     └── src/app, src/components/ui (shadcn + Aceternity), src/lib
 ```
@@ -80,7 +82,7 @@ Keep the knowledge graph current so agents query it instead of re-reading files:
 
 ## Git
 
-- Author: `ashupal86 <mr.ashu1810@gmail.com>` (set in repo-local git config).
+- Author and committer: `ashupal86 <mr.ashu1810@gmail.com>` only (set in repo-local git config). No `Co-Authored-By` or other attribution lines.
 - Conventional commits, concise, imperative, ≤ 72-char subject: `feat: add project gallery`, `fix: …`, `docs: …`, `chore: …`, `test: …`, `perf: …`.
 - Small focused commits. Never commit secrets, `.env*` (except `.env.example`), build output or raw photo dumps.
 - Commit only when asked or when a task is complete and the Done gate passes.
