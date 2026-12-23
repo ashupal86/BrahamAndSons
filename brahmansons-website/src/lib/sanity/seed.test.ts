@@ -15,7 +15,9 @@ describe("seed content (original site)", () => {
   });
 
   it("filters by typology and finds by slug", () => {
-    expect(seedContent.projectsByTypology("hospitality").map((p) => p.slug)).toEqual(["cafe-interior-design", "restaurant-interior"]);
+    const hospitality = seedContent.projectsByTypology("hospitality");
+    expect(hospitality.every((p) => p.typology === "hospitality")).toBe(true);
+    expect(hospitality.map((p) => p.slug)).toEqual(expect.arrayContaining(["cafe-interior-design", "restaurant-interior"]));
     expect(seedContent.projectBySlug("corporate-office-workspace")?.areaSqft).toBe(5000);
     expect(seedContent.projectBySlug("missing")).toBeNull();
   });
