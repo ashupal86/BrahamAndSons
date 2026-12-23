@@ -982,8 +982,71 @@
           ]
         }
       ],
-      "order": 14,
-      "scope": "design"
+      "order": 14
+    },
+    {
+      "_id": "project-chicago-pizza-cafe",
+      "title": "Chicago Pizza Café",
+      "slug": "chicago-pizza-cafe",
+      "typology": "hospitality",
+      "city": "Delhi NCR",
+      "summary": "A quick-service pizza café for Chicago Pizza: a storefront with an illuminated slice sign, a dining hall under a canopy of lanterns and creepers, a painted mural wall, and a service counter framed by a patterned red arch.",
+      "brief": "Café interior design and build",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/chicago-pizza-cafe/dining-hall.webp",
+        "width": 750,
+        "height": 500,
+        "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoUAA0APxFysFAsJqSisAgBgCIJZgCdAA3RC7fv/XOgAAD9t+qsrTxgruPoFF6ASkxSg1GA9l0UPHaVHAsX5fpUTuHDp2smxmxHaPnVQGft1SkmKyA8U1VhQ3kFdwMZ/jLgKoYMGYy+IIjfxBEzajz0b2d2YAAA",
+        "alt": "Dining hall with patterned chairs, a hanging garden of lanterns and creepers, and a painted wall mural"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/chicago-pizza-cafe/storefront.webp",
+          "width": 512,
+          "height": 384,
+          "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBACdASoUAA8APxFysFAsJqSisAgBgCIJbACdEfqgO1iO8t2zwF3VgAD0QZdHrY55FFN2Z+q9m4H6xsDzsiWkZ+haQ9a1BMuZlJz/Ek6NJ4qJn3/LiwEj7T882dH1LCZ5lUpHqm28ZnV1zK7P8s5DuEsnBk5+MolmyJc2DsAm3CZSctyopYySLMFvRhbYbW/5IY4Xk+xsdXz4U06ry/UN83JLX76gZxthXjCSAAA=",
+          "alt": "Chicago Pizza storefront with an illuminated pizza-slice sign beside the glass entrance"
+        },
+        {
+          "url": "/media/work/chicago-pizza-cafe/dining-hall-mural.webp",
+          "width": 826,
+          "height": 1612,
+          "lqip": "data:image/webp;base64,UklGRiIBAABXRUJQVlA4IBYBAAAwBwCdASoUACcAPxF6tFOsJ6SiqqgBgCIJaAC26TTJ/qZa4kE70yb8hpSdXxDr3F84cnqsc+XYjrUyBNJ4dZnIuQAA/rlJ7dUzV005gCAPn1PNkkgPc3sLA2EPRw8y4d1AptHFgcHeHxfASd0+Jl9aNWAdjhGFFKlf99NuTyJogNmwUrVn9ziRUHWuFxoWNfWG+qQj2PCY/Jj3SevVCJ0+Flcm6IFWIzsda4WsoZ0ReBTU3gjyJGSEKr+rG3r5qenl0CfO97uN2JipitqJFKLm6aLD2wP5/+So9WnXtel/X9vqQEuYUQdWj1SzEuD5TvVdDxJsuBzFEyDTEIVDvACxuoIEEGxFnGSbWVwR/3O5Aktc0KQAAA==",
+          "alt": "Dining hall seen from the window, with lantern-lit greenery overhead and a mural wall behind"
+        },
+        {
+          "url": "/media/work/chicago-pizza-cafe/service-counter.webp",
+          "width": 840,
+          "height": 1494,
+          "lqip": "data:image/webp;base64,UklGRioBAABXRUJQVlA4IB4BAAAQBwCdASoUACMAPxF2r1GsJyQiqqwBgCIJaACdMu2nArX0GhveHNMZnzgvl4qMCxH6WZNXnqIIbJrp84RK8NfeAAD910rNqEALLC5ZZGv5X9cJFZJwyzkWppLtuz6lk+igIdC0JPFP/4RMlxUg62hT6sSr4Fd4Qk6AV7LhraBjIet8L1exx2mSFmsmaWf3tDKIHrjOs+6GaLJX96yCfCbQ/c0ZTdGuHg4cycnjnJjzt85HvZFA+IYnVgWwpg9K1p4o2I1ZqRgIWIkAQEHDEfzgRzwYo1Eloh6pghz3YAkWL6iM+mpuWrJQQmV2CXnFWi8wHtlIsdiqgU07m5k3eJmAfxIisYlXtvzjiyP/mibT+IjSusOlW5O76Mh2lAAA",
+          "alt": "Service counter under a red patterned arch with neon signage and a yellow 'I'm so baked' wall"
+        },
+        {
+          "url": "/media/work/chicago-pizza-cafe/counter-seating.webp",
+          "width": 1233,
+          "height": 1639,
+          "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAADQBQCdASoUABoAPxF6tFOsJ6SiqAqpgCIJYgC7Ef/gHiA1BKF2PXc+3UzxksmmUl/od3MMLbrcAP7o25Iv3RlQYzrvzvcjhOCkKLpriDwlOMs/DEajyMBu9L2Rvvi4wyu7WfIJyexBAh841CFRRA0gnCl5jFsOA1kAYF1CplML+UZ9B62CRNSuDsV+wHZBImwJiko/gf1GokgPeK/snfAKKgJqzcdHx5kCFG1nmaiMqyZERFA3ws4F0rRugZQ09vNA19gzoR405rbsAAA=",
+          "alt": "Seating in front of the lit service counter, with a patterned arch and black-and-white tiled floor"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A quick-service pizza café for Chicago Pizza: a storefront with an illuminated slice sign, a dining hall under a canopy of lanterns and creepers, a painted mural wall, and a service counter framed by a patterned red arch.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 15
     }
   ],
   "services": [

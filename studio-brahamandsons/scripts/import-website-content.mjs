@@ -2,7 +2,8 @@
  * Imports the website content (brahmansons-website/src/content/seed.json + public/media) into Sanity.
  * Idempotent: fixed document IDs + createOrReplace; identical images are uploaded once.
  *
- *   npm run import:website     (uses your `sanity login`; no token needed)
+ *   npm run import:website                         (everything; overwrites Studio edits to these documents)
+ *   ONLY=slug-a,slug-b npm run import:website      (only those projects; leaves everything else alone)
  */
 import { readFile } from "node:fs/promises";
 import { createReadStream } from "node:fs";
@@ -36,7 +37,25 @@ const key = (i) => `k${i}`;
 const seo = async (value) => value ? { ...value, ...(value.ogImage ? { ogImage: await image(value.ogImage) } : {}) } : undefined;
 
 const s = seed.siteSettings;
-const docs = [
+// ONLY=slug-a,slug-b imports just those projects, so edits made in the Studio elsewhere are kept.
+const only = process.env.ONLY?.split(",").map((s) => s.trim()).filter(Boolean);
+if (only) {
+  const missing = only.filter((s) => !seed.projects.some((p) => p.slug === s));
+  if (missing.length) { console.error(`Unknown project slug(s): ${missing.join(", ")}`); process.exit(1); }
+  seed.projects = seed.projects.filter((p) => only.includes(p.slug));
+}
+const projectDocs = await Promise.all(
+  seed.projects.map(async ({ _id, slug: sl, cover, gallery, seo: projectSeo, ...p }) => ({
+    ...p,
+    _id,
+    _type: "project",
+    ...(projectSeo ? { seo: await seo(projectSeo) } : {}),
+    slug: slug(sl),
+    cover: await image(cover),
+    ...(gallery ? { gallery: await Promise.all(gallery.map(async (photo, i) => ({ ...await image(photo), _key: key(i) }))) } : {}),
+  })),
+);
+const docs = only ? projectDocs : [
   {
     _id: "siteSettings",
     _type: "siteSettings",
@@ -70,17 +89,7 @@ const docs = [
     sectionTitles: s.sectionTitles,
   },
   ...(await Promise.all(seed.pages.map(async (page) => ({ ...page, _type: "pageSettings", seo: await seo(page.seo) })))),
-  ...(await Promise.all(
-    seed.projects.map(async ({ _id, slug: sl, cover, gallery, seo: projectSeo, ...p }) => ({
-      ...p,
-      _id,
-      _type: "project",
-      ...(projectSeo ? { seo: await seo(projectSeo) } : {}),
-      slug: slug(sl),
-      cover: await image(cover),
-      ...(gallery ? { gallery: await Promise.all(gallery.map(async (photo, i) => ({ ...await image(photo), _key: key(i) }))) } : {}),
-    })),
-  )),
+  ...projectDocs,
   ...await Promise.all(seed.services.map(async ({ slug: sl, seo: serviceSeo, ...x }) => ({ ...x, ...(serviceSeo ? { seo: await seo(serviceSeo) } : {}), _type: "service", slug: slug(sl) }))),
   // These quotes are already public on the live site; the client confirmed them by publishing them there.
   ...seed.testimonials.map((t) => ({ ...t, _type: "testimonial", permissionConfirmed: true })),
