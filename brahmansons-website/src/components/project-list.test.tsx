@@ -22,7 +22,7 @@ describe("ProjectList", () => {
     expect(screen.getByRole("link", { name: "Offices" })).toHaveAttribute("href", "/work/office");
     expect(screen.getByRole("link", { name: "Offices" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "All" })).toHaveAttribute("href", "/work");
-    expect(screen.getByRole("link", { name: "Homes" })).toHaveAttribute("href", "/work/home");
+    expect(screen.getByRole("link", { name: "Residential" })).toHaveAttribute("href", "/work/home");
     expect(screen.getByText("Office project")).toBeInTheDocument();
     expect(screen.queryByText("Home project")).not.toBeInTheDocument();
   });

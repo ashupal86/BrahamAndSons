@@ -7,13 +7,13 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 const initialState: EnquiryState = { ok: false, errors: {} };
-const types = [["office", "Office"], ["coworking", "Coworking"], ["hospitality", "Café / restaurant"], ["retail", "Retail"], ["home", "Home"], ["other", "Other"], ["site-visit", "Site visit only"]];
+const types = [["office", "Office"], ["coworking", "Coworking"], ["hospitality", "Café / restaurant"], ["retail", "Institutional"], ["home", "Residential"], ["other", "Other"], ["site-visit", "Site visit only"]];
 const cities = ["Noida", "Greater Noida", "Delhi", "Gurugram", "Ghaziabad", "Faridabad", "Other"];
 const field = "h-12 w-full rounded-sm border border-input bg-makrana px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40";
 const labels: Record<string, string> = Object.fromEntries(types);
 const subscribeHydration = (onChange: () => void) => { onChange(); return () => {}; };
 
-export function EnquiryFormClient({ startedAt, whatsapp, phone, projectType, projectSlug, projectTitle, sourcePath = "" }: { startedAt: string; whatsapp: string; phone: string; projectType?: string; projectSlug?: string; projectTitle?: string; sourcePath?: string }) {
+export function EnquiryFormClient({ startedAt, whatsapp, phone, projectType, projectSlug, projectTitle, sourcePath = "", showTalkLine = true }: { startedAt: string; whatsapp: string; phone: string; projectType?: string; projectSlug?: string; projectTitle?: string; sourcePath?: string; showTalkLine?: boolean }) {
   const [state, action, pending] = useActionState(submitEnquiry, initialState);
   const enhanced = useSyncExternalStore(subscribeHydration, () => true, () => false);
   const [step, setStep] = useState(projectType ? 1 : 0);
@@ -65,6 +65,6 @@ export function EnquiryFormClient({ startedAt, whatsapp, phone, projectType, pro
     <input type="hidden" name="startedAt" value={startedAt} /><input type="hidden" name="sourcePath" value={sourcePath} /><input type="hidden" name="projectSlug" value={projectSlug ?? ""} />
     {projectTitle && <p className="sr-only">Enquiring about {projectTitle}</p>}
     {enhanced && step < (projectType ? 2 : 3) ? <Button type="button" size="xl" className="btn-primary w-full max-w-[360px]" onClick={advance}>Next</Button> : <Button type="submit" size="xl" className="btn-primary w-full max-w-[360px]" disabled={pending}>{pending ? "Sending…" : "Send enquiry"}</Button>}
-    <p className="text-sm">Prefer to talk? <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="underline underline-offset-4">Call {phone}</a> or <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">WhatsApp us</a></p>
+    {showTalkLine && <p className="text-sm">Prefer to talk? <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="underline underline-offset-4">Call {phone}</a> or <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="underline underline-offset-4">WhatsApp us</a></p>}
   </form>;
 }

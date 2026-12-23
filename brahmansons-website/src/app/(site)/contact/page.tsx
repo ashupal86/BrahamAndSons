@@ -22,7 +22,7 @@ export default function ContactPage({ searchParams }: { searchParams: SearchPara
 }
 
 const allowedTypes = ["home", "office", "coworking", "hospitality", "retail", "site-visit", "other"];
-const typeNames: Record<string, string> = { home: "home", office: "office", coworking: "coworking", hospitality: "café or restaurant", retail: "retail", "site-visit": "site visit", other: "space" };
+const typeNames: Record<string, string> = { home: "residential space", office: "office", coworking: "coworking", hospitality: "café or restaurant", retail: "institutional space", "site-visit": "site visit", other: "space" };
 const nextSteps = ["We call you back within one working day.", "We visit the site and take measurements.", "You get drawings, a fixed scope and a quote."];
 
 async function ContactContent({ searchParams }: { searchParams: SearchParams }) {
@@ -54,7 +54,7 @@ async function ContactContent({ searchParams }: { searchParams: SearchParams }) 
         <div className="mx-auto max-w-xl">
           <h2 id="enquiry-title" className="text-3xl">Start an enquiry</h2>
           <p className="mt-2 text-shadow">Four short questions. It takes under a minute.</p>
-          <div className="mt-8"><EnquiryForm projectType={type} projectSlug={projectSlug} projectTitle={project?.title} sourcePath={sourcePath} /></div>
+          <div className="mt-8"><EnquiryForm projectType={type} projectSlug={projectSlug} projectTitle={project?.title} sourcePath={sourcePath} showTalkLine={false} /></div>
           <p className="mt-6 text-sm text-shadow">Your details are used only to respond to this enquiry. See our <a href="/privacy" className="text-teak underline underline-offset-4">privacy policy</a>.</p>
         </div>
       </section>

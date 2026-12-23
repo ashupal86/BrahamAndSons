@@ -1,10 +1,10 @@
 import type { Scope, Typology } from "@/lib/sanity/types";
 
 export const typologyLabels: Record<Typology, string> = {
-  home: "Homes",
+  home: "Residential",
   office: "Offices",
   hospitality: "Cafés & restaurants",
-  retail: "Retail",
+  retail: "Institutional",
   "commercial-building": "Commercial buildings",
 };
 
