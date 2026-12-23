@@ -20,7 +20,7 @@ const project = (id: string): Project => ({ _id: id, title: id, slug: id, typolo
 
 describe("home sections", () => {
   it("provides the alternating home tone order and renders a tone wrapper", () => {
-    expect(HOME_SECTION_TONES).toEqual(["dark", "light", "dark", "light", "dark", "light", "dark", "light", "dark", "light"]);
+    expect(HOME_SECTION_TONES).toEqual(["dark", "light", "dark", "light", "dark", "light"]);
     const { container } = render(<Section tone="dark"><h2>Dark section</h2></Section>);
     expect(container.querySelector("section")).toHaveClass("tone-dark");
     expect(container.querySelector("section > .container-page")).toBeInTheDocument();
@@ -66,10 +66,7 @@ describe("home sections", () => {
     expect(screen.getByRole("link", { name: /^design offices \/ Noida$/i })).toHaveAttribute("href", "/work/project/design");
     expect(screen.getByRole("link", { name: /^build offices \/ Noida$/i })).toHaveAttribute("href", "/work/project/build");
     expect(screen.getByRole("link", { name: /^deliver offices \/ Noida$/i })).toHaveAttribute("href", "/work/project/deliver");
-    expect(screen.getByRole("navigation", { name: "Story steps" }).querySelectorAll("button")).toHaveLength(3);
-    expect(screen.getByRole("button", { name: "Go to Design" })).toHaveAttribute("aria-current", "step");
-    expect(screen.getByRole("button", { name: "Go to Build" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Go to Deliver" })).toBeInTheDocument();
+    expect(document.querySelectorAll(".story-number").length).toBe(3);
     expect(screen.getByText("Every square foot is planned around workflow, natural light, and material longevity before a single wall is raised.")).toBeInTheDocument();
     expect(screen.getByText(/no third-party hand-offs/)).toBeInTheDocument();
     expect(screen.getByText(/ready for your team on day one/)).toBeInTheDocument();
