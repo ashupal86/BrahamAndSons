@@ -557,12 +557,7 @@
           ]
         }
       ],
-      "order": 8,
-      "seo": {
-        "title": "Office Interior at Bhutani Alphathum, Noida",
-        "description": "A commercial office at Bhutani Alphathum, Sector 90, Noida: reception lounge, meeting rooms, cabins and workstations, designed and built by Braham & Sons.",
-        "focusKeyword": "office interior bhutani alphathum noida"
-      }
+      "order": 8
     },
     {
       "_id": "project-classical-villa-facade",
@@ -619,12 +614,7 @@
           ]
         }
       ],
-      "order": 9,
-      "seo": {
-        "title": "Classical Villa Elevation Design, Delhi NCR",
-        "description": "A classical villa front with arches, columns, wrought-iron railings and a carved gate, designed by Braham & Sons for a home in Delhi NCR.",
-        "focusKeyword": "villa elevation design"
-      }
+      "order": 9
     },
     {
       "_id": "project-courtyard-living-room",
@@ -659,12 +649,7 @@
           ]
         }
       ],
-      "order": 10,
-      "seo": {
-        "title": "Courtyard Living Room Design, Delhi NCR",
-        "description": "A living room opening onto a courtyard, with a curved TV wall and timber finishes, designed by Braham & Sons for a home in Delhi NCR.",
-        "focusKeyword": "living room interior design"
-      }
+      "order": 10
     },
     {
       "_id": "project-modern-residence-facade",
@@ -707,12 +692,7 @@
           ]
         }
       ],
-      "order": 11,
-      "seo": {
-        "title": "Modern House Front Elevation, Delhi NCR",
-        "description": "A modern three-storey house front with timber fins, glass balconies and warm lighting, designed by Braham & Sons for a home in Delhi NCR.",
-        "focusKeyword": "modern house front elevation design"
-      }
+      "order": 11
     },
     {
       "_id": "project-terracotta-jali-residence",
@@ -797,12 +777,7 @@
           ]
         }
       ],
-      "order": 12,
-      "seo": {
-        "title": "Home Interior with Terracotta Jali, NCR",
-        "description": "A home with a terracotta jali living room, modular kitchen, puja niche, bedrooms and a terrace swing, designed by Braham & Sons in Delhi NCR.",
-        "focusKeyword": "home interior design delhi ncr"
-      }
+      "order": 12
     },
     {
       "_id": "project-timber-jali-office",
@@ -880,12 +855,7 @@
           ]
         }
       ],
-      "order": 13,
-      "seo": {
-        "title": "Office with Timber & Jali Design, Delhi NCR",
-        "description": "An office with a timber jali entrance, lounge, conference room, director's cabin and pantry, designed by Braham & Sons for a client in Delhi NCR.",
-        "focusKeyword": "modern office interior design delhi"
-      }
+      "order": 13
     },
     {
       "_id": "project-contemporary-home-interiors",
@@ -1047,12 +1017,7 @@
           ]
         }
       ],
-      "order": 14,
-      "seo": {
-        "title": "Home Interior Design Ideas: 3D Concepts",
-        "description": "3D design concepts for homes: open living rooms, warm wood kitchens, bedrooms, mandirs and walk-in closets, by Braham & Sons for clients in Delhi NCR.",
-        "focusKeyword": "home interior design ideas"
-      }
+      "order": 14
     },
     {
       "_id": "project-chicago-pizza-cafe",
@@ -1116,11 +1081,69 @@
           ]
         }
       ],
-      "order": 15,
+      "order": 15
+    },
+    {
+      "_id": "project-warm-contemporary-apartment",
+      "title": "Warm Contemporary Apartment",
+      "slug": "warm-contemporary-apartment",
+      "typology": "home",
+      "city": "Delhi NCR",
+      "summary": "A 3D design for an apartment in warm neutrals and walnut: a drawing room opening onto the balcony, an arched open kitchen with a breakfast counter, a dining room with lit arched niches, and a mandir framed in timber shelving.",
+      "brief": "3D design visualisation",
+      "featured": false,
+      "cover": {
+        "url": "/media/work/warm-contemporary-apartment/drawing-room.webp",
+        "width": 1345,
+        "height": 948,
+        "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoUAA4APxFwsFAsJiSisAgBgCIJZgCdACIJnSz8WvZPBVgAAMshQnNR92YmgQrlg/CncQa1JXp1Xj8f8cpFRp5x/WsfiVZ0lWBIuzuYrivGLDdZ1stFL30wt9h7b4FwGDD9BaG2QpgwxvOuB+ZUgYEYgBAELmgC6kAAAA==",
+        "alt": "Drawing room with a beige L-shaped sofa, mustard cushions, a walnut coffee table, abstract art and full-height glass doors"
+      },
+      "gallery": [
+        {
+          "url": "/media/work/warm-contemporary-apartment/kitchen.webp",
+          "width": 1159,
+          "height": 869,
+          "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoUAA8APxFysFAsJqSisAgBgCIJZACdMoR4GCBWhjWdxKtMIuDgAP3hFZ5ni0XDhxDgttqVcLp9J9Urk7ZIr4vS3nJGw2nQpVvh1QCfPocKJu7S1D2aEaS+LPaFfdXlcijMDLP34skHyPgUzalG1OWufniZgOOe4CHcKAAA",
+          "alt": "Open kitchen under a plaster arch, with a curved wooden breakfast counter, bar stools, dark lower cabinets and lit niches"
+        },
+        {
+          "url": "/media/work/warm-contemporary-apartment/dining-room.webp",
+          "width": 1345,
+          "height": 948,
+          "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoUAA4APxFysFAsJqSisAgBgCIJQBOgAuwR8af96V67gAD+ZNPQ9zL4A7RWkVJwtTtZ8crwKzCtAPxxYgsMJPiExyH8zpmLB0sMJgnUq9XgZbo0X9IDfWX2J1FHfwi9aqlwQRU6cHEvoyKanKos7PReKEz7QAAA",
+          "alt": "Dining room with a six-seat wooden table, three arched lit niches with books and plants, and pendant lights"
+        },
+        {
+          "url": "/media/work/warm-contemporary-apartment/mandir.webp",
+          "width": 1345,
+          "height": 947,
+          "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASoUAA4APxFysFAsJqSisAgBgCIJQAAJ1h9tNwuAzeyAKAD+sB089rawBEPemRvHV6ZWJdim2uiZgmIIKjh1rfnOwpqBy4qK+RX+9y0Uiv1aTSLjKjEoadd08rTYPmOuhUAAAA==",
+          "alt": "Mandir framed by open timber shelving, with a dark stone back wall, an Om medallion and a carved wooden cabinet"
+        }
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "summary",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "summary-span",
+              "text": "A 3D design for an apartment in warm neutrals and walnut: a drawing room opening onto the balcony, an arched open kitchen with a breakfast counter, a dining room with lit arched niches, and a mandir framed in timber shelving.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "order": 16,
+      "scope": "design",
       "seo": {
-        "title": "Chicago Pizza Café Interior, Delhi NCR",
-        "description": "Chicago Pizza café interiors: an illuminated storefront, a lantern and creeper canopy, a mural wall and a red arched counter, by Braham & Sons in Delhi NCR.",
-        "focusKeyword": "pizza cafe interior design"
+        "title": "Warm Contemporary Apartment Design, NCR",
+        "description": "A 3D apartment design in warm neutrals and walnut: drawing room, arched open kitchen, dining room with lit niches and a timber mandir, by Braham & Sons.",
+        "focusKeyword": "apartment interior design ideas"
       }
     }
   ],
