@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Hero } from "@/components/site/hero";
@@ -8,7 +7,7 @@ import { ContentImage } from "@/components/content-image";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ClientMarquee } from "@/components/site/client-marquee";
 import { ScrollStory } from "@/components/site/scroll-story";
-import { ProjectCard } from "@/components/site/project-card";
+import { WorkIndex } from "@/components/site/work-index";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { Testimonials } from "@/components/site/testimonials";
 import { Values } from "@/components/site/values";
@@ -33,8 +32,7 @@ export default async function HomePage() {
 
       <Section tone={HOME_SECTION_TONES[3]} labelledBy="work-title" >
         <SectionHeading id="work-title" title="Our work" />
-        <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{work.map((project) => <li key={project._id}><ProjectCard project={project} variant="reveal" /></li>)}</ul>
-        <Link href="/work" className="mt-8 inline-block text-teak underline underline-offset-4">Browse work by type</Link>
+        <WorkIndex projects={work} />
       </Section>
 
       <Section tone={HOME_SECTION_TONES[4]} labelledBy="services-title"><SectionHeading id="services-title" title="Services"/><ul className="mt-7">{services.slice(0, 4).map((service) => <li key={service._id} className="grid gap-2 border-t border-border py-5 md:grid-cols-[72px_1fr_1.5fr] md:items-center">{(() => { const Illustration = getServiceIllustration(service.slug); return Illustration ? <Illustration className="h-12 w-12 text-teak md:h-[72px] md:w-[72px]"/> : <span aria-hidden className="hidden md:block"/>; })()}<div><h3 className="text-2xl">{service.title}</h3><p className="mt-1 text-sm text-shadow md:hidden">{service.summary}</p></div><p className="hidden text-sm text-shadow md:block">{service.summary}</p></li>)}</ul></Section>

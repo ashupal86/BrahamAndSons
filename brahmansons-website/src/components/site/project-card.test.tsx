@@ -9,11 +9,9 @@ const project = {
   cover: { url: "/office.webp", width: 800, height: 1000, alt: "Office interior" },
 } as Project;
 
-describe("ProjectCard reveal variant", () => {
-  it("renders the project title, image, and project link", () => {
-    render(<ProjectCard project={project} variant="reveal" />);
-    expect(screen.getByRole("link", { name: "Noida Office" })).toHaveAttribute("href", "/work/project/noida-office");
-    expect(screen.getByRole("heading", { name: "Noida Office" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Office interior" })).toBeInTheDocument();
-  });
+it("renders the project title, image, and project link", () => {
+  render(<ProjectCard project={project} />);
+  expect(screen.getByRole("link", { name: /Noida Office/ })).toHaveAttribute("href", "/work/project/noida-office");
+  expect(screen.getByRole("heading", { name: "Noida Office" })).toBeInTheDocument();
+  expect(screen.getByRole("img", { name: "Office interior" })).toBeInTheDocument();
 });

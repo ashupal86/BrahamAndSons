@@ -13,6 +13,7 @@ export function ContentImage({
   className,
   fill = false,
   fetchPriority,
+  loading,
 }: {
   image: Picture;
   preload?: boolean;
@@ -20,6 +21,7 @@ export function ContentImage({
   className?: string;
   fill?: boolean;
   fetchPriority?: "high";
+  loading?: "eager" | "lazy";
 }) {
   const shared = {
     loader: contentImageLoader,
@@ -27,6 +29,7 @@ export function ContentImage({
     sizes,
     preload,
     fetchPriority,
+    loading,
     placeholder: image.lqip ? ("blur" as const) : ("empty" as const),
     blurDataURL: image.lqip,
     className: cn("object-cover", className),
