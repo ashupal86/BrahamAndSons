@@ -3,7 +3,8 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import type { Service, SiteSettings } from "@/lib/sanity/types";
 import { navLinks } from "./nav-links";
 import { NorthArrow } from "@/components/graphics/drafting";
-import { FullLogo } from "./brand-logos";
+import { WordmarkLogo } from "./brand-logos";
+import { LogoSkyline } from "@/components/graphics/logo-skyline";
 
 async function currentYear() {
   "use cache";
@@ -16,7 +17,7 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
     <footer className="tone-dark border-t border-[color-mix(in_srgb,var(--color-makrana)_10%,transparent)]">
       <div className="container-page grid gap-10 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-4">
-          <Link href="/" aria-label={settings.name}><FullLogo className="h-auto w-52" /></Link>
+          <Link href="/" aria-label={settings.name} className="flex items-center gap-2"><LogoSkyline className="!w-20 md:!w-24" /><WordmarkLogo className="h-5 w-40 md:h-6 md:w-48" /></Link>
           <div className="mt-6 max-w-md [&_label]:text-stone">
             <NewsletterForm tone="dark" />
           </div>
