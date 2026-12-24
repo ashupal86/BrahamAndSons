@@ -1,11 +1,10 @@
-import { SectionHeading } from "@/components/site/section-heading";
-import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
-import { Section } from "./section";
+import { TestimonialCarousel } from "./testimonial-carousel";
 import type { Testimonial } from "@/lib/sanity/types";
 
 export function Testimonials({ title, testimonials, tone = "light" }: { title: string; testimonials: Testimonial[]; tone?: "light" | "dark" }) {
   if (testimonials.length === 0) return null;
   const items = testimonials.map((item) => ({
+    id: item._id,
     quote: item.quote,
     name: item.name,
     designation: [item.role, item.company].filter(Boolean).join(", ") || undefined,
@@ -13,9 +12,8 @@ export function Testimonials({ title, testimonials, tone = "light" }: { title: s
     caption: item.project?.title,
   }));
   return (
-    <Section tone={tone} labelledBy="voices-title">
-      <SectionHeading id="voices-title" title={title} />
-      <div className="mt-10"><AnimatedTestimonials testimonials={items} autoplay /></div>
-    </Section>
+    <section aria-labelledby="voices-title" className={`tone-${tone} overflow-hidden py-16 md:py-24`}>
+      <TestimonialCarousel titleId="voices-title" title={title} items={items} />
+    </section>
   );
 }

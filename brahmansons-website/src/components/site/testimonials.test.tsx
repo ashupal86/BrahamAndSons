@@ -7,19 +7,31 @@ const items = [
 ];
 
 describe("Testimonials", () => {
-  it("shows one quote at a time with its attribution and related project", () => {
+  beforeAll(() => {
+    Element.prototype.scrollIntoView = jest.fn();
+    window.matchMedia = jest.fn().mockReturnValue({ matches: false }) as unknown as typeof window.matchMedia;
+  });
+
+  it("shows every card with its quote, attribution and related project", () => {
     render(<Testimonials title="Client perspectives" testimonials={items} />);
-    const quote = () => document.querySelector("blockquote")!.textContent!.replace(/\s+/g, " ");
-    expect(quote()).toContain("A thoughtful space.");
-    expect(screen.getByText("Asha Rao")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Client perspectives" })).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByText("“A thoughtful space.”")).toBeInTheDocument();
+    expect(screen.getByText("“Delivered with care.”")).toBeInTheDocument();
     expect(screen.getByText("Founder, Northstar")).toBeInTheDocument();
     expect(screen.getByText("Northstar Office")).toBeInTheDocument();
+  });
 
+  it("moves the active card with the arrows, wrapping round", () => {
+    render(<Testimonials title="Client perspectives" testimonials={items} />);
+    const cards = screen.getAllByRole("listitem");
+    expect(cards[0]).toHaveAttribute("aria-current", "true");
     fireEvent.click(screen.getByRole("button", { name: "Next testimonial" }));
-    expect(quote()).toContain("Delivered with care.");
-    expect(screen.getByText("Dev Mehta")).toBeInTheDocument();
+    expect(cards[1]).toHaveAttribute("aria-current", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Next testimonial" }));
+    expect(cards[0]).toHaveAttribute("aria-current", "true");
     fireEvent.click(screen.getByRole("button", { name: "Previous testimonial" }));
-    expect(quote()).toContain("A thoughtful space.");
+    expect(cards[1]).toHaveAttribute("aria-current", "true");
   });
 
   it("hides the arrows when there is only one testimonial", () => {
