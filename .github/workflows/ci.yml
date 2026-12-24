@@ -2,12 +2,6 @@ name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
-  workflow_dispatch:
-  # Content changes in Sanity don't push to git; check the live dataset daily (06:00 IST).
-  schedule:
-    - cron: "30 0 * * *"
 
 concurrency:
   group: ci-${{ github.ref }}

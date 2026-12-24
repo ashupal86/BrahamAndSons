@@ -11,7 +11,7 @@ can set up. Work top to bottom; each step says how to check it worked.
 | 4 | Hosting | you | the site being online |
 | 5 | Domain and DNS | you + domain owner | brahamandsons.com pointing at the new site |
 | 6 | Sanity publish webhook | you | CMS edits showing on the live site in seconds |
-| 7 | GitHub Actions | you | automatic tests on every push and daily |
+| 7 | GitHub Actions | you | automatic tests on every code push |
 | 8 | Google Search Console | you | Google indexing, sitemap, search data |
 | 9 | Google Business Profile | **client** | Maps and "near me" searches |
 
@@ -139,8 +139,7 @@ The webhook's *Attempts* log should show `200`.
 
 ## 7. GitHub Actions (tests)
 
-`.github/workflows/ci.yml` runs on every push to `main`, on pull requests, daily at 06:00 IST, and on demand
-(Actions tab → CI → *Run workflow*). Nothing to configure: it uses only public Sanity values and makes a throwaway
+`.github/workflows/ci.yml` runs on every code push, to any branch. Nothing to configure: it uses only public Sanity values and makes a throwaway
 webhook secret per run.
 
 | Job | Checks |
@@ -149,7 +148,8 @@ webhook secret per run.
 | Sanity Studio builds | the Studio and its schema compile |
 | Sanity to website | the live dataset has what the site needs (settings, 4 hero words, ≤ 5 valid home picks, every project with a known type, described images, SEO title and description; every fixed page has settings), then starts the built site and checks every page, every project title and search title, the sitemap, `llms.txt` links, and that the webhook accepts signed publishes and rejects forged ones |
 
-The daily run catches content problems from Studio edits (e.g. a project published without SEO).
+It runs only on code pushes, so content problems from Studio edits (e.g. a project published without SEO)
+show up on the next push, or locally with the commands below.
 To get emails on failure: GitHub → your profile → **Settings** → **Notifications** → *Actions*.
 
 Run the same checks locally from `brahmansons-website/`:
