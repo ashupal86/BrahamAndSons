@@ -24,7 +24,7 @@ export const projectsByTypologyQuery = defineQuery(
 export const projectBySlugQuery = defineQuery(`*[_type == "project" && slug.current == $slug][0]{..., ${seo}, "slug": slug.current, "brochure": brochure.asset->{url, size}, cover${picture}, gallery[]${picture}}`);
 export const allProjectSlugsQuery = defineQuery(`*[_type == "project" && defined(slug.current)]{"slug": slug.current, _updatedAt, ${seo}}`);
 export const servicesQuery = defineQuery(`*[_type == "service"] | order(order asc){..., ${seo}, "slug": slug.current}`);
-export const testimonialsQuery = defineQuery(`*[_type == "testimonial" && permissionConfirmed == true]{_id, quote, name, role, company}`);
+export const testimonialsQuery = defineQuery(`*[_type == "testimonial" && permissionConfirmed == true]{_id, quote, name, role, company, "project": project->{title, "slug": slug.current, cover${picture}}}`);
 export const postsQuery = defineQuery(`*[_type == "post"] | order(publishedAt desc){..., ${seo}, "slug": slug.current, cover${picture}}`);
 export const postBySlugQuery = defineQuery(`*[_type == "post" && slug.current == $slug][0]{..., ${seo}, "slug": slug.current, cover${picture}, ${body}}`);
 export const allPostSlugsQuery = defineQuery(`*[_type == "post" && defined(slug.current)]{"slug": slug.current, _updatedAt, ${seo}}`);

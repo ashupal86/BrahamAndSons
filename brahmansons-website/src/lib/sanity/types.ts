@@ -88,7 +88,7 @@ export type Beat = { title: string; text: string };
 export type SectionTitles = { work: string; services: string; process: string; studioProcess: string; values: string; testimonials: string; clients: string; enquiry: string; areas: string; projectCta: string };
 
 export type Service = { _id: string; title: string; slug: string; summary: string; body?: unknown[]; items?: string[]; order?: number; seo?: Seo; /** Enquiry project type preselected by "Discuss this service". */ enquiryType?: string };
-export type Testimonial = { _id: string; quote: string; name: string; role?: string; company?: string };
+export type Testimonial = { _id: string; quote: string; name: string; role?: string; company?: string; project?: { title: string; slug: string; cover?: Picture } | null };
 export type Post = {
   _id: string;
   _updatedAt?: string;
