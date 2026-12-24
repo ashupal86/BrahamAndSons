@@ -14,7 +14,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         Skip to main content
       </a>
       <SiteHeader settings={settings} />
-      <JsonLd data={businessJsonLd(settings)} />
+      <JsonLd data={businessJsonLd(settings, services)} />
       <div className="pb-16 md:pb-0">{children}<SiteFooter settings={settings} services={services} /></div>
       <WhatsAppButton settings={settings} />
       <MobileCtaBar settings={settings} />
