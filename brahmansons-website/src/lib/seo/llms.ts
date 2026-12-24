@@ -16,7 +16,7 @@ export function buildLlmsTxt(origin: string, settings: SiteSettings, services: S
     "## Pages",
     `- [Work](${url("/work")}): all projects, filterable by type`,
     `- [Services](${url("/services")}): what the firm designs and builds`,
-    `- [Studio](${url("/studio")}): about the firm and how it works`,
+    `- [Studio](${url("/studio-profile")}): about the firm and how it works`,
     `- [Contact](${url("/contact")}): enquiry form, phone, WhatsApp and address`,
     "",
     "## Services",
