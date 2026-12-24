@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Content changes in Sanity don't push to git; check the live dataset daily (06:00 IST).
+  schedule:
+    - cron: "30 0 * * *"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    name: Website (lint, types, unit tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: brahmansons-website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: brahmansons-website/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test -- --ci
+      # No Sanity env here: proves the site still builds from the local seed content.
+      - run: npm run build
+
+  studio:
+    name: Sanity Studio builds
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio-brahamandsons
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio-brahamandsons/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx sanity build --yes
+
+  sanity-to-website:
+    name: Sanity to website (end to end)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: brahmansons-website
+    env:
+      # Public read-only values (the dataset is public); no token is used.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: o88u8n5h
+      NEXT_PUBLIC_SANITY_DATASET: production
+      NEXT_PUBLIC_SANITY_API_VERSION: "2026-12-01"
+      NEXT_PUBLIC_SITE_URL: https://brahamandsons.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: brahmansons-website/package-lock.json
+      - run: npm ci
+      - name: Live dataset has what the site needs
+        run: npx jest --ci src/lib/sanity/sanity.integration.test.ts
+        env:
+          SANITY_INTEGRATION: "1"
+      - run: npm run build
+      - name: Start the site and check Sanity content on every page
+        run: |
+          # Throwaway secret so the signed-webhook check can run; not the production secret.
+          export SANITY_REVALIDATE_SECRET="$(openssl rand -hex 24)"
+          npx next start -p 3000 > next.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          node scripts/smoke-sanity.mjs http://localhost:3000 || { tail -50 next.log; exit 1; }
