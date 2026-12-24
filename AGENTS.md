@@ -22,7 +22,7 @@ Market, competitor and local-SEO research: `docs/audit/market-seo-research.md`; 
 /                         repo root (git root)
 ├── AGENTS.md             this file (CLAUDE.md imports it)
 ├── DESIGN.md             design system: palette, type, layout, components, motion
-├── sanity-setup.md       how to connect Sanity
+├── setup.md              external setup: Sanity, email, hosting, DNS, webhook, CI, Google
 ├── docs/                 audits, design specs, SEO plan, brand trace data (markdown)
 ├── client-assets/        git-ignored: client brochures, phone photos, originals (local only)
 ├── studio-brahamandsons/ standalone Sanity Studio (project o88u8n5h, dataset production) — `npm run dev`, `npm run deploy`, `npm run import:website`
