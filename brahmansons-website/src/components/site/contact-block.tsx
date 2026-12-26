@@ -18,6 +18,7 @@ type FormProps = { projectType?: string; projectSlug?: string; projectTitle?: st
 export function ContactBlock({ settings, heading, intro, headingLevel = 2, form }: { settings: SiteSettings; heading: string; intro?: string; headingLevel?: 1 | 2; form: FormProps }) {
   const links = contactLinks(settings);
   const Heading = headingLevel === 1 ? "h1" : "h2";
+  const Sub = headingLevel === 1 ? "h2" : "h3";
   const altPhone = settings.phoneAlt ? `tel:${settings.phoneAlt.replace(/[^+\d]/g, "")}` : undefined;
   const place = [settings.address.locality, settings.address.city].filter(Boolean).join(", ");
   const quick = "group flex min-h-14 items-center gap-3 border border-makrana/25 px-4 py-3 transition-colors hover:border-teak-light hover:bg-makrana/5 focus-visible:border-teak-light";
@@ -38,7 +39,7 @@ export function ContactBlock({ settings, heading, intro, headingLevel = 2, form 
       </div>
       <div className="tone-dark relative flex flex-col gap-10 bg-obsidian px-6 pb-12 text-makrana sm:px-10 md:col-start-1 md:row-start-2 md:bg-transparent md:px-12 md:pb-16 lg:px-16">
         <div className="border-t border-makrana/20 pt-8">
-          <h3 className="text-xl">What happens next</h3>
+          <Sub className="text-xl">What happens next</Sub>
           <ol className="mt-5 space-y-4">
             {nextSteps.map((step, index) => (
               <li key={step} className="flex gap-4 text-sm text-makrana/85">
@@ -57,7 +58,7 @@ export function ContactBlock({ settings, heading, intro, headingLevel = 2, form 
       </div>
       <div id="enquiry" className="tone-light scroll-mt-24 px-6 py-12 max-md:row-start-2 sm:px-10 md:col-start-2 md:row-span-2 md:row-start-1 md:px-12 md:py-16 lg:px-20">
         <div className="mx-auto max-w-xl border border-obsidian/15 bg-makrana p-6 shadow-[0_1px_0_rgba(0,0,0,.04)] sm:p-8">
-          <h3 className="text-3xl">Start an enquiry</h3>
+          <Sub className="text-3xl">Start an enquiry</Sub>
           <p className="mt-2 text-shadow">Four short questions. It takes under a minute.</p>
           <div className="mt-8"><Suspense fallback={<div className="h-[420px]" aria-hidden />}><EnquiryForm {...form} showTalkLine={false} /></Suspense></div>
           <p className="mt-6 border-t border-obsidian/10 pt-4 text-xs text-shadow">Your details are used only to respond to this enquiry. See our <a href="/privacy" className="text-teak underline underline-offset-4">privacy policy</a>.</p>

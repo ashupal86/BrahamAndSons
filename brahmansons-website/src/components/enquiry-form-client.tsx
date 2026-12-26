@@ -52,7 +52,7 @@ export function EnquiryFormClient({ startedAt, whatsapp, phone, projectType, pro
   };
   const fieldError = validation || err;
   const active = !enhanced ? null : step;
-  const stepWrap = (index: number, children: React.ReactNode) => <div className={cn("space-y-4", active !== null && active !== index && "hidden")} aria-hidden={active !== null && active !== index}>{children}</div>;
+  const stepWrap = (index: number, children: React.ReactNode) => <div className={cn("space-y-4", !enhanced && index !== (projectType ? 1 : 0) && "enquiry-step-later", active !== null && active !== index && "hidden")} aria-hidden={active !== null && active !== index}>{children}</div>;
   const chip = (value: string, label: string, selected: boolean, onClick: () => void) => <button key={value} type="button" onClick={onClick} className={cn("min-h-12 max-w-full rounded-sm border px-4 py-2 text-left", selected ? "border-teak bg-teak text-makrana" : "border-obsidian/30 bg-makrana hover:border-teak")} aria-pressed={selected}>{label}</button>;
 
   return <form action={action} onSubmit={submit} className="grid min-w-0 max-w-full gap-5" noValidate>

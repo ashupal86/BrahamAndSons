@@ -425,7 +425,7 @@
 .story-timeline-track { position: absolute; top: 0; bottom: 0; left: .55rem; width: 2px; background: color-mix(in srgb, var(--color-teak) 22%, transparent); }
 .story-timeline-track > span { display: block; width: 100%; height: calc(var(--story-progress) * 100%); background: var(--color-teak); }
 .story-step { position: relative; display: grid; gap: 1.25rem; }
-.story-number { position: absolute; top: -.25rem; left: -2.5rem; color: var(--color-teak); font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+.story-number { position: absolute; top: -.25rem; left: -2.5rem; color: var(--tone-accent, var(--color-teak)); font-family: var(--font-display); font-size: 2rem; line-height: 1; }
 .story-copy { max-width: 38rem; }
 .story-title { font-size: clamp(2rem, 4vw, 4rem); line-height: 1; }
 .story-body { margin-top: 1rem; color: var(--color-shadow); }
@@ -440,7 +440,7 @@
   .story-step { grid-template-columns: 1fr 1fr; align-items: center; min-height: 22rem; gap: 5rem; }
   .story-step:nth-of-type(even) .story-copy { grid-column: 2; grid-row: 1; }
   .story-step:nth-of-type(even) .story-visual { grid-column: 1; grid-row: 1; }
-  .story-number { left: calc(50% - 1.5rem); top: 0; z-index: 1; width: 3rem; padding: .25rem 0; background: var(--color-makrana); text-align: center; }
+  .story-number { left: calc(50% - 1.5rem); top: 0; z-index: 1; width: 3rem; padding: .25rem 0; background: var(--tone-bg, var(--color-makrana)); text-align: center; }
   .story-visual { min-height: 25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -497,3 +497,6 @@ html[data-splash="skip"] .splash { pointer-events: none; animation: splash-skip 
 .tone-light :focus-visible, .tone-dark :focus-visible { outline: 2px solid var(--tone-focus); outline-offset: 3px; }
 .site-logo-mark { width: 56px; }
 @media (min-width: 768px) { .site-logo-mark { width: 64px; } }
+
+/* Server HTML shows every enquiry step (works without JS); hide later steps up front when JS will take over, so hydration causes no layout shift. */
+@media (scripting: enabled) { .enquiry-step-later { display: none; } }

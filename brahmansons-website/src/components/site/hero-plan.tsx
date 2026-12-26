@@ -17,7 +17,7 @@ function Zone({ index, label, href, children, labelX, labelY }: { index: number;
   return (
     <Link href={href} className="hero-zone" data-zone={index} aria-label={`${label}: see projects`}>
       {children}
-      <text x={labelX} y={labelY} className="hero-zone-label">
+      <text x={labelX} y={labelY} className="hero-zone-label" aria-hidden="true">
         <tspan className="hero-zone-index">{String(index + 1).padStart(2, "0")}</tspan>
         <tspan dx="10">{label}</tspan>
       </text>
