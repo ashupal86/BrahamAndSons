@@ -1,4 +1,5 @@
-import nextConfig from "../../next.config";
+// Explicit .ts: Hostinger's build adds its own next.config.* that a bare import would resolve to.
+import nextConfig from "../../next.config.ts";
 import seed from "./seed.json";
 
 /** Old-site URLs like /images/* redirect away; site media must never live under a redirected path. */
