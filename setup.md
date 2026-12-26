@@ -98,6 +98,7 @@ SANITY_REVALIDATE_SECRET=<openssl rand -hex 24 — a new value, not the local on
 NEWSLETTER_TOKEN_SECRET=<openssl rand -base64 32 — a new value>
 RESEND_API_KEY=… EMAIL_FROM=… LEADS_TO_EMAIL=… RESEND_AUDIENCE_ID=…   (step 3)
 GOOGLE_SITE_VERIFICATION=   (optional, step 8; the Sanity field works too)
+NEXT_PUBLIC_GA_ID=G-TV9KJEVQKE   (step 8; analytics is off when empty)
 ```
 
 `NEWSLETTER_TOKEN_SECRET` also signs the enquiry form's anti-spam timer: without it every enquiry is rejected.
@@ -169,6 +170,24 @@ node scripts/smoke-sanity.mjs http://localhost:3000
 4. **URL inspection** → request indexing for the home page and the top 5 projects.
 5. Optional: the same in Bing Webmaster Tools (import from Search Console). Bing feeds ChatGPT and Copilot search.
 
+**Search keywords** (which queries show the site, impressions, clicks, position) live in Search Console →
+**Performance** → *Search results*. Data starts a few days after verification.
+
+### Google Analytics 4
+
+The site loads GA4 property **`G-TV9KJEVQKE`** directly (`NEXT_PUBLIC_GA_ID`, read at build time; no Tag Manager)
+and sends two events: `generate_lead` (enquiry sent; `project_type`, `source_path`) and `sign_up` (newsletter).
+Page views, scrolls and outbound clicks (WhatsApp, Instagram) come from GA's enhanced measurement.
+
+1. GA → **Admin** → **Data streams** → the web stream → keep **Enhanced measurement** on.
+2. GA → **Admin** → **Data retention** → 14 months.
+3. GA → **Admin** → **Events**: once they have fired, mark `generate_lead` and `sign_up` as **key events**.
+4. GA → **Admin** → **Product links** → **Search Console links** → link the property.
+   Then **Reports** → *Search Console* shows search queries next to visits and leads.
+
+Check: open the live site, then GA → **Reports** → *Realtime* shows the visit; send a test enquiry and
+`generate_lead` appears there.
+
 Per-page titles, descriptions and keywords are in the SEO doc and already in Sanity.
 
 ## 9. Google Business Profile (client)
@@ -195,4 +214,5 @@ sends a verification code to the business phone or address.
 - [ ] Webhook created; a test publish shows on the live site
 - [ ] GitHub Actions green
 - [ ] Search Console verified, sitemap submitted
+- [ ] GA4 receiving data, key events marked, Search Console linked
 - [ ] Google Business Profile created and verified (client)
