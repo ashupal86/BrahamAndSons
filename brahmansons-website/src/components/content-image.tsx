@@ -33,7 +33,8 @@ export function ContentImage({
     src: image.url,
     sizes,
     preload,
-    fetchPriority,
+    // The preloaded image is the page's LCP image: fetch it before everything else.
+    fetchPriority: fetchPriority ?? (preload ? ("high" as const) : undefined),
     loading,
     quality,
     placeholder: image.lqip ? ("blur" as const) : ("empty" as const),

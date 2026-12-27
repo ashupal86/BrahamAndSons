@@ -73,8 +73,19 @@ export function WorkIndexMotion({ entries }: { entries: Entry[] }) {
       });
     };
     media.addEventListener("change", setup);
-    setup();
-    return () => { generation += 1; media.removeEventListener("change", setup); revert?.(); };
+    // Load GSAP only when the carousel is about one screen away, so pages where it sits below the fold
+    // (home) do not pay for it during load; pinning happens before it scrolls into view.
+    let observer: IntersectionObserver | undefined;
+    if (typeof IntersectionObserver === "undefined") setup();
+    else {
+      observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer?.disconnect();
+        setup();
+      }, { rootMargin: "100% 0px" });
+      observer.observe(root);
+    }
+    return () => { generation += 1; observer?.disconnect(); media.removeEventListener("change", setup); revert?.(); };
   }, []);
 
   useEffect(() => {
