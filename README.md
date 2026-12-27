@@ -105,7 +105,7 @@ whole list**, so always send every variable). `NEXT_PUBLIC_*` values are read at
 | `NEWSLETTER_TOKEN_SECRET` | signs newsletter confirmation links (secret) |
 | `RESEND_API_KEY` | Resend key; must be **full access** (the newsletter creates contacts) (secret) |
 | `RESEND_AUDIENCE_ID` | Resend audience/segment for newsletter contacts |
-| `LEADS_TO_EMAIL` | inbox that receives enquiries (`info@brahamandsons.com`) |
+| `LEADS_TO_EMAIL` | where enquiries go: the Resend inbox for info@ (`a4a23d22@uulunoixau.resend.app`); mail to `info@` itself goes to Hostinger Email (MX) |
 | `EMAIL_FROM` | `Braham & Sons <hello@brahamandsons.com>` (domain verified in Resend) |
 | `GOOGLE_SITE_VERIFICATION` | optional; Search Console HTML-tag value (the Sanity field works too) |
 
