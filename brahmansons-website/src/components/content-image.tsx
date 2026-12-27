@@ -5,7 +5,10 @@ import { contentImageLoader } from "@/lib/sanity/image";
 import type { Picture } from "@/lib/sanity/types";
 import { cn } from "@/lib/utils";
 
-/** Every content photo goes through here: right size per screen, AVIF/WebP, blur placeholder. */
+/**
+ * Every content photo goes through here: right size per screen, AVIF/WebP, blur placeholder, lazy by default.
+ * Previews (home, work lists) use the compressed default; an opened project passes quality={90}.
+ */
 export function ContentImage({
   image,
   preload = false,
@@ -14,6 +17,7 @@ export function ContentImage({
   fill = false,
   fetchPriority,
   loading,
+  quality = 60,
 }: {
   image: Picture;
   preload?: boolean;
@@ -22,6 +26,7 @@ export function ContentImage({
   fill?: boolean;
   fetchPriority?: "high";
   loading?: "eager" | "lazy";
+  quality?: 60 | 90;
 }) {
   const shared = {
     loader: contentImageLoader,
@@ -30,6 +35,7 @@ export function ContentImage({
     preload,
     fetchPriority,
     loading,
+    quality,
     placeholder: image.lqip ? ("blur" as const) : ("empty" as const),
     blurDataURL: image.lqip,
     className: cn("object-cover bg-stone/20", className),

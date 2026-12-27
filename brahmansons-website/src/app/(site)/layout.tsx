@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { SiteShell } from "@/components/site-shell";
 import { Splash } from "@/components/site/splash";
 import { getSiteSettings } from "@/lib/sanity/fetch";
@@ -45,7 +44,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Splash tagline={(await getSiteSettings()).heroHeadline.join(" ")} />
         <SiteShell>{children}</SiteShell>
       </body>
-      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }

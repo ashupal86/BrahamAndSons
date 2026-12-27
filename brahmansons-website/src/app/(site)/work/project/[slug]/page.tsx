@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <p className="mt-5 max-w-[68ch] text-lg leading-relaxed text-shadow">{project.brief || project.summary}</p>
           </div>
         </header>
-        {project.cover && <div className="relative aspect-[4/3] w-full bg-limewash md:aspect-[16/9] md:max-h-[760px]"><ContentImage image={project.cover} fill preload sizes="100vw" /></div>}
+        {project.cover && <div className="relative aspect-[4/3] w-full bg-limewash md:aspect-[16/9] md:max-h-[760px]"><ContentImage image={project.cover} fill preload sizes="100vw" quality={90} /></div>}
 
         <Section tone="light" ariaLabel="Project details and design approach" contentClassName="grid gap-10 md:grid-cols-12 md:gap-14">
           <div className="md:col-span-5"><h2 className="mb-5 text-2xl">Project sheet</h2><TitleBlock project={project} />{hasSiteLocation(project) && <a href={directions} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-teak underline underline-offset-4"><MapPin aria-hidden size={16} />Get directions</a>}</div>

@@ -1,7 +1,6 @@
 "use client";
 
-import { sendGAEvent } from "@next/third-parties/google";
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import { subscribe, type NewsletterState } from "@/app/actions/newsletter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,9 +12,6 @@ const initialState: NewsletterState = { ok: false };
 export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) {
   const [state, action, pending] = useActionState(subscribe, initialState);
   const dark = tone === "dark";
-  useEffect(() => {
-    if (state.ok && process.env.NEXT_PUBLIC_GA_ID) sendGAEvent("event", "sign_up", { method: "newsletter" });
-  }, [state.ok]);
   if (state.ok) {
     return (
       <p role="status" className="text-lg">

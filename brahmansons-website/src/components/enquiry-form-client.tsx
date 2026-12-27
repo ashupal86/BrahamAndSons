@@ -1,6 +1,5 @@
 "use client";
 
-import { sendGAEvent } from "@next/third-parties/google";
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import { Button } from "@/components/ui/button";
@@ -27,9 +26,6 @@ export function EnquiryFormClient({ startedAt, whatsapp, phone, projectType, pro
     firstStep.current = -1;
     document.querySelector<HTMLElement>(`[data-step-heading="${step}"]`)?.focus();
   }, [step]);
-  useEffect(() => {
-    if (state.ok && process.env.NEXT_PUBLIC_GA_ID) sendGAEvent("event", "generate_lead", { project_type: projectType ?? values.projectType, source_path: sourcePath });
-  }, [state.ok]); // eslint-disable-line react-hooks/exhaustive-deps -- fire once per successful submit
   if (state.ok) return <div role="status" className="border-t border-foreground pt-6"><p className="font-display text-3xl">Enquiry sent.</p><p className="mt-2 text-shadow">We&apos;ll call you within one working day.</p></div>;
 
   const total = projectType ? 3 : 4;

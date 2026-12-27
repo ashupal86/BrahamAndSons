@@ -9,7 +9,7 @@ describe("contentImageLoader", () => {
   });
 
   it("routes local files through the Next image optimiser", () => {
-    expect(contentImageLoader({ src: "/media/work/cafe.webp", width: 1080 })).toBe("/_next/image?url=%2Fmedia%2Fwork%2Fcafe.webp&w=1080&q=75");
+    expect(contentImageLoader({ src: "/media/work/cafe.webp", width: 1080 })).toBe("/_next/image?url=%2Fmedia%2Fwork%2Fcafe.webp&w=1080&q=60");
   });
 });
 

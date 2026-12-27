@@ -10,10 +10,10 @@ export function contentImageLoader({ src, width, quality }: ImageLoaderProps): s
     url.searchParams.set("auto", "format");
     url.searchParams.set("fit", "max");
     url.searchParams.set("w", String(width));
-    url.searchParams.set("q", String(quality ?? 75));
+    url.searchParams.set("q", String(quality ?? 60));
     return url.toString();
   }
-  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality ?? 75}`;
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=${quality ?? 60}`;
 }
 
 /** Absolute URL for Open Graph / JSON-LD. */

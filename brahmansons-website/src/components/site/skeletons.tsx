@@ -63,3 +63,16 @@ export function ListPageSkeleton() {
     </div>
   );
 }
+
+/** Fallback for every other page (home, contact, services, studio, journal posts): header, wide image, text. */
+export function PageSkeleton() {
+  return (
+    <div role="status" aria-label="Loading page">
+      <PageHeaderSkeleton />
+      <Skeleton className="mt-10 aspect-[16/9] w-full rounded-none md:aspect-[21/9]" />
+      <div className="mx-auto mt-12 max-w-3xl space-y-3 px-6 pb-24">
+        {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className={i % 3 === 2 ? "h-4 w-2/3" : "h-4 w-full"} />)}
+      </div>
+    </div>
+  );
+}

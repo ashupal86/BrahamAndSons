@@ -31,7 +31,7 @@ export function ProjectGallery({ images, title }: { images: Picture[]; title: st
               className="block w-full cursor-zoom-in"
               aria-label={`Open photo ${i + 1} of ${images.length}: ${image.alt}`}
             >
-              <ContentImage image={image} sizes="(max-width: 768px) 100vw, 650px" className="h-auto w-full" />
+              <ContentImage image={image} sizes="(max-width: 768px) 100vw, 650px" className="h-auto w-full" quality={90} />
             </button>
             {image.caption && <p className="mt-2 text-[15px] text-shadow">{image.caption}</p>}
           </ImageListItem>
@@ -50,7 +50,7 @@ export function ProjectGallery({ images, title }: { images: Picture[]; title: st
           {open && (
             <>
               <div className="relative h-[78svh] w-full">
-                <ContentImage image={images[index]} fill sizes="96vw" className="object-contain" />
+                <ContentImage image={images[index]} fill sizes="96vw" className="object-contain" quality={90} />
               </div>
               <div className="flex items-center justify-between gap-4 px-1 text-sm">
                 <p>{images[index].caption ?? images[index].alt}</p>

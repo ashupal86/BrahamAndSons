@@ -1,11 +1,12 @@
 import Image from "next/image";
+import { contentImageLoader } from "@/lib/sanity/image";
 import type { SiteSettings } from "@/lib/sanity/types";
 import { Section } from "./section";
 
 type Client = NonNullable<SiteSettings["clients"]>[number];
 
 function Group({ clients, duplicate = false }: { clients: Client[]; duplicate?: boolean }) {
-  return <ul aria-hidden={duplicate || undefined} className="flex shrink-0 items-center gap-16 pr-16">{clients.map((client) => <li key={client.name} className={`flex h-12 shrink-0 items-center justify-center ${client.logo ? "w-32" : "min-w-32 whitespace-nowrap"}`}>{client.logo ? <Image src={client.logo.url} alt={duplicate ? "" : client.name} width={client.logo.width} height={client.logo.height} className="h-full w-full object-contain"/> : <span className="font-display text-xl">{client.name}</span>}</li>)}</ul>;
+  return <ul aria-hidden={duplicate || undefined} className="flex shrink-0 items-center gap-16 pr-16">{clients.map((client) => <li key={client.name} className={`flex h-12 shrink-0 items-center justify-center ${client.logo ? "w-32" : "min-w-32 whitespace-nowrap"}`}>{client.logo ? <Image unoptimized src={contentImageLoader({ src: client.logo.url, width: 400, quality: 90 })} alt={duplicate ? "" : client.name} width={client.logo.width} height={client.logo.height} className="h-full w-full object-contain"/> : <span className="font-display text-xl">{client.name}</span>}</li>)}</ul>;
 }
 
 export function ClientMarquee({ title, clients, tone = "light" }: { title: string; clients: Client[]; tone?: "light" | "dark" }) {
