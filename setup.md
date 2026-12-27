@@ -77,6 +77,9 @@ Without these the form shows an error instead of silently losing leads.
 
 ## 4. Hosting
 
+**Done 2026-12-26:** running on Hostinger (Node.js, plan `hostinger_starter_v3`); deploy with `scripts/deploy-hostinger.sh`.
+Hostinger CDN on since 2026-12-27.
+
 The site is a Next.js server app (server-rendered pages, the enquiry form, the webhook). **It cannot be uploaded to
 `public_html` as static files.** Pick one:
 
@@ -118,6 +121,8 @@ Old `/images/...` links already redirect to `/work` in the new site.
 Check: https://brahamandsons.com shows the new site with a valid padlock; email still arrives.
 
 ## 6. Sanity publish webhook
+
+**Done 2026-12-27:** webhook "Website revalidate (brahamandsons.com)" created; tested live (publish → page in ~7 s).
 
 Pages are cached. This tells the site to refresh the right pages the moment something is published.
 
