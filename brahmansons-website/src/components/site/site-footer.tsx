@@ -56,7 +56,10 @@ export async function SiteFooter({ settings, services }: { settings: SiteSetting
       </div>
       <div className="container-page flex flex-col gap-2 border-t border-makrana/15 py-6 text-sm text-stone md:flex-row md:justify-between">
         <p>© {await currentYear()} {settings.name}, {address.city}</p>
-        <Link href="/privacy" className="hover:text-makrana">Privacy</Link>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/privacy" className="hover:text-makrana">Privacy</Link>
+          <p>Website maintained by <a href="https://devinit.in" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-makrana">devinit.in</a></p>
+        </div>
       </div>
     </footer>
   );
